@@ -1,0 +1,20 @@
+{
+  "title": "从斗口到屋檐",
+  "clips": [
+    {
+      "shot": "dou"
+    },
+    {
+      "shot": "unit"
+    },
+    {
+      "shot": "slot"
+    },
+    {
+      "shot": "join"
+    },
+    {
+      "shot": "round"
+    }
+  ]
+}

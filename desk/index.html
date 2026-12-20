@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' file: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1216'/%3E%3Cg stroke='%23eec58b' fill='none'%3E%3Ccircle cx='16' cy='16' r='14'/%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3C/g%3E%3C/svg%3E">
+<title>天坛营造记 · 分镜台</title>
+<style>/*SCREEN*/</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="5"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M4 4v16M20 4L8 12l12 8z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M20 4v16M4 4l12 8-12 8z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 4v16M18 5l-8 7 8 7"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M20 4v16M6 5l8 7-8 7"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 014-4h13l-3-3m3 3-3 3M21 13v2a4 4 0 01-4 4H4l3-3m-3 3 3 3"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 010 8M19 5a10 10 0 010 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M10 5H4v15h15v-6M12 12l9-9m-7 0h7v7"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M19 12v8H4V5h8M8 16l1-4 10-10 3 3-10 10z"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+<symbol id="i-movie" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 4v16m10 0V4M3 8h4M3 12h4M3 16h4m10-8h4m-4 4h4m-4 4h4"/></symbol>
+</svg>
+<header>
+<div class="brand"><svg class="seal" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23"/><circle cx="25" cy="25" r="18"/><path d="M12.27 12.27h25.46v25.46H12.27zM25 2V48M2 25H48" stroke-width=".65"/><rect x="16" y="16" width="18" height="18" transform="rotate(45 25 25)"/><circle cx="25" cy="25" r="4" fill="currentColor"/></svg><h1>天坛营造记</h1><span>木石与天光</span></div>
+<nav>
+<button id="info" class="quiet">使用说明</button>
+<button id="file" class="thin"><svg><use href="#i-movie"/></svg><span>选取影片</span></button>
+<input id="local" type="file" accept="video/*" hidden>
+<button id="comment" class="tint"><svg><use href="#i-note"/></svg>记一笔<span id="nNotes"></span></button>
+</nav>
+</header>
+<main>
+<section class="left" aria-label="画面">
+<div id="stage">
+<div class="canvas">
+<img id="still" alt="分镜校样">
+<video id="film" playsinline preload="metadata" tabindex="-1" hidden></video>
+<button class="playbig" id="posterPlay" hidden aria-label="播放影片"><svg><use href="#i-play"/></svg></button>
+<div class="slate" id="slate">分镜 · 静帧</div>
+</div>
+<div class="rail"><div id="marks"></div><input id="time" type="range" min="0" value="0" step="1" aria-label="全片帧号"></div>
+<div class="transport">
+<button class="icon" id="prev" title="上一镜（↑）" aria-label="上一镜"><svg><use href="#i-prev"/></svg></button>
+<button class="icon step" id="back" title="退一帧（←）" aria-label="退一帧"><svg><use href="#i-back"/></svg></button>
+<button class="icon" id="play" title="播放或暂停（空格）" aria-label="播放或暂停"><svg><use href="#i-play"/></svg></button>
+<button class="icon step" id="fwd" title="进一帧（→）" aria-label="进一帧"><svg><use href="#i-fwd"/></svg></button>
+<button class="icon" id="next" title="下一镜（↓）" aria-label="下一镜"><svg><use href="#i-next"/></svg></button>
+<div id="clock"><b id="now">00:00:00</b><span id="total"></span></div>
+<div class="space"></div>
+<button class="icon" id="loop" title="循环此镜（L）" aria-label="循环此镜" aria-pressed="false"><svg><use href="#i-loop"/></svg></button>
+<button class="icon" id="volume" title="静音（M）" aria-label="静音"><svg><use href="#i-volume"/></svg></button>
+<button class="icon" id="full" title="全屏（F）" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+</div>
+</div>
+<div class="active">
+<div class="summary"><div><span id="part"></span><span id="age"></span></div><div class="name"><b id="shotnum"></b><h2 id="heading"></h2><code id="key"></code></div></div>
+<button class="thin join" id="join">＋ 选入剪辑单</button>
+</div>
+<div id="ribbon" aria-label="相邻镜头"></div>
+</section>
+<aside>
+<nav id="tabs" aria-label="工具">
+<button data-pane="catalog">分镜 <small id="nShots"></small></button>
+<button data-pane="sources" class="selected">逐镜校注</button>
+<button data-pane="cuts">剪辑单 <small id="nCuts">0</small></button>
+</nav>
+<section id="catalog" class="pane" hidden>
+<div class="finder"><label><svg><use href="#i-find"/></svg><input id="search" placeholder="搜镜号、旁白、构件或文献" type="search" aria-label="检索分镜"></label>
+<select id="chapter" aria-label="筛选章节"><option value="-1">全部章节</option></select></div>
+<div id="matches" class="scroll"></div>
+</section>
+<section id="sources" class="pane scroll">
+<div class="chipline"><span id="shotrange"></span><span id="localframe"></span></div>
+<h3>解说词</h3><div id="speech"></div>
+<div class="entry"><h3>复原说明</h3><div id="method"></div><div id="where"></div></div>
+<div class="entry"><h3>资料与出处 <span id="refnum"></span></h3><div id="refs"></div></div>
+<button id="copytext" class="thin"><svg><use href="#i-down"/></svg>导出本镜字幕与角注</button>
+</section>
+<section id="cuts" class="pane" hidden>
+<div class="trim">
+<div class="chipline"><span id="trimhead"></span><span id="trimsize"></span></div>
+<div class="limits"><label>入点 <input id="tin" type="number" min="0" step="1"></label><button class="icon" id="setin" title="当前帧为入点（I）">I</button>
+<label>出点 <input id="tout" type="number" min="1" step="1"></label><button class="icon" id="setout" title="包含当前帧（O）">O</button></div>
+<div class="muted">镜内帧从 0 数起，保留入点，出点不入片。</div>
+<div class="row"><button id="playtrim" class="thin">预览选段</button><button id="add" class="tint">＋ 加入选段</button></div>
+</div>
+<div id="queue" class="scroll"></div>
+<div class="send">
+<div class="row"><input id="editname" value="天坛选段" aria-label="剪辑单标题" maxlength="80">
+<button class="thin" id="restore" title="把剪辑单接到当前队尾">导入</button><input type="file" id="spec" accept=".json,application/json" hidden></div>
+<div class="row"><span id="qtotal"></span><button id="audition" class="quiet">试播</button><button id="download" class="tint"><svg><use href="#i-down"/></svg>导出</button></div>
+</div>
+</section>
+</aside>
+</main>
+<footer><span id="edition"></span><a href="https://github.com/kelaocai/tiantan" target="_blank" rel="noopener noreferrer">创作工程 <svg><use href="#i-open"/></svg></a></footer>
+<dialog id="manual">
+<form method="dialog"><h2>分镜台</h2><button class="icon" aria-label="关闭"><svg><use href="#i-x"/></svg></button></form>
+<section class="manualbody">
+<p id="help"></p>
+<p>时码按分、秒、帧显示，每秒 24 帧。校注用原始影片的镜次和镜内帧定位。点击资料卡会在新窗口打开原出处。</p>
+<div id="keys"></div>
+<p>在「剪辑单」中输入镜内入点和出点，可以重复加入同一镜。导入的选段会追加到队尾。试播直接跳转原片，部分设备会短暂停顿。导出后保存为 <code>edits/review.json</code>，在工程根目录运行 <code>python3 tt.py cut edit:review -w 3840</code>。公开工程请按实际缓存选择分辨率。</p>
+<p>「记一笔」可以导出带时码的 Markdown 审片意见。选段和笔记只保存在当前页面，请在关闭前导出。选择的影片由浏览器在本机读取。</p>
+</section>
+</dialog>
+<dialog id="notes">
+<form method="dialog"><h2>审片笔记</h2><button class="icon" aria-label="关闭"><svg><use href="#i-x"/></svg></button></form>
+<section><div id="pin" class="chipline"></div>
+<textarea id="memo" rows="3" maxlength="1800" placeholder="写下要核对的构件、依据或修改建议…" aria-label="审片意见"></textarea>
+<div class="row"><button class="thin" id="savenotes">导出笔记</button><button class="tint" id="save">记在这一帧</button></div>
+<div class="muted">关闭网页前请导出笔记。</div><div id="history"></div></section>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script type="application/json" id="data">/*STORY*/</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.cube text eol=lf
+*.mm text eol=lf
+*.metal text eol=lf
+*.sh text eol=lf
+*.mkv binary
+*.jpg binary

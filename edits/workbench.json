@@ -1,0 +1,20 @@
+{
+  "title": "椽望与明镜",
+  "sequence": [
+    {
+      "shot": "boards",
+      "start": 11,
+      "end": 88
+    },
+    {
+      "shot": "dragon",
+      "start": 12,
+      "end": 108
+    },
+    {
+      "shot": "bird",
+      "start": 18,
+      "end": 102
+    }
+  ]
+}

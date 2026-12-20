@@ -1,0 +1,14 @@
+{
+  "title": "三色归蓝",
+  "clips": [
+    {
+      "shot": "change"
+    },
+    {
+      "shot": "blue"
+    },
+    {
+      "shot": "swapvault"
+    }
+  ]
+}

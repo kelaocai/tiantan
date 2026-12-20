@@ -1,0 +1,23 @@
+{
+  "id": "credits",
+  "slot": 90,
+  "name": "营造与考据",
+  "era": "",
+  "anchor": 14088,
+  "frames": 168,
+  "base": 24,
+  "clock": [
+    120.798,
+    121.83
+  ],
+  "narration": "",
+  "sources": [
+    "C",
+    "D",
+    "M",
+    "DEV"
+  ],
+  "locate": "天坛公园管理处、天津大学建筑学院",
+  "note": "主要依据及逐镜链接见随片校注本",
+  "tag": "credit1"
+}

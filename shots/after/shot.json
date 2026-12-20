@@ -1,0 +1,21 @@
+{
+  "id": "after",
+  "slot": 91,
+  "name": "影像与工程",
+  "era": "",
+  "anchor": 14256,
+  "frames": 144,
+  "base": 24,
+  "clock": [
+    121.83,
+    123.64
+  ],
+  "narration": "",
+  "sources": [
+    "DEV",
+    "SKY"
+  ],
+  "locate": "开源工程",
+  "note": "字体、声音、档案照片和题字纹样由制作者另行提供",
+  "tag": "credit2"
+}

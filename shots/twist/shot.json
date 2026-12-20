@@ -1,0 +1,22 @@
+{
+  "id": "twist",
+  "slot": 1,
+  "name": "绞索",
+  "era": "北京 南郊",
+  "anchor": 0,
+  "frames": 72,
+  "base": 1,
+  "clock": [
+    0.0,
+    1.31
+  ],
+  "narration": "",
+  "sources": [
+    "V",
+    "U",
+    "DEV"
+  ],
+  "locate": "北京旅游网《天坛之变与祭祀之礼》",
+  "note": "永乐营造 · 吊具与动作按工序推演",
+  "tag": "prologue"
+}

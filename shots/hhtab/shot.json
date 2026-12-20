@@ -1,0 +1,22 @@
+{
+  "id": "hhtab",
+  "slot": 72,
+  "name": "皇穹宇匾",
+  "era": "今日",
+  "anchor": 11040,
+  "frames": 120,
+  "base": 12,
+  "clock": [
+    115.56,
+    115.91
+  ],
+  "narration": "沿轴线南行，另一块匾额，写着皇穹宇。",
+  "sources": [
+    "T4",
+    "H",
+    "T"
+  ],
+  "locate": "Daniel Case · 皇穹宇实物照",
+  "note": "2014年3月31日 · 据今匾字形勾摹",
+  "tag": "qiong"
+}

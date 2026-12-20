@@ -1,0 +1,23 @@
+{
+  "id": "twentyeight",
+  "slot": 48,
+  "name": "星宿",
+  "era": "清 光绪",
+  "anchor": 7176,
+  "frames": 168,
+  "base": 16,
+  "clock": [
+    78.171,
+    78.261
+  ],
+  "narration": "加上中央四根，共二十八根落地大柱，象征天上的二十八宿。",
+  "sources": [
+    "P",
+    "L",
+    "J",
+    "P3"
+  ],
+  "locate": "天坛公园 · 三圈大柱的数量寓意",
+  "note": "4 ＋ 12 ＋ 12 ＝ 28",
+  "tag": "mansions"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "直檐变圆檐",
+  "clips": [
+    {
+      "shot": "unmake"
+    },
+    {
+      "shot": "stone"
+    },
+    {
+      "shot": "slab"
+    },
+    {
+      "shot": "redrise"
+    },
+    {
+      "shot": "rise"
+    },
+    {
+      "shot": "colors"
+    }
+  ]
+}

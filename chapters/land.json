@@ -1,0 +1,20 @@
+{
+  "title": "北天画圆",
+  "clips": [
+    {
+      "shot": "land"
+    },
+    {
+      "shot": "center"
+    },
+    {
+      "shot": "sky"
+    },
+    {
+      "shot": "time"
+    },
+    {
+      "shot": "end"
+    }
+  ]
+}

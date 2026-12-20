@@ -1,0 +1,17 @@
+{
+  "title": "一条轴线，南北两坛",
+  "clips": [
+    {
+      "shot": "axis"
+    },
+    {
+      "shot": "bridge"
+    },
+    {
+      "shot": "corridor"
+    },
+    {
+      "shot": "under"
+    }
+  ]
+}

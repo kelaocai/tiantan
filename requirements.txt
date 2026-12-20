@@ -1,0 +1,6 @@
+# Python 3.10–3.12 · 图文、场景与三维摄影。基础剪辑与无字示例无需安装本文件。
+numpy>=1.26.3,<2
+Pillow>=10.2,<13
+scipy>=1.10.1,<1.16
+opencv-python-headless==4.11.0.86
+resvg-py==0.5.0

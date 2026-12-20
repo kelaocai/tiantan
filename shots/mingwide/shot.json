@@ -1,0 +1,21 @@
+{
+  "id": "mingwide",
+  "slot": 9,
+  "name": "三成尺度",
+  "era": "明 嘉靖",
+  "anchor": 1104,
+  "frames": 144,
+  "base": 4,
+  "clock": [
+    18.907,
+    19.74
+  ],
+  "narration": "按明代牙尺推算，最上层的直径，约十八米七。",
+  "sources": [
+    "M",
+    "C"
+  ],
+  "locate": "李忠义 · 第一节引杨宽《尺度考》",
+  "note": "上成五丈九尺 × 每尺约0.317米",
+  "tag": "mingwidth"
+}

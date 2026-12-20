@@ -1,0 +1,17 @@
+{
+  "title": "雷火",
+  "clips": [
+    {
+      "shot": "storm"
+    },
+    {
+      "shot": "fire"
+    },
+    {
+      "shot": "ash"
+    },
+    {
+      "shot": "ashcore"
+    }
+  ]
+}

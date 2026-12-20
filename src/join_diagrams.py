@@ -153,8 +153,9 @@ def lintel(c,s,t,cam):
     illuminate(c,np.vstack([net,net[0]]),p,GILT,6,a*dusk)
     circle=cam(ringpath(RCORE,FLOOR+15.631,0,0,tau))
     illuminate(c,circle,q,JADE,6,a)
-    b=fade(l,4.29,s.sec-.017,.517,.361)
-    c.corner(1339,876,'left','upper',156,0,0,b)
+    b=fade(l,3.486,s.sec-.017,.473,.361)
+    # 前一行淡出时接上衬底，待字迹消失后再显示弧梁名称。
+    c.corner(1339,876,'left','upper',156,0,0,fade(l,2.913,s.sec-.017,.447,.361))
     c.word(208,235,'弧形大梁',87,'Medium',JADE,b,7,'left')
     c.word(216,386,'四根合围成圆',58,'Medium',PAPER,b,4,'left')
 def eight(z):
@@ -233,7 +234,7 @@ def cladding(c,s,t,cam):
     if s.n==57:
         a=fade(l,.093,s.sec-.095,.395,.446)
         c.corner(1028,845,'left','upper',156,0,0,a)
-        for j,(text,t0,t1,tag) in enumerate([('椽',.06,2.122,'檩上架椽'),('望板',2.054,4.21,'覆在椽上'),('灰背',4.09,6.978,'瓦下灰层')]):
+        for j,(text,t0,t1,tag) in enumerate([('椽',.06,1.982,'檩上架椽'),('望板',2.081,4.021,'覆在椽上'),('灰背',4.125,6.978,'瓦下灰层')]):
             g=fade(l,t0,t1,.462,.299)
             if not g:continue
             c.word(211,233,text,108,'Medium',PAPER,g,9,'left')

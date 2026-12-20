@@ -118,7 +118,7 @@ def land(c,s,t,cam):
     illuminate(c,ex,sm((l-.21)/3.25),BRIGHT,6,show)
     illuminate(c,inside,sm((l-.847)/2.643),LT,3,show*.864)
     # 先显墙，再强调东西位置
-    m=show*(1-sm((l-3.82)/.52))
+    m=show*(1-sm((l-3.487)/.473))
     c.word(213,246,'天坛坛垣',95,'Medium',PAPER,m,9,'left')
     c.word(216,393,'北圆南方',56,'Medium',GILT,m,8,'left')
     if l>3.51:
@@ -139,7 +139,7 @@ def land(c,s,t,cam):
             c.glow(m,no-9,68,r3)
             c.ring(m,no-9,13,GILT,3,r3,True)
             for j,q in enumerate('北京中轴线'):c.word(m-71,no-596+77*j,q,55,'Medium',BRIGHT,r3,1)
-        c.word(207,187,'南段坛庙方位示意',48,'Medium',BONE,r,4,'left')
+        c.word(207,187,'南段坛庙方位示意',48,'Medium',BONE,show*ramp(l,4.064,4.628),4,'left')
 def draw(c,s,t,cam):
     if s.n in (6,7):directions(c,s,t)
     if s.n==85:land(c,s,t,cam)

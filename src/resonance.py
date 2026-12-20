@@ -17,7 +17,7 @@ def wall(c,s,t,cam):
     if not a:return
     c.corner(1394,1002,'left','upper',169,0,0,a)
     c.word(212,242,'回音壁',105,'Medium',PAPER,a,10,'left')
-    q=fade(l,.59,3.96,.498,.528)
+    q=fade(l,.59,3.634,.498,.444)
     c.word(219,433,'直径',58,'Medium',GILT,q,5,'left')
     c.word(414,433,'61.5 米',92,'Medium',PAPER,q,3,'left')
     # 先顺墙看弧形，再看掠射的多边形折线路径。南门缺口不连线。

@@ -77,8 +77,8 @@ def reveal(c,cam,k,frac,a,rays=True,col=BRIGHT,loud=False):
         u=np.arange(min(n,1+int(n*frac)))[:,None]*tau/n+b
         pts=cam(np.stack([rr*np.cos(u),rr*np.sin(u)+ROUND,np.full((len(u),2),z)],axis=-1))
         for r in pts:c.line(r,col,3 if n<90 else 2,a*(.913 if n<90 else .71),n<90)
-def plaque(c,l,a,number,count):
-    c.corner(1508,1282,'left','upper',158,0,0,a)
+def plaque(c,l,a,number,count,*,shade=True):
+    if shade:c.corner(1508,1282,'left','upper',158,0,0,a)
     legend(c,l,a,'第 %d 圈'%number,'%d 块'%count,pos=(205,285),sz=129)
 def rings(c,s,t,cam):
     l=t-s.begin;v=cam.rc[0]
@@ -99,18 +99,19 @@ def rings(c,s,t,cam):
         plaque(c,l,a*ramp(l,1.741,2.379),1,9)
     if k==1:
         e=sm((l-2.324)/.469)
-        held=1.-sm((l-4.64)/.754)
+        held=1.-sm((l-4.79)/.545)
         p=clip((v-48.039)/.148)
         q=clip((v-48.266)/.156)
         reveal(c,cam,0,1,a*.39,False,LT)
         reveal(c,cam,1,p,a*(1.-.571*e),True,BRIGHT,True)
         reveal(c,cam,2,q,a,True,BRIGHT,True)
-        plaque(c,l,a*fade(l,.183,2.533,.366,.26),2,18)
-        plaque(c,l,a*fade(l,2.52,4.95,.375,.296),3,27)
+        # 三组数字共用衬底，换字时保持石面亮度。
+        c.corner(1508,1282,'left','upper',158,0,0,a*ramp(l,.183,.549))
+        plaque(c,l,a*fade(l,.183,2.407,.366,.26),2,18,shade=False)
+        plaque(c,l,a*fade(l,2.51,4.687,.375,.296),3,27,shade=False)
         if held<1:
             m=a*(1-held)
-            c.corner(1377,1196,'left','upper',163,0,0,m)
-            legend(c,l-4.64,m,'相邻两圈','相差 9 块',pos=(203,285),sz=102)
+            legend(c,l-4.79,m,'相邻两圈','相差 9 块',pos=(203,285),sz=102)
     if k==2:
         f=ramp(l,3.213,4.363)
         for j in range(3,8):
@@ -127,14 +128,14 @@ def rings(c,s,t,cam):
         r=(1-f)*a
         reach=clip((v-49.973)/.122)
         reveal(c,cam,26,reach,r,True,BRIGHT,True)
-        plaque(c,l,a*fade(l,.416,3.822,.575,.405),27,243)
+        c.corner(1443,1660,'left','upper',182,0,0,a*ramp(l,.416,.991))
+        plaque(c,l,a*fade(l,.416,3.594,.575,.372),27,243,shade=False)
         if f>0:
             for i in range(3):
                 g=ramp(l,3.61+.184*i,4.566+.184*i)
                 r1,r2,z,n=band(9*i+8)
                 illuminate(c,cam(ringpath(r2,z,ROUND)),g,[LT,GILT,BRIGHT][i],5 if i==2 else 4,a)
             q=f*a
-            c.corner(1443,1660,'left','upper',182,0,0,q)
             c.word(213,237,'扇面石   ·   二十七圈',53,'Medium',GILT,q,4,'left')
             for j,(name,num) in enumerate([('上层','405'),('中层','1,134'),('下层','1,863')]):
                 p=ramp(l,3.714+j*.225,4.387+j*.225)*a;y=418+124*j

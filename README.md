@@ -8,6 +8,16 @@
 
 **[下载 54 秒节选](examples/roof.mp4?raw=true)**（720p，7.9 MB，中文字幕，无声） · [在 X 看 11 分钟有声正片（共 5 段）](https://x.com/kelaocai/status/2134939030064369868)
 
+## 直接下载三维模型
+
+| 下载 | 大小 | 适合用途 |
+|---|---:|---|
+| [Blender 完整动画工程](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Blender-v1.0.0.zip) | 400 MB | 91 台相机，10 分钟营造动画。解压后用 Blender 5.3 打开 `Tiantan.blend`。 |
+| [轻量 GLB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Lite-v1.0.0.glb) | 28.6 MB | 浏览落成后的静态建筑群。查看器需支持 `EXT_mesh_gpu_instancing`。 |
+| [独立构件包](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Components-v1.0.0.zip) | 314 MB | 10 份可单独打开的 Blender 文件，从一组斗栱到整座祈年殿。 |
+
+[版本说明与校验值](https://github.com/kelaocai/tiantan/releases/tag/v1.0.0) · [模型许可 · CC BY 4.0](LICENSE-CONTENT.md)
+
 ## 直接看分镜，免安装
 
 [打开全部 91 个分镜](docs/SHOTS.md)，对照画面看解说、查出处。想看屋顶怎么搭，可以从[第 52 镜](docs/SHOTS.md#11从斗口到屋檐)开始。点镜名看工程文件，点资料编号查原始出处。

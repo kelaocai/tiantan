@@ -8,6 +8,16 @@ What holds up the sweeping eaves of Beijing’s Hall of Prayer for Good Harvests
 
 **[Download a 54-second clip](examples/roof.mp4?raw=true)** (720p, 7.9 MB, Chinese subtitles, silent) · [Watch the 11-minute film with sound on X in five parts](https://x.com/kelaocai/status/2134939030064369868)
 
+## Download the 3D models
+
+| Download | Size | What you get |
+|---|---:|---|
+| [Animated Blender scene](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Blender-v1.0.0.zip) | 400 MB | 91 cameras and 10 minutes of construction animation. Extract and open `Tiantan.blend` in Blender 5.3. |
+| [Lightweight GLB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Lite-v1.0.0.glb) | 28.6 MB | Static temple complex for viewers supporting `EXT_mesh_gpu_instancing`. |
+| [Component kit](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Components-v1.0.0.zip) | 314 MB | 10 independent Blender files, from one bracket set to the Hall of Prayer. |
+
+[Release notes and checksums](https://github.com/kelaocai/tiantan/releases/tag/v1.0.0) · [Model licence · CC BY 4.0](LICENSE-CONTENT.en.md)
+
 ## Explore the storyboard in your browser
 
 [Browse all 91 shots](docs/SHOTS.en.md) or [jump to shot 52](docs/SHOTS.en.md#11-from-the-notch-to-the-eaves) to see how the roof takes shape. Read the narration and check the sources alongside each still. Click a shot title for its files or a reference code for the source.

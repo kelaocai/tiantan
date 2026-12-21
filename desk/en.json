@@ -1,0 +1,971 @@
+{
+  "title": "Building the Temple of Heaven · Timber, Stone and Light",
+  "chapters": {
+    "twist": "The first column",
+    "map": "Separate rites for Heaven and Earth",
+    "unmake": "From straight eaves to round",
+    "change": "Three colours become one",
+    "grow": "Paired rulers",
+    "heart": "Counting from the centre",
+    "walls": "A round altar within square walls",
+    "storm": "Lightning and fire",
+    "hoist": "Four seasons and twelve double hours",
+    "beam": "A round beam over a square opening",
+    "dou": "From the notch to the eaves",
+    "boards": "How the roof sheds water",
+    "well": "The dragon and phoenix caisson",
+    "cap": "Crowning the roof",
+    "archive": "Lettering beneath the eaves",
+    "echo": "One clap, three echoes",
+    "axis": "Two altars on one axis",
+    "doors": "First Xin day of the year",
+    "land": "Circles in the northern sky",
+    "credits": "Production and sources"
+  },
+  "shots": {
+    "twist": {
+      "name": "The hoisting rope",
+      "narration": "",
+      "note": "Yongle era. Rigging and lifting motions are inferred.",
+      "locate": "Visit Beijing, Changes in the Temple of Heaven and Its Rites",
+      "era": "Southern Beijing"
+    },
+    "seat": {
+      "name": "The first column",
+      "narration": "The hemp rope slowly slackens. The foot of the column settles on its stone base.",
+      "note": "Reconstructed junction of post and base in the Hall of Great Sacrifice.",
+      "locate": "Visit Beijing, Changes in the Temple of Heaven and Its Rites",
+      "era": "Ming · Yongle"
+    },
+    "posts": {
+      "name": "Rows of timber",
+      "narration": "Six hundred years ago, south of Beijing. Would you recognize the Temple of Heaven?",
+      "note": "The lost hall is shown with eleven bays, following one account.",
+      "locate": "Changes in the Temple of Heaven and Its Rites, Hall of Great Sacrifice",
+      "era": "Ming · Yongle"
+    },
+    "square": {
+      "name": "Beams and ties",
+      "narration": "Follow the feet of the columns. Row after row, nothing but straight lines.",
+      "note": "Rectilinear plan with illustrative beam joints.",
+      "locate": "Beijing municipal portal, Beijing Stories, Hall of Great Sacrifice",
+      "era": "Ming · Yongle"
+    },
+    "yellow": {
+      "name": "Two tiers of yellow tiles",
+      "narration": "In 1420, the Altar of Heaven and Earth was complete. Both were worshipped together under the double yellow eaves of the Hall of Great Sacrifice.",
+      "note": "Li Weiwei describes a square hall with double yellow eaves.",
+      "locate": "UNESCO World Heritage List, no. 881, brief synthesis",
+      "era": "1420"
+    },
+    "map": {
+      "name": "Four suburban altars",
+      "narration": "A hundred and ten years later, the Jiajing emperor decided to worship Heaven and Earth separately.",
+      "note": "Separate rites resumed in the ninth year of Jiajing.",
+      "locate": "UNESCO World Heritage List, no. 881, entry for 1530",
+      "era": "1530"
+    },
+    "move": {
+      "name": "Sun east, Moon west",
+      "narration": "Outside the capital, Heaven to the south, Earth to the north, the Sun to the east and the Moon to the west.",
+      "note": "Directions illustrated after Qi Rui, Looking Up at 5,000 Years.",
+      "locate": "Beijing Stories, rites in the four suburbs",
+      "era": "Ming · Jiajing"
+    },
+    "ming": {
+      "name": "Glazed altar",
+      "narration": "South of the hall rose the three tiers of the Circular Mound. Blue glazed tiles covered the paving and balustrades.",
+      "note": "The blue glaze is recorded in Chunming mengyu lu.",
+      "locate": "Li Zhongyi, Circular Mound dimensions, `1, notes 3 and 4",
+      "era": "1530"
+    },
+    "mingwide": {
+      "name": "Measuring the tiers",
+      "narration": "Using a Ming ivory ruler, we estimate the diameter of the top tier at 18.7 metres.",
+      "note": "Five zhang and nine chi, at about 0.317 m per chi.",
+      "locate": "Li Zhongyi, `1, citing Yang Kuan on historic measures",
+      "era": "Ming · Jiajing"
+    },
+    "vault8": {
+      "name": "Eight columns",
+      "narration": "North of the mound, Taishen Hall, home to the spirit tablets for the rites of Heaven, was also to be rebuilt.",
+      "note": "Taishen Hall was remodelled and Chengzhen Gate moved north.",
+      "locate": "Beijing Municipal Cultural Heritage Bureau, `3, note 17 and fig. 3",
+      "era": "1538"
+    },
+    "green": {
+      "name": "Green double eaves",
+      "narration": "In 1538 the rebuilt Imperial Vault of Heaven had two tiers of eaves covered in green tiles.",
+      "note": "Based on redrawn illustrations from Tiantan zhi and the Wanli edition of the Ming statutes.",
+      "locate": "Li Zhongyi, Circular Mound dimensions, `3, figs. 3–4",
+      "era": "Ming · Jiajing 17"
+    },
+    "unmake": {
+      "name": "Taking down the hall",
+      "narration": "Three years later, work began to dismantle the Hall of Great Sacrifice to the north. Off came the yellow tiles, then the great timbers.",
+      "note": "The rebuild served the autumn rite in the Ming Hall.",
+      "locate": "Visit Beijing, removal of the hall in Jiajing 20",
+      "era": "1541"
+    },
+    "stone": {
+      "name": "Raising the platform",
+      "narration": "A new hall for the great autumn offering would stand on the same site.",
+      "note": "Li Zhongyi discusses the former site in `4.",
+      "locate": "Stories of Beijing’s Central Axis, autumn offerings",
+      "era": "Ming · Jiajing"
+    },
+    "slab": {
+      "name": "White stone rails",
+      "narration": "The new hall stood on three tiers. One by one, white stone panels followed the curve.",
+      "note": "Present diameters from the bottom up are 90.3, 79.3 and 68.2 m.",
+      "locate": "Beijing Parks, Hall of Prayer, three-tier platform",
+      "era": "Ming · Jiajing"
+    },
+    "redrise": {
+      "name": "Square core, round eaves",
+      "narration": "The column layout changed. Posts rose one by one around a circle. Straight eaves gave way to curves.",
+      "note": "The surviving structure informs the inferred Ming interior.",
+      "locate": "Stories of Beijing’s Central Axis, form of the Hall of Great Offering",
+      "era": "Ming · Jiajing"
+    },
+    "rise": {
+      "name": "Three colours",
+      "narration": "In 1545 the Hall of Great Offering was complete. Look up. Three tiers of eaves, three colours.",
+      "note": "Construction began in 1542 and ended in 1545.",
+      "locate": "Visit Beijing, completion in Jiajing 24",
+      "era": "1545"
+    },
+    "colors": {
+      "name": "Heaven, Earth and life",
+      "narration": "Blue above for Heaven. Yellow in the middle for Earth. Green below for all living things.",
+      "note": "Li Weiwei’s interpretation of the three colours.",
+      "locate": "China News Service, Li Weiwei on the three eaves",
+      "era": "Ming · Jiajing"
+    },
+    "change": {
+      "name": "Removing the tiles",
+      "narration": "More than two centuries passed. Under the Qianlong emperor, scaffolding went up again.",
+      "note": "Repairs were proposed in 1749. Work at the northern altar began in 1750.",
+      "locate": "Cao Peng, Temple of Heaven, before fig. 16",
+      "era": "Qing · Qianlong"
+    },
+    "blue": {
+      "name": "One shade of blue",
+      "narration": "All three roofs took on the same blue glaze. In 1751 the hall received a new name, the Hall of Prayer for Good Harvests.",
+      "note": "Renamed in 1751. Li Zhongyi separately dates the inscription to 1753.",
+      "locate": "Beijing Stories, tile replacement and renaming in Qianlong 16",
+      "era": "1751"
+    },
+    "swapvault": {
+      "name": "A new vault roof",
+      "narration": "The next year, the Imperial Vault of Heaven to the south gained a single tier of eaves. Blue tiles carried a golden finial.",
+      "note": "Single-eaved, pointed roof introduced in Qianlong 17.",
+      "locate": "Beijing Municipal Cultural Heritage Bureau, `3, notes 18–20",
+      "era": "1752"
+    },
+    "grow": {
+      "name": "Enlarging the mound",
+      "narration": "The Circular Mound needed more space too. Once the ritual vessels were laid out, little room remained for the ceremony.",
+      "note": "The larger terraces formed part of repairs completed in 1753.",
+      "locate": "Li Zhongyi, `1, and Cao Peng, fig. 16",
+      "era": "Qing · Qianlong"
+    },
+    "scale": {
+      "name": "Paired rulers",
+      "narration": "Laying out the new altar took two rulers. An ancient measure for diameter, a builder’s measure for height.",
+      "note": "About 26 cm per ancient chi and 32 cm per builder’s chi.",
+      "locate": "Jin Liang, Tiantan zhilüe, ch. 2, ``3 and 6",
+      "era": "Qing · Qianlong"
+    },
+    "plan": {
+      "name": "Three nested circles",
+      "narration": "These were the paired rulers. In ancient units the diameters were nine, fifteen and twenty-one zhang. Forty-five in all.",
+      "note": "The three diameters total 45 ancient zhang.",
+      "locate": "Li Zhongyi, `1, notes 5, 6 and 8",
+      "era": "Qing · Qianlong"
+    },
+    "profile": {
+      "name": "Three stone tiers",
+      "narration": "The top tier now measured over twenty-three metres across. Blue-grey Aiyeqing stone replaced the paving.",
+      "note": "The three recorded heights add up to 5.17 m.",
+      "locate": "Beijing Parks, Circular Mound, and Li Zhongyi, `1, note 7",
+      "era": "Qing · Qianlong"
+    },
+    "heart": {
+      "name": "Heart of Heaven",
+      "narration": "At the centre lies the Heart of Heaven stone. Let’s count outwards from here.",
+      "note": "The centre stone is counted separately from the fan-shaped stones.",
+      "locate": "Zhou Qian, The Number Code of the Circular Mound",
+      "era": "Qing · Qianlong"
+    },
+    "nine": {
+      "name": "The first ring",
+      "narration": "Nine stones in the first ring. Odd numbers were yang, and nine is the largest single-digit yang number.",
+      "note": "The first ring has nine stones.",
+      "locate": "Circular Mound, upper tier, and Qi Rui on numbers and Heaven",
+      "era": "Qing · Qianlong"
+    },
+    "two": {
+      "name": "Nine more each time",
+      "narration": "Eighteen in the second ring. Twenty-seven in the third. Each ring adds nine.",
+      "note": "Nine rings on the upper tier, rising by nine each time.",
+      "locate": "Zhou Qian, Reading Times, no. 12, 2022",
+      "era": "Qing · Qianlong"
+    },
+    "eightyone": {
+      "name": "Paving the top",
+      "narration": "Eighty-one in the ninth ring. The top tier alone holds four hundred and five fan-shaped stones.",
+      "note": "9 × (1 + 2 + … + 9) = 405.",
+      "locate": "Beijing Parks, Circular Mound, upper paving",
+      "era": "Qing · Qianlong"
+    },
+    "outer": {
+      "name": "Twenty-seven rings",
+      "narration": "The twenty-seventh ring has 243. All three tiers together have 3,402.",
+      "note": "Nine rings per tier, 3,402 fan-shaped stones in all.",
+      "locate": "Circular Mound, tier counts checked against Zhou Qian",
+      "era": "Qing · Qianlong"
+    },
+    "steps": {
+      "name": "Nine steps each way",
+      "narration": "From any direction, it takes nine steps to climb each tier.",
+      "note": "Four flights of nine per tier, interpreted by Qi Rui.",
+      "locate": "Beijing Parks, Circular Mound, four stairways",
+      "era": "Qing · Qianlong"
+    },
+    "raild": {
+      "name": "The proposed railing",
+      "narration": "The original plan called for 360 panels. Then the plan changed.",
+      "note": "Li Weiwei identifies 360 as a proposal.",
+      "locate": "Cao Peng, Temple of Heaven, fig. 16 and design notes",
+      "era": "Qing · Qianlong"
+    },
+    "rail": {
+      "name": "The finished railing",
+      "narration": "The finished altar has 36 above, 72 in the middle and 108 below.",
+      "note": "Counts level panels only, excluding sloping stair rails.",
+      "locate": "Li Weiwei, Beijing Stories, counts by tier",
+      "era": "Qing · Qianlong"
+    },
+    "lines": {
+      "name": "The count of Qian",
+      "narration": "That makes 216. Twenty-four times nine, and the number of counting stalks for Qian in the Book of Changes.",
+      "note": "216 for Qian plus 144 for Kun gives 360.",
+      "locate": "Book of Changes, Great Commentary I, Great Expansion passage, and Cao Peng, fig. 16",
+      "era": "Qing · Qianlong"
+    },
+    "walls": {
+      "name": "Circle within a square",
+      "narration": "Step back. A round wall surrounds the altar. Beyond it stands a square one.",
+      "note": "These two low enclosure walls are called wei.",
+      "locate": "Li Zhongyi, `2, notes 14–15",
+      "era": "Qing · Qianlong"
+    },
+    "gate": {
+      "name": "Lingxing gates",
+      "narration": "Two walls, four directions and three Lingxing gates at each crossing. Twenty-four in all.",
+      "note": "2 enclosures × 4 directions × 3 gates.",
+      "locate": "Beijing Daily, 11 June 2024, Lingxing gates",
+      "era": "Qing · Qianlong"
+    },
+    "walk": {
+      "name": "The central passage",
+      "narration": "The middle gateway on the north–south route was reserved for the spirit tablet. Even the emperor passed to the east.",
+      "note": "The central north and south gates are tallest. The imperial route runs east of centre.",
+      "locate": "Beijing Daily, gate heights at the Circular Mound",
+      "era": "Qing · Qianlong"
+    },
+    "winter": {
+      "name": "Winter solstice",
+      "narration": "At the winter solstice the emperor worshipped Heaven here. No eaves overhead. Only sky.",
+      "note": "Setting of the winter solstice rites.",
+      "locate": "Beijing Municipal Cultural Heritage Bureau, Circular Mound rites",
+      "era": "Winter solstice"
+    },
+    "storm": {
+      "name": "A storm gathers",
+      "narration": "In 1889 a thunderstorm swept over the Hall of Prayer to the north.",
+      "note": "Day 24 of the eighth lunar month, Guangxu 15.",
+      "locate": "Ministry of Culture and Tourism, repair history",
+      "era": "1889"
+    },
+    "fire": {
+      "name": "Lightning",
+      "narration": "",
+      "note": "The fire follows historical accounts. Its spread and duration are illustrative.",
+      "locate": "Stories of Beijing’s Central Axis, lightning strike",
+      "era": "Guangxu 15"
+    },
+    "ash": {
+      "name": "After the rain",
+      "narration": "Lightning set the hall ablaze and destroyed it.",
+      "note": "Lightning fire of Guangxu 15. The ruins are illustrative.",
+      "locate": "Ministry of Culture and Tourism, 30 April 2006",
+      "era": "1889"
+    },
+    "ashcore": {
+      "name": "Finding the column bases",
+      "narration": "To rebuild on the same site, they first had to find where every column had stood.",
+      "note": "The plan followed the old dimensions. The order of work is inferred.",
+      "locate": "Cao Peng, before fig. 18, post-fire survey",
+      "era": "Qing · Guangxu"
+    },
+    "hoist": {
+      "name": "Timbers rise again",
+      "narration": "The next year, hemp ropes pulled taut again. At the heart of the hall, four Dragon Well columns formed a square.",
+      "note": "The hoist illustrates the square arrangement of the four central posts.",
+      "locate": "Cao Peng, fig. 18, work begins in Guangxu 16",
+      "era": "1890"
+    },
+    "tall": {
+      "name": "Dragon Well columns",
+      "narration": "Each is 1.2 metres across and 19.2 metres tall. Follow one up with your eyes.",
+      "note": "Beijing Parks reports the same diameter for all four, 6 November 2018.",
+      "locate": "Beijing Parks, The 28 Columns of the Hall of Prayer",
+      "era": "Qing · Guangxu"
+    },
+    "four": {
+      "name": "Four seasons",
+      "narration": "These columns carry another meaning. The central four stand for spring, summer, autumn and winter.",
+      "note": "A traditional reading of the column counts and time cycles.",
+      "locate": "Beijing Parks, 6 November 2018",
+      "era": "Qing · Guangxu"
+    },
+    "months": {
+      "name": "Months",
+      "narration": "The next ring of twelve inner columns stands for the twelve months.",
+      "note": "The twelve jin columns support the middle eaves.",
+      "locate": "The 28 Columns of the Hall of Prayer, middle ring",
+      "era": "Qing · Guangxu"
+    },
+    "hours": {
+      "name": "Day and night",
+      "narration": "The twelve outer columns mark the twelve double hours of a day.",
+      "note": "Traditional interpretation of the twelve eaves columns.",
+      "locate": "Li Qianlang, Forbidden City, p. 6, label 7",
+      "era": "Qing · Guangxu"
+    },
+    "twentyfour": {
+      "name": "Solar terms",
+      "narration": "The two rings together make twenty-four, the number of solar terms in a year.",
+      "note": "The count is symbolic. Individual posts do not mark specific solar terms.",
+      "locate": "Li Weiwei interview, two outer rings",
+      "era": "Qing · Guangxu"
+    },
+    "twentyeight": {
+      "name": "Lunar mansions",
+      "narration": "Add the central four and there are twenty-eight columns reaching the ground, for the twenty-eight lunar mansions.",
+      "note": "4 + 12 + 12 = 28.",
+      "locate": "Temple of Heaven Park, symbolism of the three rings",
+      "era": "Qing · Guangxu"
+    },
+    "beam": {
+      "name": "Beams around the opening",
+      "narration": "Four beams frame a square opening. Four curved beams form a ring above it.",
+      "note": "Page 6, labels 11–12, and the cutaway on page 7.",
+      "locate": "Li Qianlang, Forbidden City, no. 2, 2009",
+      "era": "Qing · Guangxu"
+    },
+    "short": {
+      "name": "Eight short posts",
+      "narration": "Eight short posts, or tongzhu, stand on those curved beams. Their feet never touch the floor.",
+      "note": "All eight posts rest on the beams.",
+      "locate": "Li Qianlang, label 13, and Li Weiwei interview",
+      "era": "Qing · Guangxu"
+    },
+    "three6": {
+      "name": "Celestial spirits",
+      "narration": "With the twenty-eight below, that makes thirty-six, echoing the thirty-six celestial spirits.",
+      "note": "The reading is symbolic. The structure has four tall posts, eight short posts and two rings of twelve.",
+      "locate": "China Grand Canal Museum, Yangzhou, Hall of Prayer model",
+      "era": "Qing · Guangxu"
+    },
+    "dou": {
+      "name": "The base block",
+      "narration": "What supports eaves that reach so far out? Start with this notch.",
+      "note": "Schematic view of a dougong bracket base and its notch.",
+      "locate": "Wang Guixiang, How Was the Hall of Prayer Built?",
+      "era": "Qing · Guangxu"
+    },
+    "unit": {
+      "name": "The cai module",
+      "narration": "Li Jie wrote the Yingzao Fashi in the Northern Song. Liang Sicheng annotated it. Li Jie takes the cai as the basis of the system.",
+      "note": "The words about the cai are Li Jie’s own.",
+      "locate": "Li Jie, Yingzao Fashi, vol. 4, structural carpentry",
+      "era": "Building measures"
+    },
+    "slot": {
+      "name": "The doukou notch",
+      "narration": "One dimension sets the scale for the rest. Qing carpenters often used the width of this notch, the doukou.",
+      "note": "Width of the front notch for the projecting bracket arms. See Li Qianlang, label 12.",
+      "locate": "Qing construction regulations, vol. 28, intermediate bracket sets",
+      "era": "Qing carpentry"
+    },
+    "join": {
+      "name": "Reaching outwards",
+      "narration": "Arms fit into the block and cross in layers. Each reaches farther out to carry the eaves.",
+      "note": "Exploded view of the cantilever principle.",
+      "locate": "Wang Guixiang, bracket sets",
+      "era": "Qing · Guangxu"
+    },
+    "round": {
+      "name": "Curved purlins",
+      "narration": "Rings of purlins climb higher and higher, giving the roof its slope.",
+      "note": "Purlins carry the rafters. The roof curve is inferred.",
+      "locate": "Wang Guixiang, roofing",
+      "era": "Qing · Guangxu"
+    },
+    "boards": {
+      "name": "Rafters and boards",
+      "narration": "Rafters span the purlins. Boards cover the rafters. A bed of lime mortar must be tamped down before the tiles go on.",
+      "note": "Rafters, sheathing boards and mortar bedding.",
+      "locate": "Wang Guixiang, How Was the Hall of Prayer Built?",
+      "era": "Qing · Guangxu"
+    },
+    "tile": {
+      "name": "Laying tiles",
+      "narration": "Between two rows of rounded cover tiles runs a channel for rainwater.",
+      "note": "Pan tiles carry water. Cover tiles seal the joints. Drainage is illustrated.",
+      "locate": "Forbidden City, p. 6, label 2",
+      "era": "Qing · Guangxu"
+    },
+    "thin": {
+      "name": "Tapering tile rows",
+      "narration": "The closer to the summit, the shorter the circumference. To fit the same number of rows, each tile must narrow.",
+      "note": "Tile widths decrease towards the apex.",
+      "locate": "Li Qianlang, Forbidden City, upper eaves, label 2",
+      "era": "Qing · Guangxu"
+    },
+    "well": {
+      "name": "Looking up",
+      "narration": "The roof converges at its peak. Step inside and the ceiling above you draws inward, layer by layer.",
+      "note": "The roof underside and the caisson ceiling are distinct structural layers.",
+      "locate": "Li Qianlang, cutaway, label 14",
+      "era": "Qing · Guangxu"
+    },
+    "brackets": {
+      "name": "The caisson ceiling",
+      "narration": "Open a modern edition of Liang Sicheng’s commentary on the Yingzao Fashi. The section on octagonal caissons includes a picture of this hall.",
+      "note": "The illustration appears in supplementary material in the modern edition.",
+      "locate": "Liang’s annotated Yingzao Fashi, douba caisson",
+      "era": "Qing · Guangxu"
+    },
+    "grid": {
+      "name": "Ceiling rings",
+      "narration": "The Song method differs from the Qing work here. Two layers of brackets support each tier of ceiling.",
+      "note": "The form follows images of the hall. Song dimensions were not transferred.",
+      "locate": "Beijing Parks, Hall of Prayer, caisson construction",
+      "era": "Qing · Guangxu"
+    },
+    "inlay": {
+      "name": "The central medallion",
+      "narration": "The panel at the centre is called the mingjing, the bright mirror.",
+      "note": "The insertion direction is for the exploded view.",
+      "locate": "Li Qianlang, p. 6, caption to the upward view",
+      "era": "Qing · Guangxu"
+    },
+    "dragon": {
+      "name": "Dragon whiskers and scales",
+      "narration": "Light grazes the horns, curls around the long whiskers and catches each scale in turn.",
+      "note": "Redrawn line by line from footage of the carving. The depth of the relief is inferred.",
+      "locate": "CCTV-4, Hall of Prayer Caisson, 00:46–00:49",
+      "era": "The dragon and phoenix caisson"
+    },
+    "bird": {
+      "name": "Phoenix feathers",
+      "narration": "Look down to the left. A phoenix lifts its head.",
+      "note": "Dragon and phoenix relief redrawn with reference to photos from Temple of Heaven Park.",
+      "locate": "Beijing Daily online, 20 March 2025, close-up of the centre",
+      "era": "The dragon and phoenix caisson"
+    },
+    "nest": {
+      "name": "Dragon and phoenix",
+      "narration": "",
+      "note": "Reconstruction of the gilded centre and three rings of ceiling coffers.",
+      "locate": "Beijing Parks, gilded dragon and phoenix relief",
+      "era": "The dragon and phoenix caisson"
+    },
+    "cap": {
+      "name": "Setting the finial",
+      "narration": "Back on the roof, the gilded finial slowly settles into place.",
+      "note": "The lifting path of the gilded finial is inferred.",
+      "locate": "Forbidden City, p. 6, label 1",
+      "era": "Qing · Guangxu"
+    },
+    "off": {
+      "name": "Taking down the scaffolds",
+      "narration": "In 1896 the Hall of Prayer was rebuilt.",
+      "note": "Construction ended in 1896. Formal acceptance is dated separately.",
+      "locate": "Ministry of Culture and Tourism, repair history",
+      "era": "1896"
+    },
+    "bright": {
+      "name": "The hall revealed",
+      "narration": "The scaffolds are gone. From below, can you still find those eight short posts?",
+      "note": "The survey series records formal acceptance in March 1899.",
+      "locate": "Li Qianlang, cutaway, frame and exterior",
+      "era": "Qing · Guangxu"
+    },
+    "archive": {
+      "name": "An early photograph",
+      "narration": "In 1900 a photographer captured the hall as it looked in the last years of the Qing.",
+      "note": "Archival photograph by C. E. O’Keefe, 1900.",
+      "locate": "US National Archives, 111-SC-75017",
+      "era": "1900"
+    },
+    "tablet": {
+      "name": "Gold lettering",
+      "narration": "Then, two columns in Manchu and Chinese. Today three Chinese characters in gold stand at the centre of a blue field.",
+      "note": "The modern plaque was traced from the original. A repair report gives a height of 4.3 m.",
+      "locate": "Li Zhongyi, Changing Inscriptions at the Temple of Heaven",
+      "era": "Today"
+    },
+    "hhtab": {
+      "name": "The vault plaque",
+      "narration": "Follow the axis south. Another plaque reads Imperial Vault of Heaven.",
+      "note": "Lettering traced from a photograph of the present plaque dated 31 March 2014.",
+      "locate": "Daniel Case, photograph of the Imperial Vault of Heaven",
+      "era": "Today"
+    },
+    "echo": {
+      "name": "The Echo Wall",
+      "narration": "The wall measures 61.5 metres across. A voice can travel far along its smooth curve.",
+      "note": "Height 3.72 m, thickness 0.9 m. Acoustic tests by Tang Dingyuan.",
+      "locate": "Wang Guixiang’s measurements and Li Zhongyi, `3, note 21",
+      "era": "Today"
+    },
+    "clap": {
+      "name": "Three-Echo Stone",
+      "narration": "Count out from the steps. The third slab is the Three-Echo Stone. When all is quiet, clap once.",
+      "note": "The third white slab. The sound that follows is simulated.",
+      "locate": "Beijing Parks, Three-Echo Stone outside the Imperial Vault",
+      "era": "Today"
+    },
+    "heard": {
+      "name": "Three returns",
+      "narration": "In the right conditions you can hear three echoes.",
+      "note": "Reflections from the side halls and circular wall. Simulated sound.",
+      "locate": "Visit Beijing, acoustic tests by the park and Heilongjiang University",
+      "era": "Today"
+    },
+    "hear": {
+      "name": "Voice at the centre",
+      "narration": "Farther south, back at the mound, stand on the Heart of Heaven stone and whisper “Heaven”.",
+      "note": "Sound reflects from the railing. The Three-Echo Stone is in a different courtyard.",
+      "locate": "Visit Beijing, Tourism magazine, centre stone",
+      "era": "Today"
+    },
+    "sound": {
+      "name": "Reflections in stone",
+      "narration": "Sound returns from the balustrade in about seven hundredths of a second, almost merging with your voice.",
+      "note": "About 23 m of travel, simulated with a delay of about 70 ms.",
+      "locate": "Centre stone accounts, checked against the top tier diameter",
+      "era": "Today"
+    },
+    "axis": {
+      "name": "Two altars, one axis",
+      "narration": "Among Qing Beijing’s nine altars and eight temples, the Temple of Heaven alone holds two altars, the Circular Mound and the Altar of Prayer for Grain.",
+      "note": "Circular Mound to the south, Altar of Prayer for Grain to the north.",
+      "locate": "Beijing municipal portal, Nine Altars and Eight Temples, and Li Weiwei interview",
+      "era": "Today"
+    },
+    "bridge": {
+      "name": "Danbi Bridge",
+      "narration": "Turn north. The path rises gently underfoot along the 360 metres of Danbi Bridge.",
+      "note": "The 360 m causeway rises from south to north.",
+      "locate": "Beijing Parks, Danbi Bridge",
+      "era": "Today"
+    },
+    "corridor": {
+      "name": "Seventy-two bays",
+      "narration": "East of the hall lies a covered path. Count the bays. Seventy-two.",
+      "note": "Originally 75 bays, reduced to 72 in Qianlong 17.",
+      "locate": "Beijing Parks, 2023 corridor repairs",
+      "era": "Today"
+    },
+    "under": {
+      "name": "Carrying the offerings",
+      "narration": "Offerings once came this way from the Divine Kitchen.",
+      "note": "From the kitchen to the east brick gate. The corridor was opened along its sides in 1937.",
+      "locate": "Beijing Parks, The 72-Bay Corridor",
+      "era": "Today"
+    },
+    "doors": {
+      "name": "Light through the lattice",
+      "narration": "Under the Qing, on the first Xin day of the first lunar month, the emperor prayed here for a plentiful harvest.",
+      "note": "The Qing calendar specified the first day bearing the heavenly stem Xin in month one.",
+      "locate": "China News Service, Li Weiwei on prayers for grain",
+      "era": "Today"
+    },
+    "peony": {
+      "name": "Raised gilding",
+      "narration": "Sunlight passes through the lattice. On the red columns, waves and cliffs. Above them, trailing lotus scrolls.",
+      "note": "Raised paste lines and gold leaf, 30 June 2022.",
+      "locate": "Temple of Heaven Park, Dragon Well Columns",
+      "era": "Today"
+    },
+    "light": {
+      "name": "Light through the seasons",
+      "narration": "Draw raised lines with paste, then lay on gold leaf. A glimmer of light traces an entire flower.",
+      "note": "Gilding applied over raised lines of paste.",
+      "locate": "Beijing Parks, painted columns",
+      "era": "Today"
+    },
+    "land": {
+      "name": "Temple and city",
+      "narration": "From above, the enclosure curves in the north and squares off in the south. Across the central axis, the Temple of Heaven in the east faces the Altar of Agriculture in the west.",
+      "note": "Round north and square south. The two complexes stand either side of the axis.",
+      "locate": "Li Zhongyi, `4, fig. 5",
+      "era": "Beijing"
+    },
+    "center": {
+      "name": "Beijing Central Axis",
+      "narration": "Today the Temple of Heaven is one of the fifteen components of the Beijing Central Axis World Heritage property.",
+      "note": "The axis was inscribed in 2024.",
+      "locate": "Beijing Municipal Cultural Heritage Bureau, inscription of Beijing Central Axis",
+      "era": "Beijing"
+    },
+    "sky": {
+      "name": "Star trails",
+      "narration": "Look north. Stars trace arcs around the celestial pole.",
+      "note": "Time-compressed illustration of northern star trails.",
+      "locate": "Qi Rui, Looking Up at 5,000 Years, circles and the sky",
+      "era": "Southern Beijing"
+    },
+    "time": {
+      "name": "Spring returns",
+      "narration": "Masons pave outwards from the centre. Tilers work upwards from the eaves. For six centuries, people have shared one hope.",
+      "note": "Two circular structures and two directions of work.",
+      "locate": "Qi Rui on circles and time, Li Qianlang on tapering tiles",
+      "era": "Southern Beijing"
+    },
+    "end": {
+      "name": "Prayer for the harvest",
+      "narration": "May the seeds we sow in spring bear grain in autumn.",
+      "note": "A prayer for an abundant harvest.",
+      "locate": "Temple of Heaven Park, early spring prayers for grain",
+      "era": "Temple of Heaven, Beijing"
+    },
+    "credits": {
+      "name": "Construction and research",
+      "narration": "",
+      "note": "See the shot notes for principal sources and links.",
+      "locate": "Temple of Heaven Park Administration and Tianjin University School of Architecture",
+      "era": ""
+    },
+    "after": {
+      "name": "Images and production",
+      "narration": "",
+      "note": "The filmmaker supplies fonts, sound, archival photos and inscription artwork separately.",
+      "locate": "Open-source project",
+      "era": ""
+    }
+  },
+  "refs": {
+    "U": {
+      "short": "UNESCO",
+      "title": "UNESCO World Heritage Centre, Temple of Heaven: an Imperial Sacrificial Altar in Beijing",
+      "section": "Property 881. First paragraph of the brief synthesis in English."
+    },
+    "M": {
+      "short": "Beijing heritage bureau · Li Zhongyi",
+      "title": "Li Zhongyi, Architectural Dimensions of the Circular Mound at Beijing’s Temple of Heaven",
+      "section": "Beijing Municipal Cultural Heritage Bureau, 31 January 2024. Sections 1–4 and notes."
+    },
+    "C": {
+      "short": "Cao Peng · Architectural survey",
+      "title": "Wang Qiheng, ed., Cao Peng, Survey of Ancient Chinese Architecture, Altars and Temples, Temple of Heaven",
+      "section": "Temple of Heaven Park and Tianjin University School of Architecture, China Architecture & Building Press, 2021. Linked excerpt, especially figs. 6, 16 and 18 and nearby text."
+    },
+    "V": {
+      "short": "Visit Beijing · Central Axis",
+      "title": "Walking Beijing’s Central Axis, Changes in the Temple of Heaven and Its Rites",
+      "section": "Altar of Prayer for Grain and Hall of Great Sacrifice sections. Distinguish groundbreaking from completion."
+    },
+    "E": {
+      "short": "Beijing Stories · Li Weiwei",
+      "title": "Li Weiwei, Why the Jiajing Emperor Rebuilt the Temple with a Multicoloured Roof",
+      "section": "Beijing municipal portal. Hall of Great Sacrifice, four suburban altars and the three tile colours."
+    },
+    "Q": {
+      "short": "Beijing Stories · Li Weiwei",
+      "title": "Li Weiwei, Two Emperors and Two Rebuilds, Qianlong’s Temple of Heaven",
+      "section": "Beijing municipal portal. New tiles, change of name and lightning fire."
+    },
+    "L": {
+      "short": "Beijing Stories · Li Weiwei",
+      "title": "Li Weiwei, Colours and Numbers at the Temple of Heaven",
+      "section": "30 April 2020. Column layout, railing panels and number symbolism."
+    },
+    "J": {
+      "short": "China News Service · Li Weiwei",
+      "title": "What the Columns of the Hall of Prayer Reveal about the Cosmos",
+      "section": "China News Service WeChat interview, reposted by Lizhi News, 14 May 2026. Rites, three eaves, columns and railings."
+    },
+    "I": {
+      "short": "Beijing News · Qi Rui",
+      "title": "Qi Rui, Time and Space in the Design of the Temple of Heaven, excerpt from Looking Up at 5,000 Years",
+      "section": "Beijing News, 2 August 2026. Cultural readings of circles and squares, the celestial circuit, suburban rites and Lingxing gates."
+    },
+    "Z": {
+      "short": "Xibei Cultural Travel",
+      "title": "Xibei Cultural Travel, Ancient Wisdom at the Temple of Heaven",
+      "section": "Zhihu, 14 November 2025. Sections 2, 3 and 5 suggest leads only. Verify numbers independently."
+    },
+    "X": {
+      "short": "Beijing heritage bureau · Central Axis",
+      "title": "Beijing Municipal Cultural Heritage Bureau, Beijing Central Axis Inscribed on the World Heritage List",
+      "section": "Passage listing the fifteen component parts."
+    },
+    "X2": {
+      "short": "Beijing municipal portal · Central Axis",
+      "title": "One City, One Axis, the Past and Future of Beijing’s Central Axis",
+      "section": "28 July 2024. Relative positions of the Temple of Heaven and Altar of Agriculture."
+    },
+    "J9": {
+      "short": "Beijing municipal portal · Glossary",
+      "title": "Nine Altars and Eight Temples",
+      "section": "Glossary of the regulatory plan for the capital’s core area, neighbourhood level, 2018–2035."
+    },
+    "R": {
+      "short": "Beijing Organization Work · Rites",
+      "title": "Introduction to the Rites of the Temple of Heaven",
+      "section": "Winter solstice at the Circular Mound and prayers for grain on the first Xin day of the first lunar month."
+    },
+    "G": {
+      "short": "Stories of Beijing’s Central Axis",
+      "title": "The Hall of Prayer, Past and Present",
+      "section": "Beijing Publishing House, 2022, reprinted on Beijing Hao. Autumn offering, Qianlong renaming, Guangxu fire and dragon and phoenix stone."
+    },
+    "G2": {
+      "short": "Beijing Daily · Hall of Prayer",
+      "title": "Three Transformations of the Hall of Prayer since the Ming",
+      "section": "Beijing Daily app. Dates of the Hall of Great Offering, blue tiles and rebuilding."
+    },
+    "D": {
+      "short": "Li Qianlang · Forbidden City",
+      "title": "Li Qianlang, The Emperor’s Realm, Hall of Prayer for Good Harvests",
+      "section": "Forbidden City, no. 2, 2009, p. 6. Labels 1–14 and upward photograph."
+    },
+    "D7": {
+      "short": "Li Qianlang · Cutaway",
+      "title": "Li Qianlang, Perspective Section of the Hall of Prayer",
+      "section": "Forbidden City, no. 2, 2009, p. 7. Cross-check labels on p. 6."
+    },
+    "W": {
+      "short": "Academy of Chinese Studies · Wang Guixiang",
+      "title": "Wang Guixiang, How Was the Hall of Prayer Built?",
+      "section": "Academy of Chinese Studies, 22 October 2020. Structural frame, dougong brackets, roof, joinery, paint and other components."
+    },
+    "WF": {
+      "short": "Visual Planet · Zhang Jing",
+      "title": "How Was the Temple of Heaven Built?",
+      "section": "The Paper. Diagrams of short posts and upper framing in the Hall of Prayer."
+    },
+    "Y": {
+      "short": "Beijing Parks",
+      "title": "Beijing Municipal Administration Center of Parks, Circular Mound",
+      "section": "11 December 2019. Diameters, heights, fan-shaped paving stones and steps by tier."
+    },
+    "Y2": {
+      "short": "Zhou Qian · Reading Times",
+      "title": "Zhou Qian, The Number Code of the Circular Mound",
+      "section": "Reading Times, no. 12, 2022. Heart of Heaven stone, 27 rings, railing posts and panels."
+    },
+    "Y3": {
+      "short": "Beijing Hao · Jin Liang",
+      "title": "Preface to Jin Liang’s Tiantan zhilüe",
+      "section": "Quotes chapter 2, ``3 and 6, on units for altar diameters and heights."
+    },
+    "Y4": {
+      "short": "Palace Museum · Chronology",
+      "title": "Wang Fangjie and He Beijie, Changes to the Dagaoxuan Hall Complex under Qianlong",
+      "section": "Page 149, appendix table 2, early and middle Qianlong altar and temple works, years 14 and 15."
+    },
+    "Y5": {
+      "short": "Book of Changes · Great Commentary",
+      "title": "Zhouyi zhushu, vol. 11, Great Commentary I",
+      "section": "Great Expansion passage. The count for Qian is 216 and for Kun 144."
+    },
+    "Y6": {
+      "short": "Visit Beijing · Heart of Heaven",
+      "title": "Tourism magazine, Centre Stone of the Circular Mound",
+      "section": "Entry 9541. Central stone, stone rail reflections and the 0.07 s delay."
+    },
+    "LG": {
+      "short": "Beijing Daily · Lingxing gates",
+      "title": "Wang Yaxian, Yu Lishuang and Han Xuan, Stars, Gates and the Emperor’s Side Passage",
+      "section": "Beijing Daily app, 11 June 2024. Two walls, three gates in each direction and order of passage."
+    },
+    "H": {
+      "short": "Beijing Parks",
+      "title": "Beijing Municipal Administration Center of Parks, Imperial Vault of Heaven",
+      "section": "11 December 2019. Main hall, two rings of columns and Tang Dingyuan’s acoustic tests."
+    },
+    "H2": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Three-Echo Stone outside the Imperial Vault of Heaven",
+      "section": "16 August 2018. Sound source, doors, windows and obstructions."
+    },
+    "H3": {
+      "short": "Visit Beijing · Echo Wall",
+      "title": "Explaining the Echo Wall at the Temple of Heaven",
+      "section": "Tang Dingyuan’s hypothesis followed by tests by the park and Heilongjiang University. Distinguish the first reflection from the next two."
+    },
+    "B": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Danbi Bridge, the Emperor’s Processional Route",
+      "section": "Causeway length, elevation change, archway and three paths."
+    },
+    "A": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Hall of Prayer for Good Harvests",
+      "section": "11 December 2019. Plaque, three-tier platform, total height and column rings."
+    },
+    "P": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, The 28 Columns of the Hall of Prayer",
+      "section": "6 November 2018. Dragon Well column dimensions, raised gilding and the symbolism of the three rings."
+    },
+    "P2": {
+      "short": "Temple of Heaven Park · Columns",
+      "title": "Temple of Heaven Park, Dragon Well Columns of the Hall of Prayer",
+      "section": "Beijing Hao, 30 June 2022. Waves, cliffs and scrolling western lotus motifs."
+    },
+    "P3": {
+      "short": "China Grand Canal Museum, Yangzhou",
+      "title": "A Close Look at the Red Sandalwood Model of the Hall of Prayer",
+      "section": "Model commentary and traditional readings of the groups of 4, 12, 12 and 8."
+    },
+    "F": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Where Emperors Prayed for Good Harvests",
+      "section": "16 September 2019. Two bracket layers per ceiling tier and the dragon and phoenix relief."
+    },
+    "F2": {
+      "short": "CCTV-4 · Beijing Daily online",
+      "title": "CCTV-4, The Art of the Hall of Prayer Caisson",
+      "section": "Beijing Daily online, 20 March 2025. Rings at 00:05 and 00:15–00:38. Centre detail at 00:46–00:49. Footage used for visual study only."
+    },
+    "F3": {
+      "short": "Temple of Heaven Park · Beijing News",
+      "title": "Finding Dragons in Beijing Parks on Lunar New Year’s Day",
+      "section": "Beijing News, first stop, Hall of Prayer. Photographs and column ornament."
+    },
+    "F4": {
+      "short": "Li Jie · Yingzao Fashi",
+      "title": "Li Jie, Yingzao Fashi, Northern Song, vol. 4",
+      "section": "Structural carpentry I, cai. Proportions derived from a module."
+    },
+    "F5": {
+      "short": "Li Jie · Yingzao Fashi",
+      "title": "Li Jie, Yingzao Fashi, Fine Carpentry, Octagonal Caisson",
+      "section": "Square opening, octagon and douba stages. A Song comparison only."
+    },
+    "F6": {
+      "short": "Liang Sicheng edition · Editorial image",
+      "title": "Octagonal Caisson in Liang Sicheng’s Annotated Yingzao Fashi",
+      "section": "Supplement after the glossary in vol. 2, with an image of the Hall of Prayer caisson. The modern editorial text must not be attributed to Liang."
+    },
+    "F7": {
+      "short": "Tsinghua University Art Museum",
+      "title": "Pillars, Documentary Exhibition for the 120th Anniversary of Liang Sicheng’s Birth",
+      "section": "Tsinghua University Art Museum. Architectural history, construction manuals and regulations."
+    },
+    "C1": {
+      "short": "Temple of Heaven Park · Corridor",
+      "title": "Temple of Heaven Park, In-depth Tour Route",
+      "section": "Long Corridor and Northern Divine Kitchen. The 72 bays and movement of offerings."
+    },
+    "C2": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, The 72-Bay Corridor East of the Hall of Prayer",
+      "section": "East brick gate, Divine Kitchen and Storehouse, and L-shaped corridor."
+    },
+    "N": {
+      "short": "Ministry of Culture · Repairs",
+      "title": "Hall of Prayer Reopens after Major Restoration to Its Late Qing Appearance",
+      "section": "Former Ministry of Culture, 30 April 2006. Three repair campaigns, finial and decorative paint."
+    },
+    "N2": {
+      "short": "China News Service · Repairs",
+      "title": "1935 Temple Repairs, Liang Sicheng and Lin Huiyin at the Hall of Prayer",
+      "section": "4 March 2014. Worksite and finial structure in 1935. The photographs postdate the Guangxu rebuild."
+    },
+    "T": {
+      "short": "Beijing Hao · Li Zhongyi",
+      "title": "Li Zhongyi, Changing Inscriptions at the Temple of Heaven",
+      "section": "Beijing Hao, June 2026. Cites the park gazetteer and discusses Qing plaques and Republican replacements."
+    },
+    "T1": {
+      "short": "US National Archives",
+      "title": "C. E. O’Keefe, Temple of Heaven in 1900",
+      "section": "US National Archives, 111-SC-75017, 1900, public domain. The film uses the credited photograph and the light and dark pattern of its plaque."
+    },
+    "T2": {
+      "short": "Yamamoto Sanshichiro · Peking",
+      "title": "Yamamoto Sanshichiro, Temple of Heaven plate in Peking",
+      "section": "1906 photograph used to check the two columns of late Qing Manchu and Chinese lettering."
+    },
+    "T3": {
+      "short": "Daniel Case · Hall of Prayer",
+      "title": "Daniel Case, Hall of Prayer for Good Harvests tight vertical",
+      "section": "31 March 2014, Wikimedia Commons, CC BY-SA 3.0. Present lettering studied and contours drawn separately by hand."
+    },
+    "T4": {
+      "short": "Daniel Case · Imperial Vault",
+      "title": "Daniel Case, Imperial Vault of Heaven at Temple of Heaven, Beijing",
+      "section": "31 March 2014, Wikimedia Commons, CC BY-SA 3.0. Present lettering studied and contours drawn separately by hand."
+    },
+    "DEV": {
+      "short": "Krish Nerkar · Workflow",
+      "title": "krishnerkar/sagrada-familia project notes",
+      "section": "Reference for components, stages, camera direction and reproducible builds. The Beijing scenes and shots were built independently."
+    },
+    "SKY": {
+      "short": "Poly Haven · Lighting",
+      "title": "Poly Haven sky panoramas and lighting environments",
+      "section": "CC0. Kloofendal 28d Misty Puresky, Kloofendal 48d Partly Cloudy Puresky, Qwantani Dusk 2 Puresky and Qwantani Mid Morning Puresky."
+    },
+    "DOC": {
+      "short": "Qing Ministry of Works",
+      "title": "Yunli et al., Gongcheng zuofa, vol. 28",
+      "section": "Intermediate bracket sets. The front notch for projecting arms sets the dimensions of blocks and arms."
+    },
+    "C3": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Long Corridor and Northern Divine Kitchen Exhibition Reopen",
+      "section": "July 2023, opening two paragraphs. Original 75 bays, reduction to 72 under Qianlong, opening of the sides in 1937 and paint conservation."
+    },
+    "C4": {
+      "short": "Beijing Parks",
+      "title": "Beijing Parks, Northern Divine Kitchen",
+      "section": "Main hall used for storage, east and west halls as kitchens. Well pavilion and Sweet Spring Well."
+    },
+    "CY": {
+      "short": "Yandu congkao · Critical edition",
+      "title": "Chen Zongfan, Yandu congkao, Temple of Heaven entry",
+      "section": "Digital p. 162, corridor outside the east gate of the inner enclosure. The critical text counts 27 bays to the kitchen and 45 more to the slaughter pavilion."
+    },
+    "B1": {
+      "short": "Temple of Heaven Park · Danbi Bridge",
+      "title": "Temple of Heaven Park, Danbi Bridge",
+      "section": "360 m and an east–west arch near the middle. Width and height conventions differ from the Beijing Parks account."
+    },
+    "T5": {
+      "short": "Ministry of Culture and Tourism · Repairs",
+      "title": "Wang Jialin, Restoring Qing Decorative Painting in the Hall of Prayer",
+      "section": "Ministry website, sections on the ascending dragon and blue mineral pigment. Reported maximum plaque width 4.1 m and height 4.3 m guide the outline. The filmmakers did not measure it."
+    },
+    "H4": {
+      "short": "Beijing Daily · Acoustics",
+      "title": "Three Acoustic Mysteries of the Temple of Heaven",
+      "section": "27 September 2022. Joint 1995 research and the Dialogue Stone. Paving slabs vary in size. The eighteenth stone has a separate name."
+    },
+    "H5": {
+      "short": "Beijing Daily app · Three-Echo Stone",
+      "title": "Two Stones with Unusual Acoustics beyond the Echo Wall",
+      "section": "Distinguishes clapping at slab three from conversation at slab eighteen. No reflection times inferred."
+    }
+  }
+}

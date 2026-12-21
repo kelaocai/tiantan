@@ -1,5 +1,7 @@
 # 使用范围及致谢
 
+**简体中文** · [English](NOTICE.en.md)
+
 [首页](README.md) / [代码许可](LICENSE) / [图形和文字许可](LICENSE-CONTENT.md) / [文献目录](docs/SOURCES.md)
 
 ## 仓库中有什么

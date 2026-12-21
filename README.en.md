@@ -10,9 +10,9 @@ What holds up the sweeping eaves of Beijing’s Hall of Prayer for Good Harvests
 
 ## Explore the storyboard in your browser
 
-[Browse all 91 shots](docs/SHOTS.md) or [jump to shot 52](docs/SHOTS.md#11从斗口到屋檐) to see how the roof takes shape. Read the narration and check the sources alongside each still. Click a shot title for its files or a reference code for the source.
+[Browse all 91 shots](docs/SHOTS.en.md) or [jump to shot 52](docs/SHOTS.en.md#11-from-the-notch-to-the-eaves) to see how the roof takes shape. Read the narration and check the sources alongside each still. Click a shot title for its files or a reference code for the source.
 
-The film, storyboard, app interface and detailed guides are in Chinese.
+The storyboard and guides are available in English and Chinese. The film and its timed captions are in Chinese.
 
 ## Try it on your computer
 
@@ -26,7 +26,7 @@ All you need is Python. Run this command, then double-click `renders/index.html`
 python3 tt.py desk
 ```
 
-Click **分镜** (Shots), search for `dragon` and select shot 64. Open **逐镜校注** (Notes) to see the sources behind the dragon carving or export the subtitles for that shot.
+Choose **English** if needed. In **Shots**, search for `dragon whiskers` and select shot 64. Open **Notes** to see how the carving was reconstructed. [Try trimming a clip and exporting notes](docs/EDITING.en.md#use-the-offline-storyboard).
 
 ### Make your first cut
 
@@ -42,8 +42,8 @@ Play `renders/workbench.mp4` to see a 10.7-second sequence of the roof boards, d
 
 ## Go further
 
-[Edit subtitles and shots](docs/EDITING.md) · [Move the camera in Blender](docs/SCENE.md#在-blender-中调整机位) · [Review the evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md)
+[Edit subtitles and shots](docs/EDITING.en.md) · [Move the camera in Blender](docs/SCENE.en.md#move-the-camera-in-blender) · [Review the evidence](docs/EVIDENCE.en.md) · [Contribute](CONTRIBUTING.en.md)
 
 The model code, shot files and scripts cover the **10-minute edition with 20 chapters and 91 shots**. The full film, narration audio, music, font files and third-party images are excluded. Some construction sequences are interpretations of historical evidence.
 
-Krish Nerkar’s [sagrada-familia](https://github.com/krishnerkar/sagrada-familia) inspired the workflow. [MIT](LICENSE) covers the code and [CC BY 4.0](LICENSE-CONTENT.md) covers original artwork and text. [Credits and usage notes](NOTICE.md)
+Krish Nerkar’s [sagrada-familia](https://github.com/krishnerkar/sagrada-familia) inspired the workflow. [MIT](LICENSE) covers the code and [CC BY 4.0](LICENSE-CONTENT.en.md) covers original artwork and text. [Credits and usage notes](NOTICE.en.md)

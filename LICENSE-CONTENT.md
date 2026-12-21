@@ -1,5 +1,7 @@
 # 原创图形与文字授权
 
+**简体中文** · [English](LICENSE-CONTENT.en.md)
+
 © 2026 kelaocai 与《天坛营造记》贡献者
 
 本仓库中的原创文字、图形、原创模型造型、分镜设计、镜头数据的原创编排、程序绘制的纹样、原创调色表和示例画面采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。[协议法律文本](https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans)适用于上述作品。

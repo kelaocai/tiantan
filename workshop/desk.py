@@ -50,6 +50,7 @@ def compose(project, out, movie=None, *, pictures=None, cover=None, notes=None, 
     doc = dict(title=project.data["title"], fps=FPS, frames=shots[-1]["anchor"]+shots[-1]["frames"],
                hash=digest([[s["id"], s["anchor"], s["frames"]] for s in shots])[:14],
                shots=shots, chapters=chapters, refs=refs or project.refs, movie=movie,
+               en=read(folder/"en.json"),
                cover=still_data(cover) if cover else None, cards=bare)
     def template(k):
         return (folder/k).read_text(encoding="utf-8")

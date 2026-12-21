@@ -1,5 +1,7 @@
 # 搭建三维场景与重拍
 
+**简体中文** · [English](SCENE.en.md)
+
 [首页](../README.md) / [剪辑手册](EDITING.md) / [证据与尺度](EVIDENCE.md)
 
 ## 安装边界

@@ -11,9 +11,15 @@
 | 题名、短引文、文献出处、客观数据 | 各自原有的权利状态 |
 | 本机添加的图像、字形、字体、音视频、个人工程 | 由相应权利人和素材协议决定 |
 
-代码与艺术表达在同一文件中出现时，按[内容许可](LICENSE-CONTENT.md)划分。程序可在本机生成几何和纹理。`examples/plates/` 中的三镜是由本项目的公开模型和程序天空拍摄的无字无声 RGB 示例。`examples/stills/` 的静帧与首页图同样来自公开场景。模型研究使用建筑实物和图文资料，未打包研究用的第三方原图、视频帧或出版物内页。
+代码与艺术表达在同一文件中出现时，按[内容许可](LICENSE-CONTENT.md)划分。程序可在本机生成几何和纹理。`examples/plates/` 中的三镜是由本项目的公开模型和程序天空拍摄的无字无声 RGB 示例。`examples/stills/` 的静帧与 [高清静帧](docs/images/hall.jpg) 同样来自公开场景。模型研究使用建筑实物和图文资料，未打包研究用的第三方原图、视频帧或出版物内页。
 
 制作方法参考 Krish Nerkar 的 [sagrada-familia](https://github.com/krishnerkar/sagrada-familia) 及其[分镜工作说明](https://github.com/krishnerkar/sagrada-familia/blob/main/work/README.md)。本项目独立编写场景、摄影与剪辑程序。
+
+## 正片节选
+
+[祈年殿屋面营造](examples/roof.mp4) 取自吴坷麟制作、权序科技提供技术支持的《天坛营造记 · 木石与天光》11 分钟手机版，保留第 52–59 镜的画面、字幕、出处和 RightOS 角标，移除全部音轨。片中 05:27 至 06:21 共 1,296 帧。[首页动图](docs/images/roof.webp) 取自其中第 56、57 镜，缩小尺寸并加速播放。
+
+节选和动图中的原创图形与文字沿用 [CC BY 4.0](LICENSE-CONTENT.md)。RightOS 商标、引文等仍由各自权利人保留相应权利。外链正片中的配音和配乐不随仓库授权。
 
 ## 字体与题字
 

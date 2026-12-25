@@ -422,7 +422,7 @@ def roof_set(k,data):
             j=i if i<6 else i-n
             # 对近处每一块瓦各给定一个落位时间，相邻两垄略有交错。
             fine=(ro,ri,h0,h1,p,n*rib,1)
-            obj(lathedroof(data,0,1,0,BLUE,.096),tf,group=g+' · 瓦胎',
+            obj(lathedroof(data,0,1,-.078,BLUE,.019),tf,group=g+' · 瓦胎',
                 life=(90.982,125),motion=drop(90.982,.451,.134))
             for l in range(14):
                 piece=tiles(fine,BLUE,l/14,(l+1)/14,cap=True)
@@ -439,7 +439,7 @@ def roof_set(k,data):
             obj(tiles(data,BLUE),tf,group=g+' · 蓝瓦',life=(tm,66),motion=drop(tm,.32,.27))
             # 共用逐片原型，按垄和排独立实例化；不复制大块扇面覆盖单瓦。
             fine=(ro,ri,h0,h1,p,n*rib,1)
-            obj(lathedroof(data,0,1,0,BLUE,.096),tf,group=g+' · 瓦胎',
+            obj(lathedroof(data,0,1,-.078,BLUE,.019),tf,group=g+' · 瓦胎',
                 life=(install,125),motion=drop(install,.27,.27))
             for row in range(14):
                 u0=row/14;u1=(row+1)/14

@@ -48,6 +48,10 @@ for i, part in enumerate(classes.values(), 1):
     part['image'] = f'representatives/{i:02d}.png'
     shutil.copy2(src, out / part['image'])
     rows.append(part)
+current_images = {Path(row['image']).name for row in rows}
+for stale in images.glob('*.png'):
+    if stale.name not in current_images:
+        stale.unlink()
 manifest = dict(state='光绪落成态；工序时钟 120 秒', units='m', type_count=len(rows),
                 instance_count=sum(row['count'] for row in rows),
                 note='每种具名构件只展示一个代表性原型。并非每个实例或几何差异都单独渲染；全部实例的 ID、安装矩阵及变体原型编号在各条目中。组合网格内部仍不可逐件拆解。',

@@ -140,3 +140,16 @@ The camera exchange carries position, orientation, focal length and focus distan
 | Versions, cache and interchange | [project.py](../workshop/project.py), [cache.py](../workshop/cache.py), [interchange.py](../workshop/interchange.py) |
 
 You can put your own 2:1 equirectangular HDR skies in `local/skies/` under `morning.hdr`, `clear.hdr`, `dusk.hdr` and `noon.hdr`. Otherwise the sky is procedural. See [credits and usage notes](../NOTICE.en.md) for plaques and archival images.
+
+## Browse interior part types
+
+After generating `build/scene.json` and exporting `renders/tiantan.blend`, photograph one representative mesh per named interior part type in the completed Guangxu-era state with Blender 5.3:
+
+```sh
+blender -b renders/tiantan.blend -t 2 --python tools/render_components.py
+python3 tools/package_components.py
+```
+
+The searchable, self-contained catalog is written to `renders/祈年殿_殿内构件分类图册.html`; the `renders/祈年殿_殿内构件分类图包.zip` archive includes one representative image per type, an offline browser and a manifest of all instance IDs, mesh prototype numbers and installation matrices. Grouping by part name does not imply identical dimensions or ornament in every instance. Decorative details and joints within a combined mesh are not separately dismantlable; forms without survey evidence remain inferred.
+
+For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 10,90,200 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.

@@ -138,3 +138,16 @@ blender -b renders/tiantan.blend --python-exit-code 1 -P tools/blender_shot.py -
 | 版本、缓存与互换 | [project.py](../workshop/project.py)、[cache.py](../workshop/cache.py)、[interchange.py](../workshop/interchange.py) |
 
 可在 `local/skies/` 放置自有的 2∶1 等距柱状 HDR 全景，文件名为 `morning.hdr`、`clear.hdr`、`dusk.hdr`、`noon.hdr`。缺省时使用程序绘制的天空。匾额、档案照片及权利边界参见 [NOTICE](../NOTICE.md)。
+
+## 按类查看殿内构件
+
+在生成 `build/scene.json` 并导出 `renders/tiantan.blend` 后，可在 Blender 5.3 中拍摄光绪落成态殿内构件的每类代表原型：
+
+```sh
+blender -b renders/tiantan.blend -t 2 --python tools/render_components.py
+python3 tools/package_components.py
+```
+
+图册输出到 `renders/祈年殿_殿内构件分类图册.html`（单文件、可检索）；`renders/祈年殿_殿内构件分类图包.zip` 含每类一张代表图、离线浏览页与清单。清单记录同类全部实例的构件 ID、原型编号与安装矩阵；名称归类不保证同类尺寸或纹饰完全一致。组合网格内的纹饰或榫卯尚不可单独拆解，缺测细节仍为推定。
+
+需要高清检视时，按原型编号重拍少量代表性构件，例如：`blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 10,90,200 --resolution 1600 --samples 48 --output renders/component_catalog/高清样图`。高清重拍不会覆盖图册缩略图。

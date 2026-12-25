@@ -381,28 +381,35 @@ def roof_set(k,data):
         t2=86.27+k*.94+phase*1.71
         if k==0 and (i<6 or i>=n-6):
             # 南面十二扇同蓝瓦近镜。光绪复建的一次铺装拆成单椽、单排望板。
-            # 别的年代与完成态仍用整扇，拼缝、UV 和几何完全一致。
+            # 别的年代用整扇；光绪态保留可选的单椽与望板。
             j=i if i<6 else i-n
-            x0=89.61
             for part,desc,tm,dur,dz in [(rafters(data),'椽',t1,.38,.32),(deck(data),'望板',t1+.163,.31,.26)]:
-                obj(part,tf,group=g+' · '+desc,life=[(tm,66),(x0,125)],motion=drop(tm,dur,dz))
+                obj(part,tf,group=g+' · '+desc,life=(tm,66),motion=drop(tm,dur,dz))
             def later(u):return smooth((4.73-u)/7.79)
             for r in range(rib):
                 x=j+(r+.5)/rib
                 start=87.272+later(x)*.662
                 obj(rafters(data,r),tf,name='椽木 %03d'%(i*rib+r+1),group=g+' · 椽',
-                    life=(start,x0),motion=drop(start,.317,2.93))
+                    life=(start,125),motion=drop(start,.317,2.93))
             rows=ceil(hypot(ro-ri,h1-h0)/.321)
             delay=later(j+.5)
             for r in range(rows):
                 start=88.038+.269*delay+.335*(rows-1-r)/(rows-1)
                 obj(deck(data,r),tf,name='望板 %02d · %02d'%(i+1,r+1),group=g+' · 望板',
-                    life=(start,x0),motion=drop(start,.213,.81))
+                    life=(start,125),motion=drop(start,.213,.81))
             obj(bedding(data),tf,group=g+' · 灰背',**phased(t1+.22,88.91+delay*.374,.245,.149))
             obj(eaves(data),tf,group=g+' · 飞檐',**phased(t1+.201,88.566+delay*.231,.27,.24))
         else:
-            obj(rafters(data),tf,group=g+' · 椽',**phased(t1,t2,.38,.32))
-            obj(deck(data),tf,group=g+' · 望板',**phased(t1+.163,t2+.43,.31,.26))
+            # 旧朝代保持原扇面与构件地址；光绪落成后的椽、望板逐件可选。
+            obj(rafters(data),tf,group=g+' · 椽',life=(t1,66),motion=drop(t1,.38,.32))
+            obj(deck(data),tf,group=g+' · 望板',life=(t1+.163,66),motion=drop(t1+.163,.31,.26))
+            for r in range(rib):
+                obj(rafters(data,r),tf,name='椽木 %03d'%(i*rib+r+1),group=g+' · 椽',
+                    life=(t2,125),motion=drop(t2,.32,.32))
+            rows=ceil(hypot(ro-ri,h1-h0)/.321)
+            for r in range(rows):
+                obj(deck(data,r),tf,name='望板 %02d · %02d'%(i+1,r+1),group=g+' · 望板',
+                    life=(t2+.43,125),motion=drop(t2+.43,.26,.26))
             obj(bedding(data),tf,group=g+' · 灰背',**phased(t1+.22,t2+.856,.245,.149))
             obj(eaves(data),tf,group=g+' · 飞檐' ,**phased(t1+.201,t2+.61,.34,.24))
         sw=51.27+1.32*k+phase*2.14
@@ -415,6 +422,8 @@ def roof_set(k,data):
             j=i if i<6 else i-n
             # 对近处每一块瓦各给定一个落位时间，相邻两垄略有交错。
             fine=(ro,ri,h0,h1,p,n*rib,1)
+            obj(lathedroof(data,0,1,-.078,BLUE,.019),tf,group=g+' · 瓦胎',
+                life=(90.982,125),motion=drop(90.982,.451,.134))
             for l in range(14):
                 piece=tiles(fine,BLUE,l/14,(l+1)/14,cap=True)
                 plate=pantile(fine,l/14,(l+1)/14)
@@ -427,7 +436,22 @@ def roof_set(k,data):
                     obj(piece,place_tf,name='筒瓦 · %03d垄%02d排'%(idx+55,l+1),group=g+' · 光绪筒瓦',light=.992+.029*cos(idx*2.187+l*1.475),**df(cap,.49,.187,-.024,.039))
         else:
             install=[90.27,92.46,93.14][k]+phase*[1.64,1.57,1.96][k]
-            obj(tiles(data,BLUE),tf,group=g+' · 蓝瓦',**phased(tm,install,.32,.27))
+            obj(tiles(data,BLUE),tf,group=g+' · 蓝瓦',life=(tm,66),motion=drop(tm,.32,.27))
+            # 共用逐片原型，按垄和排独立实例化；不复制大块扇面覆盖单瓦。
+            fine=(ro,ri,h0,h1,p,n*rib,1)
+            obj(lathedroof(data,0,1,-.078,BLUE,.019),tf,group=g+' · 瓦胎',
+                life=(install,125),motion=drop(install,.27,.27))
+            for row in range(14):
+                u0=row/14;u1=(row+1)/14
+                plate=pantile(fine,u0,u1)
+                barrel=tiles(fine,BLUE,u0,u1,cap=True)
+                for tile in range(rib):
+                    index=i*rib+tile+1
+                    tile_tf=tf@Rz(tile*tau/(n*rib))
+                    for mesh,kind in ((plate,'板瓦'),(barrel,'筒瓦')):
+                        obj(mesh,tile_tf,name='%s · %02d扇%03d垄%02d排'%(kind,i+1,index,row+1),
+                            group=g+' · 光绪'+kind,life=(install,125),
+                            motion=drop(install,.27,.27))
 def gilded(s=1):
     q=Mesh('鎏金宝顶')
     q.lathe((0,0,0),[(0,0),(.67,0),(.776,.06),(.795,.142),(.759,.194),(.63,.23),(.558,.31),(.586,.41),(.738,.552),(.869,.92),(.959,1.41),(.958,1.66),(.9,1.848),(.767,2.02),(.56,2.139),(.31,2.209),(.1,2.235),(0,2.237)],BRASS,84,smoothp=True)
@@ -525,7 +549,11 @@ def eaveframe():
                     tt=t+k*.06
                     path=Track([(tt,T(0,0,.566)),(tt+.568,I),(66.,I),(start,T(0,0,travel)),(finish,I)])
                     obj(q,tf,group='特写 · 平身科斗栱',life=[(tt,66.),(start,125.)],motion=path)
-            else:obj(bracket(),tf,group=group+' · 斗栱',**phased(t,u,.39,.377))
+            else:
+                obj(bracket(),tf,group=group+' · 斗栱',life=(t,66),motion=drop(t,.39,.377))
+                for part_index,part in enumerate(bracketparts()):
+                    obj(part,tf,name='斗栱 %02d · %02d件'%(i+1,part_index+1),
+                        group=group+' · 光绪斗栱',life=(u,125),motion=drop(u,.377,.377))
         # 檐檩、连檐、彩画外箍
         zz=[7.18,12.96,19.34][j]
         rr=ROOFS[j][0]-1.37

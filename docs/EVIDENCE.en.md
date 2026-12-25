@@ -37,6 +37,12 @@ Li Jie compiled the *Yingzao Fashi* in the Northern Song. Liang Sicheng later st
 
 A [modern edition of Liang’s commentary](SOURCES.en.md#ref-f6) includes a supplementary image of the Hall of Prayer caisson. Shot 61 credits the modern illustration. The caption cannot establish that Liang wrote instructions for this hall. The Song [octagonal caisson](SOURCES.en.md#ref-f5) offers a comparison. The Qing arrangement of two bracket layers per ceiling tier and the central dragon and phoenix follow [the park’s description](SOURCES.en.md#ref-f) and [CCTV-4 close-ups](SOURCES.en.md#ref-f2). The procedural drawing has 13 groups. Scales and claws in shadow, relief depth and the unseen reverse are inferred.
 
+### Limits of component-level accuracy
+
+[Piao Shiyu, “A Study of Surviving Structural Wooden Models in Qing Dynasty” (*Journal of Architecture History*, 2024, issue 3, §1.1 and figs. 1, 3–8)](https://www.jgcm.ac.cn/jah/cn/article/pdf/preview/10.12329/20969368.2024.03011.pdf) documents the Palace Museum's detachable Hall of Prayer timber model, with named and dimensioned labels on the components. The paper does not reproduce all label measurements. The park's published column diameter and height constrain the main columns; tile overlap, rafter spacing, decking courses, bracket profiles and most concealed joints remain procedural inferences, not component-level survey data.
+
+In the completed Guangxu state, the three roofs expose individually selectable pan and barrel tiles by row and course, rafters and deck boards, and bracket components. Earlier periods retain the original sector-level installation animation and component IDs. Tile bedding and backing are still sector-level surfaces. The existing model's `H=5.72` m elevation datum differs from the park's published 5.2 m three-tier terrace height; do not silently move the entire site and established cameras without a survey using the same datum. A verifiable 1:1 reconstruction requires the museum model's labels and on-site profiles and measurements of tilework and joints.
+
 ## Inscriptions and sound
 
 The team compared [C. E. O’Keefe’s 1900 photograph](SOURCES.en.md#ref-t1) with [Yamamoto’s plates](SOURCES.en.md#ref-t2) and [Li Zhongyi’s citations of the park gazetteer](SOURCES.en.md#ref-t). Unreadable historical lettering is left unresolved. See [asset notes](../NOTICE.en.md) for the two modern plaques and input files.

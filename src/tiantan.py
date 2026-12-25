@@ -381,23 +381,22 @@ def roof_set(k,data):
         t2=86.27+k*.94+phase*1.71
         if k==0 and (i<6 or i>=n-6):
             # 南面十二扇同蓝瓦近镜。光绪复建的一次铺装拆成单椽、单排望板。
-            # 别的年代与完成态仍用整扇，拼缝、UV 和几何完全一致。
+            # 别的年代用整扇；光绪态保留可选的单椽与望板。
             j=i if i<6 else i-n
-            x0=89.61
             for part,desc,tm,dur,dz in [(rafters(data),'椽',t1,.38,.32),(deck(data),'望板',t1+.163,.31,.26)]:
-                obj(part,tf,group=g+' · '+desc,life=[(tm,66),(x0,125)],motion=drop(tm,dur,dz))
+                obj(part,tf,group=g+' · '+desc,life=(tm,66),motion=drop(tm,dur,dz))
             def later(u):return smooth((4.73-u)/7.79)
             for r in range(rib):
                 x=j+(r+.5)/rib
                 start=87.272+later(x)*.662
                 obj(rafters(data,r),tf,name='椽木 %03d'%(i*rib+r+1),group=g+' · 椽',
-                    life=(start,x0),motion=drop(start,.317,2.93))
+                    life=(start,125),motion=drop(start,.317,2.93))
             rows=ceil(hypot(ro-ri,h1-h0)/.321)
             delay=later(j+.5)
             for r in range(rows):
                 start=88.038+.269*delay+.335*(rows-1-r)/(rows-1)
                 obj(deck(data,r),tf,name='望板 %02d · %02d'%(i+1,r+1),group=g+' · 望板',
-                    life=(start,x0),motion=drop(start,.213,.81))
+                    life=(start,125),motion=drop(start,.213,.81))
             obj(bedding(data),tf,group=g+' · 灰背',**phased(t1+.22,88.91+delay*.374,.245,.149))
             obj(eaves(data),tf,group=g+' · 飞檐',**phased(t1+.201,88.566+delay*.231,.27,.24))
         else:

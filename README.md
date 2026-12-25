@@ -4,6 +4,8 @@
 
 祈年殿的屋檐伸出这么远，靠什么托住？这部开源三维纪录片带你从第一根柱子看起，一直看到蓝瓦铺上屋顶。你也可以挑一镜，自己改、自己剪。
 
+**[在 YouTube 播放《天坛营造记 · 木石与天光》](https://www.youtube.com/watch?v=YMZwzL-V8iw)**
+
 [![祈年殿的檩木连成环，椽子排开，望板依次铺上。点击下载正片节选。](docs/images/roof.webp)](examples/roof.mp4?raw=true)
 
 **[下载 54 秒节选](examples/roof.mp4?raw=true)**（720p，7.9 MB，中文字幕，无声） · [在 X 看 11 分钟有声正片（共 5 段）](https://x.com/kelaocai/status/2134939030064369868)

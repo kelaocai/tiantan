@@ -60,6 +60,15 @@ python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.w
 
 The renderer writes 53 construction snapshots into `renders/祈年殿_营造延时帧/` and, when complete, writes their `timing.json` mapping; rerunning skips completed frames. Encoding produces a 960×540, 24 fps MP4 with roughly 0.4 seconds per construction state and a longer final hold. Audio is synthesized by the project, not taken from a field recording. Generated images and video are not committed. Individual hidden joints and every real-world construction motion are not depicted.
 
+On a faster computer, a separate high-quality preset produces 1920×1080 images at 48 Cycles samples and 209 construction states for a film of about 24 seconds. `--profile high` requires a compatible Cycles GPU; use `--device cpu` explicitly to allow CPU fallback. If GPU memory is tight, try `--width 1280 --samples 24` first. A costly 4K option is `--width 3840 --samples 64`; higher render quality does not confer survey accuracy.
+
+```sh
+blender -b renders/tiantan.blend -t 0 --python tools/render_construction_timelapse.py -- --profile high
+python3 tools/encode_construction_timelapse.py --frames renders/祈年殿_营造高清帧 --output renders/祈年殿_营造高清.mp4 --sound renders/timelapse_sound.wav
+```
+
+The renderer probes OptiX, CUDA, HIP, Metal and oneAPI; throughput and memory needs depend on the machine. `--output` sets a separate frame directory. The encoder refuses frames from different source versions. Extra pixels, samples and temporal construction states do not replace measurements of hidden structures.
+
 ## Change a short camera move
 
 ```sh

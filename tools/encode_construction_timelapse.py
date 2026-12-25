@@ -7,8 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def encode(frames, output, sound=None, seconds_per_frame=.4, final_hold=2.8):
+def encode(frames, output, sound=None, seconds_per_frame=None, final_hold=2.8):
     timing=json.loads((frames/'timing.json').read_text())
+    seconds_per_frame=seconds_per_frame if seconds_per_frame is not None else timing.get('seconds_per_frame',.4)
     images=[frames/f'{index:04d}.png' for index in range(len(timing['clocks']))]
     missing=[image for image in images if not image.is_file()]
     if missing:
@@ -46,5 +47,6 @@ if __name__=='__main__':
     parser.add_argument('--frames',type=Path,default=ROOT/'renders'/'祈年殿_营造延时帧')
     parser.add_argument('--output',type=Path,default=ROOT/'renders'/'祈年殿_从零营造延时.mp4')
     parser.add_argument('--sound',type=Path,help='Optional original ambience WAV')
+    parser.add_argument('--seconds-per-frame',type=float,help='Override sequence pacing')
     args=parser.parse_args()
-    encode(args.frames,args.output,args.sound)
+    encode(args.frames,args.output,args.sound,args.seconds_per_frame)

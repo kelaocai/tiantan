@@ -58,6 +58,15 @@ python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.w
 
 连续施工的 53 个关键状态输出在 `renders/祈年殿_营造延时帧/`，完成后才生成时间映射 `timing.json`；中断后再次执行渲染脚本会跳过已完成图片。短片为 960×540、24 帧/秒；每个施工状态按延时摄影节奏保持约 0.4 秒，末帧延长。声音由项目代码合成，不引用现场录音。图片和视频属于本地生成物，不纳入 Git。这个短片不展示所有隐蔽榫卯的真实安装动作或施工人员的逐步操作。
 
+强机可另外制作不覆盖预览帧的高清版本。默认 1920×1080、48 次 Cycles 采样、209 个施工状态和 24 秒成片；`--profile high` 要求 Cycles 支持的 GPU，否则会明确报错并可显式加 `--device cpu`。显存不足时先用 `--width 1280 --samples 24`，再视实际速度提高；`--width 3840 --samples 64` 是更昂贵的 4K 可选档，不代表更准确的建筑测绘。
+
+```sh
+blender -b renders/tiantan.blend -t 0 --python tools/render_construction_timelapse.py -- --profile high
+python3 tools/encode_construction_timelapse.py --frames renders/祈年殿_营造高清帧 --output renders/祈年殿_营造高清.mp4 --sound renders/timelapse_sound.wav
+```
+
+脚本自动探测 OptiX、CUDA、HIP、Metal 与 oneAPI；真实可用的后端、显存占用和耗时取决于机器。可使用 `--output` 指定独立帧目录，同样适用于多台机器分别渲染不同版本；不能将不同来源的 PNG 混合编码。高清版增加的是像素、采样和施工时间采样密度，不能代替对隐藏结构的实测。
+
 ## 演练一次局部改机位
 
 ```sh

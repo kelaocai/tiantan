@@ -78,6 +78,6 @@ offline = script.replace('__DATA__', data).replace('__PHOTOS__', '{}').replace('
 (out / 'index.html').write_text(header.replace('</style>',font_css.replace('__FONT__','assets/catalog-cjk.otf')+'</style>')+'<script>'+offline+'</script></html>', encoding='utf-8')
 archive = root / 'renders' / '祈年殿_殿内构件分类图包.zip'
 with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=4) as z:
-    for path in [out / 'README.txt', out / 'manifest.json', out / 'index.html', *sorted(assets.iterdir()), *sorted(images.glob('*.png'))]:
+    for path in [out / 'README.txt', out / 'manifest.json', out / 'index.html', *sorted(assets.iterdir()), *(out / row['image'] for row in rows)]:
         z.write(path, path.relative_to(out))
 print('PACKAGED', len(rows), 'types,', manifest['instance_count'], 'instances:', archive)

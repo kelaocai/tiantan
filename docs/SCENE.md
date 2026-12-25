@@ -44,6 +44,20 @@ python3 tt.py render 56 --bare -w 960
 
 `proof` 默认先找本镜可用的底片，再查公开样例，最后才会启用三维摄影。`--fresh` 从几何单独拍一帧，结果不写入完整镜头的缓存。`-w` 支持 320、640、960、1280、1920、3840。4K 逐帧采样开销大，建议先在低分辨率打样。
 
+## 光绪复建固定机位延时短片
+
+这是以现有光绪复建时序制作的约 24 秒**程序化施工演绎**，不是逐步施工影像或实测级 1:1 记录。前段从旧址清理、立柱起步，后段依次呈现脚手架、大木、斗栱、椽望、琉璃瓦和落成态。整段只用一个固定外景机位（取原第 89 镜落成时的视角），不改变原有 91 镜，也不覆盖可编辑场景。源场景的台基与前段残迹属于既有时间轴；若要展示真正未建台基的现场，须另建考据场景。
+
+```sh
+python3 tt.py world
+python3 tt.py blender -o renders/tiantan.blend
+blender -b renders/tiantan.blend -t 2 --python tools/render_construction_timelapse.py
+python3 tools/construction_ambience.py
+python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.wav
+```
+
+连续施工的 53 个关键状态输出在 `renders/祈年殿_营造延时帧/`，完成后才生成时间映射 `timing.json`；中断后再次执行渲染脚本会跳过已完成图片。短片为 960×540、24 帧/秒；每个施工状态按延时摄影节奏保持约 0.4 秒，末帧延长。声音由项目代码合成，不引用现场录音。图片和视频属于本地生成物，不纳入 Git。这个短片不展示所有隐蔽榫卯的真实安装动作或施工人员的逐步操作。
+
 ## 演练一次局部改机位
 
 ```sh

@@ -46,6 +46,20 @@ python3 tt.py render 56 --bare -w 960
 
 `proof` looks for a usable plate, then a bundled example, then renders in 3D. `--fresh` renders a single frame directly from geometry without writing to the full shot cache. Supported `-w` values are 320, 640, 960, 1280, 1920 and 3840. Start small before sampling every frame in 4K.
 
+## Fixed-camera Guangxu reconstruction timelapse
+
+This approximately 24-second film is a **procedural reconstruction of the existing construction timeline**, not period footage or a measured 1:1 record. It moves from site clearance and column raising to scaffolding, timber, bracket sets, roof and completion. The fixed exterior view is copied from the completed state of original shot 89; all 91 source cameras remain untouched. The opening platform and fire remnants belong to the original timeline, so this is not a reconstruction of the site before any foundation existed.
+
+```sh
+python3 tt.py world
+python3 tt.py blender -o renders/tiantan.blend
+blender -b renders/tiantan.blend -t 2 --python tools/render_construction_timelapse.py
+python3 tools/construction_ambience.py
+python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.wav
+```
+
+The renderer writes 53 construction snapshots into `renders/祈年殿_营造延时帧/` and, when complete, writes their `timing.json` mapping; rerunning skips completed frames. Encoding produces a 960×540, 24 fps MP4 with roughly 0.4 seconds per construction state and a longer final hold. Audio is synthesized by the project, not taken from a field recording. Generated images and video are not committed. Individual hidden joints and every real-world construction motion are not depicted.
+
 ## Change a short camera move
 
 ```sh

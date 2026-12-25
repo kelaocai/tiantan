@@ -57,6 +57,8 @@ for ob in bpy.data.objects:
         posts.append(ob)
 print('FOUND',len(posts),'columns',len(ruins),'ruins',flush=True)
 source_fingerprint=fingerprint(Path(bpy.data.filepath),root/'build'/'cameras.json',Path(__file__))
+timing_file=folder/'timing.json'
+timing_file.unlink(missing_ok=True)
 progress=[69,69.2,69.4,69.6,69.8,70,70.3,70.6,70.9,71.2,71.5,71.8,72.1,72.4,72.7,73,73.3,73.6,
           73.8,74.5,75.5,76.5,77.5,78.5,79.5,80.5,81.5,82.5,83.5,
           84,84.8,85.5,86.3,87,87.7,88.3,88.9,89.5,90.1,90.7,91.3,91.9,92.5,93.2,94,95,96,98,100,103,107,111,120]
@@ -78,4 +80,4 @@ for n,clock in enumerate(progress):
     bpy.ops.render.render(write_still=True)
     stamp.write_text(source_fingerprint)
     print(f'FRAME {n+1}/{len(progress)} clock={clock:.2f} source={frame} seconds={time.monotonic()-now:.1f}',flush=True)
-(folder/'timing.json').write_text(json.dumps({'clocks':progress,'source':'build/cameras.json','still_frame':13955},indent=1))
+timing_file.write_text(json.dumps({'clocks':progress,'source':'build/cameras.json','still_frame':13955,'fingerprint':source_fingerprint},indent=1))

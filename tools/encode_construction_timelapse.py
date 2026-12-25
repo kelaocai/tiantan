@@ -13,6 +13,11 @@ def encode(frames, output, sound=None, seconds_per_frame=.4, final_hold=2.8):
     missing=[image for image in images if not image.is_file()]
     if missing:
         raise FileNotFoundError(f'Incomplete sequence: {len(missing)} frames missing, first {missing[0]}')
+    signature=timing.get('fingerprint')
+    if not signature or any(not image.with_suffix('.sha256').is_file()
+                            or image.with_suffix('.sha256').read_text() != signature
+                            for image in images):
+        raise ValueError('Mixed or unverified frames; rerender the construction sequence')
     output.parent.mkdir(parents=True,exist_ok=True)
     playlist=frames/'concat.txt'
     lines=[]

@@ -53,7 +53,6 @@ for name,energy,size,vec in [('主光',1300,9,(-.9,-1.6,1.8)),('补光',850,11,(
     ob['方向']=vec
 for n,index in enumerate(unique):
     path=out/f'{index:04d}.png'
-    if path.exists():continue
     component.data=original[index]
     coords=[Vector(p) for p in component.bound_box]
     low=Vector([min(p[k] for p in coords) for k in range(3)])

@@ -15,7 +15,8 @@ root = Path(__file__).resolve().parent.parent
 out = root / 'renders' / 'component_catalog'
 images = out / 'representatives'
 images.mkdir(parents=True, exist_ok=True)
-scene = json.loads((root / 'build' / 'scene.json').read_text())
+scene_path = root / 'build' / 'scene.json'
+scene = json.loads(scene_path.read_text())
 groups = ('龙井柱', '金柱', '檐柱', '井口梁与环枋', '四根井口梁', '四根弧形梁',
           '八根童柱', '内圈上枋', '藻井', '殿心', '神台', '隔扇 · 槛墙')
 classes = OrderedDict()
@@ -40,6 +41,8 @@ for i, part in enumerate(classes.values(), 1):
     src = out / 'prototypes' / f"{part['prototype']:04d}.png"
     if not src.exists():
         raise FileNotFoundError(src)
+    if src.stat().st_mtime < scene_path.stat().st_mtime:
+        raise RuntimeError(f'Prototype photo predates scene geometry; rerender: {src}')
     part['prototypes'] = sorted(part['prototypes'])
     part['count'] = len(part['ids'])
     part['image'] = f'representatives/{i:02d}.png'

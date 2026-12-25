@@ -54,6 +54,7 @@ scene.render.engine='CYCLES'
 scene.cycles.samples=samples
 scene.cycles.max_bounces=4 if args.profile=='high' else 2
 scene.cycles.use_denoising=True
+scene.cycles.device='CPU'
 if device!='cpu':
     preferences=bpy.context.preferences.addons['cycles'].preferences
     for backend in ('OPTIX','CUDA','HIP','METAL','ONEAPI'):

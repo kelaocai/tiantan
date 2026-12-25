@@ -17,9 +17,11 @@ def encode(frames, output, sound=None, seconds_per_frame=.4, final_hold=2.8):
     playlist=frames/'concat.txt'
     lines=[]
     for index,image in enumerate(images):
-        lines.append(f"file '{image.resolve()}'")
+        quoted=str(image.resolve()).replace("'","'\\''")
+        lines.append(f"file '{quoted}'")
         lines.append(f'duration {final_hold if index==len(images)-1 else seconds_per_frame:.4f}')
-    lines.append(f"file '{images[-1].resolve()}'")
+    quoted=str(images[-1].resolve()).replace("'","'\\''")
+    lines.append(f"file '{quoted}'")
     playlist.write_text('\n'.join(lines)+'\n')
     duration=(len(images)-1)*seconds_per_frame+final_hold
     command=['ffmpeg','-hide_banner','-y','-loglevel','warning','-safe','0','-f','concat','-i',str(playlist)]

@@ -46,6 +46,29 @@ python3 tt.py render 56 --bare -w 960
 
 `proof` looks for a usable plate, then a bundled example, then renders in 3D. `--fresh` renders a single frame directly from geometry without writing to the full shot cache. Supported `-w` values are 320, 640, 960, 1280, 1920 and 3840. Start small before sampling every frame in 4K.
 
+## Fixed-camera Guangxu reconstruction timelapse
+
+This approximately 24-second film is a **procedural reconstruction of the existing construction timeline**, not period footage or a measured 1:1 record. It moves from site clearance and column raising to scaffolding, timber, bracket sets, roof and completion. The fixed exterior view is copied from the completed state of original shot 89; all 91 source cameras remain untouched. The opening platform and fire remnants belong to the original timeline, so this is not a reconstruction of the site before any foundation existed.
+
+```sh
+python3 tt.py world
+python3 tt.py blender -o renders/tiantan.blend
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_construction_timelapse.py
+python3 tools/construction_ambience.py
+python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.wav
+```
+
+The renderer writes 53 construction snapshots into `renders/祈年殿_营造延时帧/` and, when complete, writes their `timing.json` mapping; rerunning skips completed frames. Encoding produces a 960×540, 24 fps MP4 with roughly 0.4 seconds per construction state and a longer final hold. Audio is synthesized by the project, not taken from a field recording. Generated images and video are not committed. Individual hidden joints and every real-world construction motion are not depicted.
+
+On a faster computer, a separate high-quality preset produces 1920×1080 images at 48 Cycles samples and 209 construction states for a film of about 24 seconds. `--profile high` requires a compatible Cycles GPU; use `--device cpu` explicitly to allow CPU fallback. If GPU memory is tight, try `--width 1280 --samples 24` first. A costly 4K option is `--width 3840 --samples 64`; higher render quality does not confer survey accuracy.
+
+```sh
+blender -b renders/tiantan.blend -t 0 --python-exit-code 1 --python tools/render_construction_timelapse.py -- --profile high
+python3 tools/encode_construction_timelapse.py --frames renders/祈年殿_营造高清帧 --output renders/祈年殿_营造高清.mp4 --sound renders/timelapse_sound.wav
+```
+
+The renderer probes OptiX, CUDA, HIP, Metal and oneAPI; throughput and memory needs depend on the machine. `--output` sets a separate frame directory. The encoder refuses frames from different source versions. Extra pixels, samples and temporal construction states do not replace measurements of hidden structures.
+
 ## Change a short camera move
 
 ```sh
@@ -146,10 +169,10 @@ You can put your own 2:1 equirectangular HDR skies in `local/skies/` under `morn
 After generating `build/scene.json` and exporting `renders/tiantan.blend`, photograph one representative mesh per named interior part type in the completed Guangxu-era state with Blender 5.3:
 
 ```sh
-blender -b renders/tiantan.blend -t 2 --python tools/render_components.py
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py
 python3 tools/package_components.py
 ```
 
 The searchable, self-contained catalog is written to `renders/祈年殿_殿内构件分类图册.html`; the `renders/祈年殿_殿内构件分类图包.zip` archive includes one representative image per type, an offline browser and a manifest of all instance IDs, mesh prototype numbers and installation matrices. Grouping by part name does not imply identical dimensions or ornament in every instance. Decorative details and joints within a combined mesh are not separately dismantlable; forms without survey evidence remain inferred.
 
-For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.
+For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.

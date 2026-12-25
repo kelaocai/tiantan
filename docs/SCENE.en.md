@@ -53,7 +53,7 @@ This approximately 24-second film is a **procedural reconstruction of the existi
 ```sh
 python3 tt.py world
 python3 tt.py blender -o renders/tiantan.blend
-blender -b renders/tiantan.blend -t 2 --python tools/render_construction_timelapse.py
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_construction_timelapse.py
 python3 tools/construction_ambience.py
 python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.wav
 ```
@@ -63,7 +63,7 @@ The renderer writes 53 construction snapshots into `renders/祈年殿_营造延�
 On a faster computer, a separate high-quality preset produces 1920×1080 images at 48 Cycles samples and 209 construction states for a film of about 24 seconds. `--profile high` requires a compatible Cycles GPU; use `--device cpu` explicitly to allow CPU fallback. If GPU memory is tight, try `--width 1280 --samples 24` first. A costly 4K option is `--width 3840 --samples 64`; higher render quality does not confer survey accuracy.
 
 ```sh
-blender -b renders/tiantan.blend -t 0 --python tools/render_construction_timelapse.py -- --profile high
+blender -b renders/tiantan.blend -t 0 --python-exit-code 1 --python tools/render_construction_timelapse.py -- --profile high
 python3 tools/encode_construction_timelapse.py --frames renders/祈年殿_营造高清帧 --output renders/祈年殿_营造高清.mp4 --sound renders/timelapse_sound.wav
 ```
 
@@ -169,10 +169,10 @@ You can put your own 2:1 equirectangular HDR skies in `local/skies/` under `morn
 After generating `build/scene.json` and exporting `renders/tiantan.blend`, photograph one representative mesh per named interior part type in the completed Guangxu-era state with Blender 5.3:
 
 ```sh
-blender -b renders/tiantan.blend -t 2 --python tools/render_components.py
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py
 python3 tools/package_components.py
 ```
 
 The searchable, self-contained catalog is written to `renders/祈年殿_殿内构件分类图册.html`; the `renders/祈年殿_殿内构件分类图包.zip` archive includes one representative image per type, an offline browser and a manifest of all instance IDs, mesh prototype numbers and installation matrices. Grouping by part name does not imply identical dimensions or ornament in every instance. Decorative details and joints within a combined mesh are not separately dismantlable; forms without survey evidence remain inferred.
 
-For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.
+For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.

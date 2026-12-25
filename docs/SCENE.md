@@ -51,7 +51,7 @@ python3 tt.py render 56 --bare -w 960
 ```sh
 python3 tt.py world
 python3 tt.py blender -o renders/tiantan.blend
-blender -b renders/tiantan.blend -t 2 --python tools/render_construction_timelapse.py
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_construction_timelapse.py
 python3 tools/construction_ambience.py
 python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.wav
 ```
@@ -61,7 +61,7 @@ python3 tools/encode_construction_timelapse.py --sound renders/timelapse_sound.w
 强机可另外制作不覆盖预览帧的高清版本。默认 1920×1080、48 次 Cycles 采样、209 个施工状态和 24 秒成片；`--profile high` 要求 Cycles 支持的 GPU，否则会明确报错并可显式加 `--device cpu`。显存不足时先用 `--width 1280 --samples 24`，再视实际速度提高；`--width 3840 --samples 64` 是更昂贵的 4K 可选档，不代表更准确的建筑测绘。
 
 ```sh
-blender -b renders/tiantan.blend -t 0 --python tools/render_construction_timelapse.py -- --profile high
+blender -b renders/tiantan.blend -t 0 --python-exit-code 1 --python tools/render_construction_timelapse.py -- --profile high
 python3 tools/encode_construction_timelapse.py --frames renders/祈年殿_营造高清帧 --output renders/祈年殿_营造高清.mp4 --sound renders/timelapse_sound.wav
 ```
 
@@ -167,10 +167,10 @@ blender -b renders/tiantan.blend --python-exit-code 1 -P tools/blender_shot.py -
 在生成 `build/scene.json` 并导出 `renders/tiantan.blend` 后，可在 Blender 5.3 中拍摄光绪落成态殿内构件的每类代表原型：
 
 ```sh
-blender -b renders/tiantan.blend -t 2 --python tools/render_components.py
+blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py
 python3 tools/package_components.py
 ```
 
 图册输出到 `renders/祈年殿_殿内构件分类图册.html`（单文件、可检索）；`renders/祈年殿_殿内构件分类图包.zip` 含每类一张代表图、离线浏览页与清单。清单记录同类全部实例的构件 ID、原型编号与安装矩阵；名称归类不保证同类尺寸或纹饰完全一致。组合网格内的纹饰或榫卯尚不可单独拆解，缺测细节仍为推定。
 
-需要高清检视时，按原型编号重拍少量代表性构件，例如：`blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/高清样图`。高清重拍不会覆盖图册缩略图。
+需要高清检视时，按原型编号重拍少量代表性构件，例如：`blender -b renders/tiantan.blend -t 2 --python-exit-code 1 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/高清样图`。高清重拍不会覆盖图册缩略图。

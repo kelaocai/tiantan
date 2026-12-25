@@ -60,16 +60,7 @@ for n,clock in enumerate(progress):
     scene.frame_set(frame)
     scene.camera=fixed
     for ruin in ruins:ruin.hide_render=True
-    # The source timeline keeps the 28 main columns across historical eras.
-    # For this single construction narrative, reveal them successively from a bare platform.
-    for ordinal,ob in enumerate(posts):
-        start=69.25+(ordinal/len(posts))*4.15
-        if clock<start:
-            ob.hide_render=True
-        else:
-            ob.hide_render=False
-            phase=min(1,max(0,(clock-start)/.45))
-            ob.location.z-=(1-phase)*min(6,ob.dimensions.z*.7)
+    # Column visibility and position use their original Guangxu animation.
     scene.cycles.samples=24 if n==len(progress)-1 else 6
     scene.render.filepath=str(path)
     now=time.monotonic()

@@ -150,4 +150,4 @@ python3 tools/package_components.py
 
 图册输出到 `renders/祈年殿_殿内构件分类图册.html`（单文件、可检索）；`renders/祈年殿_殿内构件分类图包.zip` 含每类一张代表图、离线浏览页与清单。清单记录同类全部实例的构件 ID、原型编号与安装矩阵；名称归类不保证同类尺寸或纹饰完全一致。组合网格内的纹饰或榫卯尚不可单独拆解，缺测细节仍为推定。
 
-需要高清检视时，按原型编号重拍少量代表性构件，例如：`blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 10,90,200 --resolution 1600 --samples 48 --output renders/component_catalog/高清样图`。高清重拍不会覆盖图册缩略图。
+需要高清检视时，按原型编号重拍少量代表性构件，例如：`blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/高清样图`。高清重拍不会覆盖图册缩略图。

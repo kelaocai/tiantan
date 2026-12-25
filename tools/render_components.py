@@ -9,7 +9,7 @@ if not bpy.data.filepath or not (root/"build"/"scene.json").exists():
 parser=argparse.ArgumentParser()
 parser.add_argument('--resolution',type=int,default=560)
 parser.add_argument('--samples',type=int,default=12)
-parser.add_argument('--indices',help='Comma-separated mesh prototype numbers')
+parser.add_argument('--indices',help='Comma-separated Blender 原型编号 values (1-based)')
 parser.add_argument('--output',default='renders/component_catalog/prototypes')
 args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 out=root/args.output
@@ -28,8 +28,8 @@ for _,it in targets:
     by_type.setdefault(key,it[0])
 unique=sorted(set(by_type.values()))
 if args.indices:
-    selected={int(x) for x in args.indices.split(',')}
-    if not selected <= set(unique):raise ValueError(f"Unknown target prototypes: {selected-set(unique)}")
+    selected={int(x)-1 for x in args.indices.split(',')}
+    if not selected <= set(unique):raise ValueError(f"Unknown Blender prototype numbers: {sorted(x+1 for x in selected-set(unique))}")
     unique=[x for x in unique if x in selected]
 scene=bpy.data.scenes.new('单件展柜 · 独立背景')
 scene.render.engine='CYCLES';scene.cycles.samples=args.samples;scene.cycles.device='CPU'

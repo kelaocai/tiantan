@@ -152,4 +152,4 @@ python3 tools/package_components.py
 
 The searchable, self-contained catalog is written to `renders/祈年殿_殿内构件分类图册.html`; the `renders/祈年殿_殿内构件分类图包.zip` archive includes one representative image per type, an offline browser and a manifest of all instance IDs, mesh prototype numbers and installation matrices. Grouping by part name does not imply identical dimensions or ornament in every instance. Decorative details and joints within a combined mesh are not separately dismantlable; forms without survey evidence remain inferred.
 
-For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 10,90,200 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.
+For selected high-resolution inspections, rerender representative mesh prototypes, for example: `blender -b renders/tiantan.blend -t 2 --python tools/render_components.py -- --indices 11,91,201 --resolution 1600 --samples 48 --output renders/component_catalog/high_resolution`. This does not overwrite catalog thumbnails.

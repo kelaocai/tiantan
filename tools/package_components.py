@@ -29,16 +29,16 @@ for it, uid in zip(scene['items'], addresses(scene['items'])):
     label = re.sub(r'\s+\d{1,3}$', '', name)
     key = (group, label)
     if key not in classes:
-        classes[key] = dict(name=label, group=group, prototype=mesh,
+        classes[key] = dict(name=label, group=group, prototype=mesh+1,
                             ids=[], prototypes=set(), instances=[])
     part = classes[key]
     part['ids'].append(uid)
-    part['prototypes'].add(mesh)
-    part['instances'].append(dict(id=uid, name=name, prototype=mesh,
+    part['prototypes'].add(mesh+1)
+    part['instances'].append(dict(id=uid, name=name, prototype=mesh+1,
                                   matrix=matrix))
 rows = []
 for i, part in enumerate(classes.values(), 1):
-    src = out / 'prototypes' / f"{part['prototype']:04d}.png"
+    src = out / 'prototypes' / f"{part['prototype']-1:04d}.png"
     if not src.exists():
         raise FileNotFoundError(src)
     if src.stat().st_mtime < scene_path.stat().st_mtime:

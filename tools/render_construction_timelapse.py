@@ -60,7 +60,7 @@ if device!='cpu':
         try:
             preferences.compute_device_type=backend
             preferences.get_devices()
-            available=[dev for dev in preferences.devices if dev.type!='CPU']
+            available=[dev for dev in preferences.devices if dev.type==backend]
             if available:
                 for dev in preferences.devices:dev.use=dev in available
                 scene.cycles.device='GPU'

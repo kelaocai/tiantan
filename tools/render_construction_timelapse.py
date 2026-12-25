@@ -1,7 +1,17 @@
 """Render a fixed-camera construction timelapse from the generated Blender scene."""
-import bpy, json, time, re
+import bpy, hashlib, json, time, re
 from bisect import bisect_left
 from pathlib import Path
+
+
+def fingerprint(*paths):
+    digest=hashlib.sha256()
+    for path in paths:
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024*1024), b""):
+                digest.update(block)
+    return digest.hexdigest()
+
 
 root=Path(bpy.data.filepath).parent.parent
 folder=root/'renders'/'祈年殿_营造延时帧'
@@ -45,14 +55,15 @@ posts=[]
 for ob in bpy.data.objects:
     if ob.type=='MESH' and re.match(r'^(龙井柱|金柱|檐柱) \d+$',ob.name):
         posts.append(ob)
-posts.sort(key=lambda x:(0 if x.name.startswith('龙井') else 1 if x.name.startswith('金柱') else 2,int(x.name.split()[-1])))
 print('FOUND',len(posts),'columns',len(ruins),'ruins',flush=True)
+source_fingerprint=fingerprint(Path(bpy.data.filepath),root/'build'/'cameras.json',Path(__file__))
 progress=[69,69.2,69.4,69.6,69.8,70,70.3,70.6,70.9,71.2,71.5,71.8,72.1,72.4,72.7,73,73.3,73.6,
           73.8,74.5,75.5,76.5,77.5,78.5,79.5,80.5,81.5,82.5,83.5,
           84,84.8,85.5,86.3,87,87.7,88.3,88.9,89.5,90.1,90.7,91.3,91.9,92.5,93.2,94,95,96,98,100,103,107,111,120]
 for n,clock in enumerate(progress):
     path=folder/f'{n:04d}.png'
-    if path.is_file():
+    stamp=path.with_suffix('.sha256')
+    if path.is_file() and stamp.is_file() and stamp.read_text()==source_fingerprint:
         print(f'EXIST {n+1}/{len(progress)} {clock}',flush=True)
         continue
     pos=bisect_left(clocks,clock)
@@ -65,5 +76,6 @@ for n,clock in enumerate(progress):
     scene.render.filepath=str(path)
     now=time.monotonic()
     bpy.ops.render.render(write_still=True)
+    stamp.write_text(source_fingerprint)
     print(f'FRAME {n+1}/{len(progress)} clock={clock:.2f} source={frame} seconds={time.monotonic()-now:.1f}',flush=True)
 (folder/'timing.json').write_text(json.dumps({'clocks':progress,'source':'build/cameras.json','still_frame':13955},indent=1))

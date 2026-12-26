@@ -25,7 +25,7 @@ def active(item):
 
 
 def build():
-    scene = json.loads(SCENE.read_text(encoding="utf-8"))
+    scene = json.loads(SCENE.read_text())
     items = scene['items']
     phases = []
 

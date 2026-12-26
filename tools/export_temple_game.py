@@ -25,7 +25,7 @@ def active(item):
 
 
 def build():
-    scene = json.loads(SCENE.read_text())
+    scene = json.loads(SCENE.read_text(encoding="utf-8"))
     items = scene['items']
     phases = []
 
@@ -147,14 +147,14 @@ def build():
                          'playable_units':sum(len(p[5]) for p in phases)}}
     packed = base64.b64encode(gzip.compress(json.dumps(payload,ensure_ascii=False,
                     separators=(',',':')).encode(), compresslevel=9)).decode()
-    template = TEMPLATE.read_text()
+    template = TEMPLATE.read_text(encoding="utf-8")
     assert template.count('<!-- THREE_BUNDLE -->')==1 and template.count('<!-- SCENE_DATA -->')==1
     font_style = '@font-face{font-family:TempleCJK;src:url(data:font/ttf;base64,' + base64.b64encode(FONT.read_bytes()).decode() + ') format(\"truetype\");font-display:swap}\n'
     result = (template.replace('/* FONT_STYLE */', font_style)
-             .replace('<!-- THREE_BUNDLE -->', THREE.read_text())
+             .replace('<!-- THREE_BUNDLE -->', THREE.read_text(encoding="utf-8"))
              .replace('<!-- SCENE_DATA -->', packed))
     OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(result)
+    OUTPUT.write_text(result, encoding="utf-8")
     print(f'{OUTPUT}: {len(result)/1048576:.2f} MiB; {len(phases)} phases; '
           f'{payload["counts"]["playable_units"]} units; {len(used)} mesh prototypes')
 

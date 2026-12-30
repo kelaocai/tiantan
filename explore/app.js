@@ -1,25 +1,69 @@
 /*!
-MIT License
+《天坛营造记》项目许可协议 1.0
+© 2026 kelaocai 与《天坛营造记》贡献者
 
-Copyright (c) 2026 kelaocai and the Tiantan contributors
+一、适用范围
+本协议适用于随本协议发布的项目原创代码、文档、模型、纹样、分镜、镜头编排、
+图像、视频及其他原创作品，在权利人有权许可的范围内生效。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+二、免费使用
+仅为非商业研究、学术活动（含教学、论文和学术交流）或个人非商业自用，
+你可以免费复制、运行、研究、修改和渲染本项目。为上述研究或学术交流，
+也可以展示和分享相关成果及必要的原作或修改片段。分享时请保留版权声明，
+注明作者、项目来源及本协议或其链接，并说明所做修改。不得暗示作者背书。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+三、商业使用须事先取得书面版权授权
+无论个人或机构，凡以直接或间接获取商业利益为目的使用本项目的全部或部分，
+均须在使用前联系项目作者 kelaocai，协商版权许可的用途、范围、期限及费用等
+条件，并取得相关权利人的书面授权。仅联系、署名或未收到回复均不构成授权。
+本条同样适用于修改、改编、二次开发、集成后商用，以及利用本项目为客户制作
+或交付商业成果。典型情形包括收费产品或服务、商业委托、广告宣传、付费课程、
+变现视频及模型销售。由免费用途转为商用的，应在转用前取得授权。
+版权授权请联系权序科技吴坷麟（kelaocai@rightos.cn），简述拟用内容和用途。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+四、权利保留
+其他未授予的权利由相应权利人保留。本协议不影响法定例外、公共领域内容、
+独立创作的权利或此前版本已有效授出的许可。第三方作品、依赖、字体和商标
+按各自权利状态处理，详见 NOTICE.md。本项目按现状提供，在法律允许的范围内，
+权利人不提供担保，也不对使用本项目造成的损失承担责任。
+
+Tiantan Project License 1.0
+© 2026 kelaocai and the Tiantan contributors
+
+1. Scope
+This license covers original code, documentation, models, motifs, storyboards,
+shot arrangements, images, videos and other original works distributed with
+it, to the extent the rights holders can license them.
+
+2. Free use
+You may copy, run, study, modify and render the project free of charge solely
+for noncommercial research, noncommercial academic activities (including
+teaching, papers and scholarly exchange) or personal noncommercial use.
+For such research or academic communication you may also present and share
+results and necessary excerpts of original or modified material. When sharing,
+retain copyright notices, credit the authors and project source, include this
+license or a link to it, and identify changes. Do not imply endorsement.
+
+3. Prior written copyright permission for commercial use
+Before using any part of the project for direct or indirect commercial gain,
+individuals and organizations must contact the author kelaocai, negotiate
+copyright license terms including purpose, scope, duration and any fees, and
+obtain written permission from the relevant rights holders. An inquiry,
+attribution or silence does not grant permission.
+This includes commercial use after modification, adaptation, further
+development or integration, and commercial production or delivery for clients.
+Examples include paid products or services, commissions, advertising, paid
+courses, monetized videos and model sales. Obtain permission before switching
+from a free use to a commercial one.
+For licensing, email Wu Kelin at RightOS Technology (kelaocai@rightos.cn)
+and describe the material and intended use.
+
+4. Reserved rights
+All other rights are reserved. Statutory exceptions, public domain material,
+rights in independent work and valid grants for earlier versions are unaffected.
+Third-party works, dependencies, fonts and trademarks retain their own terms.
+See NOTICE.en.md. The project is provided as is, without warranties or liability
+for losses arising from its use to the extent permitted by law.
 */
 /* Gujian assembly viewer. All geometry is local, even when opened over file://. */
 'use strict';

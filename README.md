@@ -2,7 +2,7 @@
 
 **一人一件，合筑天坛。** 你做一块柱础，别人做一根柱子。我们用代码把这些构件拼成一座可以拆开研究、重新搭建的数字天坛。项目会为采用的作品保留作者署名。
 
-**复制下面这段，发给能联网、能运行代码的 Agent。** 它会自己选任务、建模、测试，用本机 Blender 出样图。你来审看第一版，决定是否提交。
+![让你的 Agent 来建天坛。复制下方指令，发给能联网、能运行代码的编程 Agent。](docs/images/cobuild/start.png)
 
 ```text
 请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md

@@ -29,41 +29,34 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 <a id="film"></a>
 
-## 自己动手重拍一镜
+## 让 Agent 帮你重拍一镜
 
-[下载工程](https://github.com/kelaocai/tiantan/archive/refs/heads/main.zip)并解压，在 `tt.py` 所在目录打开终端。下面以[第 64 镜「龙须与鳞甲」](shots/dragon)为例，用 Python 3.10 或更高版本操作。
+以[第 64 镜「龙须与鳞甲」](shots/dragon)为例。把下面三段依次发给同一个编程 Agent，也可以只选一步。你只需告诉它想要什么效果，再看样片。
 
 ### 1. 改镜头
 
-复制一份镜头，在第 50 至 67 帧把焦距增加 0.9 毫米。原镜保留，第二条命令每运行一次都会累加。
-
-```bash
-python3 tt.py new dragon dragon-lens
-python3 tt.py adjust dragon-lens 50 68 --lens 0.9 --apply
+```text
+请在本地打开 https://github.com/kelaocai/tiantan，缺少工程就克隆一份。
+复制第 64 镜「龙须与鳞甲」，保留原镜。在光掠过龙须时稍微拉近，让鳞片更清楚。
+请按工程规范调整机位，保持过渡平滑。检查后告诉我改了哪几秒，先不渲染整镜。
 ```
 
 ### 2. 写脚本
 
-打开 `shots/dragon-lens/shot.json`，改写 `narration` 里的旁白，例如「光从龙角滑到长须，鳞片一层层亮了起来。」再到同目录的 `text.json`，同步修改 `subtitles` 里的字幕文字和起止帧。改完运行 `python3 tt.py check`。[分镜表](docs/SHOTS.md) · [剪辑手册](docs/EDITING.md)
-
-想用 Python 搭自己的构件？从[两柱一梁的脚本](examples/reuse.py)开始，修改 `span` 就能改变柱距。[建模手册](docs/TOOLKIT.md)
-
-### 3. 先看一帧，再渲染整镜
-
-使用支持 Metal 的 Mac，先按[三维手册](docs/SCENE.md)安装依赖。下面的命令只出画面，不烧录字幕。使用 Blender 可走[单帧渲染教程](docs/daylight/README.md)。
-
-```bash
-python3 tt.py world --metal
-python3 tt.py proof dragon-lens -f 60 --bare --fresh -w 960 -o renders/frame.png
+```text
+请为 https://github.com/kelaocai/tiantan 的第 64 镜写一版中文旁白。
+沿用刚才的镜头副本，没有就新建。跟着光从龙角写到长须、鳞片，语气克制，七秒内读完。
+把旁白和分句字幕写进本地工程，对齐画面并校验。给我看新旧文案和每句字幕的时间。
 ```
 
-打开 `renders/frame.png` 检查构图。满意后再运行以下命令，导出 `renders/detail.mp4`。
+### 3. 渲染样片
 
-```bash
-python3 tt.py render dragon-lens --bare -w 960
-python3 tt.py cut dragon-lens --bare -w 960 -o renders/detail.mp4
+```text
+请在本地渲染 https://github.com/kelaocai/tiantan 的第 64 镜，优先用刚才修改的版本。
+检查本机环境，先渲染镜内第 60 帧给我看。等我确认构图后，再导出整镜 MP4 和配套字幕。
+检查成片能否播放、字幕是否同步，给我文件链接。遇到缺少依赖或算力不足时先告诉我，不租机、不发布。
 ```
 
-[光照对照与审片](docs/RENDERING.md) · [Agent 开工指南](START.md) · [使用范围与致谢](NOTICE.md)
+[浏览全部分镜](docs/SHOTS.md) · [光照对照与审片](docs/RENDERING.md) · [Agent 开工指南](START.md) · [使用范围与致谢](NOTICE.md)
 
 个人非商业自用、非商业研究和学术活动免费。商用须事先取得[书面授权](LICENSE)。

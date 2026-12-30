@@ -27,41 +27,34 @@ Follow the guide in English. Pick a beginner CoBuild task and build a local draf
 
 <a id="film"></a>
 
-## Reshoot a scene
+## Reshoot a scene with your agent
 
-[Download and unpack the project](https://github.com/kelaocai/tiantan/archive/refs/heads/main.zip). Open a terminal beside `tt.py` with Python 3.10 or newer. Try [shot 64, the dragon close-up](shots/dragon).
+Try [shot 64, the dragon close-up](shots/dragon). Paste these prompts into the same coding agent one at a time, or start with any one of them.
 
 ### 1. Change the camera
 
-Duplicate the shot and add 0.9 mm to the focal length over frames 50–67. Each run of the second command adds another adjustment.
-
-```bash
-python3 tt.py new dragon dragon-lens
-python3 tt.py adjust dragon-lens 50 68 --lens 0.9 --apply
+```text
+Open https://github.com/kelaocai/tiantan locally. Clone it if needed.
+Duplicate shot 64 and preserve the original. Ease in as light brushes the whiskers to bring out the scales.
+Follow the camera guide, check the transition and tell me which seconds changed. Hold off on a full render.
 ```
 
 ### 2. Write the script
 
-Edit `narration` in `shots/dragon-lens/shot.json`. Update the subtitle text and timing in the adjacent `text.json`. Run `python3 tt.py check`. [Shot list](docs/SHOTS.en.md) · [Editing guide](docs/EDITING.en.md)
-
-For Python modeling, change `span` in the [timber bay script](examples/reuse.py) to move the columns apart. [Toolkit guide](docs/TOOLKIT.en.md)
-
-### 3. Preview one frame before rendering
-
-On a Metal-capable Mac, follow the [setup guide](docs/SCENE.en.md). These commands omit text overlays. For Blender, see the [still render tutorial](docs/daylight/README.en.md).
-
-```bash
-python3 tt.py world --metal
-python3 tt.py proof dragon-lens -f 60 --bare --fresh -w 960 -o renders/frame.png
+```text
+Write Chinese narration for shot 64 of https://github.com/kelaocai/tiantan.
+Reuse our local shot copy or make one. Follow the light from horn to whiskers to scales in a quiet seven-second read.
+Save the narration and timed subtitles locally. Validate the edit and show me both drafts and the subtitle timings.
 ```
 
-Inspect `renders/frame.png`. Once you like the framing, export `renders/detail.mp4`.
+### 3. Render a preview
 
-```bash
-python3 tt.py render dragon-lens --bare -w 960
-python3 tt.py cut dragon-lens --bare -w 960 -o renders/detail.mp4
+```text
+Render shot 64 of https://github.com/kelaocai/tiantan locally. Use our edited version if available.
+Check the setup and show me frame 60 of the shot. Wait for my approval before exporting the full MP4 and subtitles.
+Check playback and subtitle sync, then link the files. Report missing tools or hardware limits. Do not rent compute or publish.
 ```
 
-[Lighting and review](docs/RENDERING.en.md) · [Agent guide](START.md) · [Credits and terms](NOTICE.en.md)
+[Browse all shots](docs/SHOTS.en.md) · [Lighting and review](docs/RENDERING.en.md) · [Agent guide](START.md) · [Credits and terms](NOTICE.en.md)
 
 Noncommercial research, academic activities and personal noncommercial use are free. Commercial use requires [prior written permission](LICENSE).

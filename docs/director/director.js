@@ -103,6 +103,49 @@
     });
   }
   stage.addEventListener('click',()=>stage.focus());
+  stage.addEventListener('contextmenu',event=>event.preventDefault());
+  stage.addEventListener('auxclick',event=>event.preventDefault());
+  let drag=null;
+  stage.addEventListener('pointerdown',event=>{
+    if (event.pointerType!=='mouse' || event.button>2) return;
+    event.preventDefault();
+    stage.focus();
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove',event=>{
+    if (!drag || drag.id!==event.pointerId || !event.buttons) return;
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    drag.x=event.clientX;drag.y=event.clientY;
+    if (!dx && !dy) return;
+    if (event.buttons&1) {
+      yaw+=dx*.004;
+      pitch=Math.max(-1.4,Math.min(1.4,pitch-dy*.004));
+    } else if (event.buttons&4) {
+      const scale=focusDistance*.004;
+      eye[0]-=scale*(dx*Math.cos(yaw)+dy*Math.sin(yaw)*Math.sin(pitch));
+      eye[1]+=scale*(dx*Math.sin(yaw)-dy*Math.cos(yaw)*Math.sin(pitch));
+      eye[2]+=scale*dy*Math.cos(pitch);
+    } else if (event.buttons&2) {
+      const scale=-dy*focusDistance*.008;
+      eye[0]+=scale*Math.sin(yaw)*Math.cos(pitch);
+      eye[1]+=scale*Math.cos(yaw)*Math.cos(pitch);
+      eye[2]+=scale*Math.sin(pitch);
+    }
+    eye[0]=Math.max(-150,Math.min(150,eye[0]));
+    eye[1]=Math.max(-150,Math.min(150,eye[1]));
+    eye[2]=Math.max(.2,Math.min(100,eye[2]));
+    aimFromAngles();
+    document.querySelectorAll('[data-preset]').forEach(b=>b.classList.remove('active'));
+    sync();
+  });
+  function endDrag(event) {
+    if (drag?.id===event.pointerId && !event.buttons) drag=null;
+  }
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',event=>{
+    if (drag?.id===event.pointerId) drag=null;
+  });
   window.addEventListener('keydown',event=>{
     if (event.ctrlKey || event.altKey || event.metaKey ||
         /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(document.activeElement?.tagName)) return;

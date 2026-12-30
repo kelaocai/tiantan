@@ -95,3 +95,12 @@ python3 -m gujian inspect renders/probe -o renders/probe-review
 ```
 
 For a standalone package installation, supply the scene and JSON explicitly. The automatic Hall builder uses source files from this repository. [Verification and regression checks](TESTS.en.md)
+
+## Compare materials and lighting
+
+[![A 3D view from the north-east, past the water-stained stone terrace and vermilion doors to the three tiers of blue tiles. Open the 6000 × 4000 render.](daylight/images/marble-B.webp)](daylight/full/marble.webp?raw=true)
+
+<a href="https://kelaocai.github.io/tiantan/daylight/?lang=en&amp;mode=M#rafter"><img src="daylight/images/rafter-M.webp" width="52%" alt="Glazed tiles, drip ends and rafters. Compare the surface finishes."></a>
+<a href="daylight/full/angle.webp?raw=true"><img src="daylight/images/angle-B.webp" width="46.2%" alt="Vermilion lattice doors in sunlight. Open the 4824 × 3618 still."></a>
+
+[Switch lighting at the same camera position](https://kelaocai.github.io/tiantan/daylight/?lang=en#marble)

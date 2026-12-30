@@ -36,6 +36,12 @@ Mark unverified numbers as leads. Check author, edition and repost history. Pref
 
 A claim records intent, not exclusive ownership. Review the existing proposals, then comment with what you plan to test, your evidence and your expected first draft date. You can start with a small evidence note or a model comparison before committing to a full build. Maintainers compare evidence, reproducibility and assembly fit, and may select or combine the best contributions with attribution. Use `Refs #N` in candidate PRs; claiming or merging a first draft does not automatically close the issue. Existing drafts remain open to improvements; preserve the original authorship and commit history.
 
+> **Project CoBuild · 众筑计划**
+>
+> RightOS Technology plans to promote and distribute the work through YouTube and distribution partners, and to license high-resolution images and footage through stock media platforms. If a release featuring your model or render earns revenue, we plan to share that revenue with you and other contributors for as long as the release continues to earn.
+>
+> We plan to track contributions through Git commits and a list of contributions used in each release, and to credit contributors in published files using C2PA. **Before you claim a task**, consider the time and computing resources you’ll provide. Eligibility, calculation methods, rates and payment schedules are still undecided. Claiming a task or having a PR merged does not guarantee payment. The [project license](LICENSE) remains unchanged.
+
 ## Work independently
 
 ```sh

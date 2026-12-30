@@ -123,18 +123,20 @@ class DaylightGalleryTests(unittest.TestCase):
         self.assertEqual(len(renders), 9)
         self.assertEqual(assets["images/angle-B.webp"]["sourcePNG"], assets["full/angle.webp"]["sourcePNG"])
 
-    def test_guide_links_and_homepage_previews(self):
+    def test_guide_links_and_rendering_previews(self):
         for suffix, lang in (("", "zh"), (".en", "en")):
             name = "README" + suffix + ".md"
             page = (SITE / name).read_text(encoding="utf-8")
-            root = (ROOT / name).read_text(encoding="utf-8")
+            guide = "RENDERING" + suffix + ".md"
+            self.assertIn(f"(docs/{guide})", (ROOT / name).read_text(encoding="utf-8"))
+            previews = (ROOT / "docs" / guide).read_text(encoding="utf-8")
             for img in COMPARISONS:
                 mode = self.notes[img].get("feature", "B")
                 query = "" if mode == "B" else "&amp;mode=" + mode
-                self.assertIn(f"docs/daylight/images/{img}-{mode}.webp", root)
-                self.assertIn(f"daylight/?lang={lang}{query}#{img}", root)
-            self.assertIn("docs/daylight/images/angle-B.webp", root)
-            self.assertIn("docs/daylight/full/angle.webp?raw=true", root)
+                self.assertIn(f"daylight/images/{img}-{mode}.webp", previews)
+                self.assertIn(f"daylight/?lang={lang}{query}#{img}", previews)
+            self.assertIn("daylight/images/angle-B.webp", previews)
+            self.assertIn("daylight/full/angle.webp?raw=true", previews)
             self.assertIn("full/angle.webp?raw=true", page)
             for shot in COMPARISONS:
                 self.assertIn(f"daylight/?lang={lang}#{shot}", page)
@@ -149,9 +151,9 @@ class DaylightGalleryTests(unittest.TestCase):
                     continue
                 target = (SITE / unquote(parsed.path)).resolve()
                 self.assertTrue(target.is_relative_to(ROOT) and target.exists(), url)
-            for url in re.findall(r'<img src="([^"]+)"', root):
-                if url.startswith("docs/daylight/"):
-                    self.assertIn(url[len("docs/daylight/") :], self.manifest["assets"])
+            for url in re.findall(r'<img src="([^"]+)"', previews):
+                if url.startswith("daylight/"):
+                    self.assertIn(url[len("daylight/") :], self.manifest["assets"])
 
 
 if __name__ == "__main__":

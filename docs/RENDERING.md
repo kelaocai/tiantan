@@ -95,3 +95,12 @@ python3 -m gujian inspect renders/probe -o renders/probe-review
 ```
 
 单独安装工具包后，请明确指定场景和 JSON。自动搭建祈年殿需要仓库源码。[验证与回归测试](TESTS.md)
+
+## 对照材质与光照
+
+[![从白石栏杆到三重蓝瓦，祈年殿三维渲染全景。点击查看 6000 × 4000 大图。](daylight/images/marble-B.webp)](daylight/full/marble.webp?raw=true)
+
+<a href="https://kelaocai.github.io/tiantan/daylight/?lang=zh&amp;mode=M#rafter"><img src="daylight/images/rafter-M.webp" width="52%" alt="蓝琉璃瓦、滴水与椽头，点击对照材质变化"></a>
+<a href="daylight/full/angle.webp?raw=true"><img src="daylight/images/angle-B.webp" width="46.2%" alt="光照下的朱漆隔扇，点击查看 4824 × 3618 大图"></a>
+
+[在同一机位切换光照](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble)

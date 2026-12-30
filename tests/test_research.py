@@ -392,6 +392,8 @@ class ResearchTests(unittest.TestCase):
         for lang, page in [("zh", "README.zh-CN.md"), ("en", "README.md")]:
             guide = (research.RESEARCH / page).read_text(encoding="utf-8")
             home = (research.ROOT / ("README.md" if lang == "zh" else "README.en.md")).read_text(encoding="utf-8")
+            self.assertIn(f"({research.WEB}research/?lang={lang})", home)
+            self.assertIn(f"({research.WEB}?lang={lang})", home)
             for key, q in self.questions.items():
                 if not q["issue"]:
                     continue
@@ -407,8 +409,6 @@ class ResearchTests(unittest.TestCase):
                 target = f"{research.WEB}research/?lang={lang}&region={area}#{key}"
                 self.assertIn(target, issue)
                 self.assertIn(target, guide)
-                if key == "QN-005":
-                    self.assertIn(target, home)
 
     def test_citable_details_are_pinned_to_credited_previews(self):
         areas = research.read(research.RESEARCH / "details.json")
@@ -475,11 +475,10 @@ class ResearchTests(unittest.TestCase):
     def test_published_source_links_resolve_in_the_requested_language(self):
         guides = research.read(research.RESEARCH / "locators.json")
         valid = {key: {r["id"] for r in entries} for key, entries in guides.items()}
-        root = research.RESEARCH.parent
         targets = set()
         for lang, suffix, atlas_suffix in (("zh", ".zh-CN", ""), ("en", "", ".en")):
             seen = set()
-            for page in (root / f"README{atlas_suffix}.md", research.RESEARCH / f"README{suffix}.md",
+            for page in (research.RESEARCH / f"README{suffix}.md",
                          atlas.ATLAS / f"QING-REBUILD{atlas_suffix}.md"):
                 data = page.read_text(encoding="utf-8")
                 matches = re.findall(r"research/\?lang=(\w+)&entry=([^#)]+)#(QN-\d{3})", data)

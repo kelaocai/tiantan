@@ -27,6 +27,18 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 [图像考据](https://kelaocai.github.io/tiantan/?lang=zh) · [纹样对照](https://kelaocai.github.io/tiantan/motifs/?lang=zh) · [图片署名与许可](NOTICE.md#atlas-gallery)
 
+## 让 Agent 围着天坛拍照
+
+把这段发给 Agent，先看四个角度，再选一张出高清图。也可以直接指定「站在南阶下仰拍，三重蓝瓦和宝顶都要入画」。[看渲染示例](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble)
+
+```text
+请在本地打开 https://github.com/kelaocai/tiantan，缺少工程就克隆一份。
+按 docs/daylight/README.md 用 Blender 搭好祈年殿全殿，围着它找四个固定机位。
+从正面、侧面、斜后方和台阶下各拍一张小样，拼成带编号的四宫格给我挑。
+如果我已指定机位，只拍该角度的小样。等我选定后，锁定机位、焦距和光照，
+按原构图渲染一张长边 3840 像素的 PNG，附上机位参数。只在本地拍单帧，不做动画、不发布。
+```
+
 <a id="film"></a>
 
 ## 让 Agent 帮你改镜头、加镜头

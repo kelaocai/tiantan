@@ -25,6 +25,19 @@ Follow the guide in English. Pick a beginner CoBuild task and build a local draf
 
 [Visual atlas](https://kelaocai.github.io/tiantan/?lang=en) · [Compare motifs](https://kelaocai.github.io/tiantan/motifs/?lang=en) · [Image credits](NOTICE.en.md#atlas-gallery)
 
+## Photograph the temple with your agent
+
+Pick a favorite from four angles or specify a view, such as “Look up from the south steps and keep all three roofs and the finial in frame.” [See a sample render](https://kelaocai.github.io/tiantan/daylight/?lang=en#marble)
+
+```text
+Open https://github.com/kelaocai/tiantan locally. Clone it if needed.
+Follow docs/daylight/README.en.md to build the full Hall of Prayer in Blender.
+Scout four fixed views around the hall, from the front, side, rear quarter and foot of the steps.
+Show me a numbered 2×2 grid of low-resolution stills. If I specified a view, preview just that one.
+Wait for my choice. Lock the camera, lens and lighting, then render one PNG at 3840 px on the long edge.
+Keep the framing and include the camera settings. Work locally, with no animation or publishing.
+```
+
 <a id="film"></a>
 
 ## Change or add a shot with your agent

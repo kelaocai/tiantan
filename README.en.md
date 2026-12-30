@@ -27,9 +27,9 @@ Follow the guide in English. Pick a beginner CoBuild task and build a local draf
 
 <a id="film"></a>
 
-## Reshoot a scene with your agent
+## Change or add a shot with your agent
 
-Try [shot 64, the dragon close-up](shots/dragon). Paste these prompts into the same coding agent one at a time, or start with any one of them.
+Try [shot 64, the dragon close-up](shots/dragon). Choose the camera change or the new shot. Paste that prompt into your coding agent, then continue with the script and preview in the same chat.
 
 ### 1. Change the camera
 
@@ -39,19 +39,27 @@ Duplicate shot 64 and preserve the original. Ease in as light brushes the whiske
 Follow the camera guide, check the transition and tell me which seconds changed. Hold off on a full render.
 ```
 
-### 2. Write the script
+### 2. Add a shot
 
 ```text
-Write Chinese narration for shot 64 of https://github.com/kelaocai/tiantan.
-Reuse our local shot copy or make one. Follow the light from horn to whiskers to scales in a quiet seven-second read.
+In a local copy of https://github.com/kelaocai/tiantan, add a three-second shot between shots 64 and 65.
+Pull back slowly from the dragon scales to reveal the dragon and phoenix in the ceiling before cutting to the feathers.
+Give it a unique ID and insert it in a separate edit. Preserve the originals. Check timing and continuity, then show me the three-shot storyboard before rendering.
+```
+
+### 3. Write the script
+
+```text
+Write Chinese narration for the shot we just added or changed in https://github.com/kelaocai/tiantan.
+If no shot is selected, use a copy of shot 64. Follow the action and keep the read natural within the shot duration.
 Save the narration and timed subtitles locally. Validate the edit and show me both drafts and the subtitle timings.
 ```
 
-### 3. Render a preview
+### 4. Render a preview
 
 ```text
-Render shot 64 of https://github.com/kelaocai/tiantan locally. Use our edited version if available.
-Check the setup and show me frame 60 of the shot. Wait for my approval before exporting the full MP4 and subtitles.
+Locally render the shot we just added or changed in https://github.com/kelaocai/tiantan. Default to shot 64.
+Check the setup and show me the middle frame. Wait for my approval before exporting the full MP4 and subtitles.
 Check playback and subtitle sync, then link the files. Report missing tools or hardware limits. Do not rent compute or publish.
 ```
 

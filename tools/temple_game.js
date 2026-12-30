@@ -15,6 +15,7 @@
   const pageURL = (section, hash = '') => site + section + '/?lang=' + language() + hash;
   const saveKey = 'temple-game-v1';
   const pad = n => String(n).padStart(2, '0');
+  let retryOrder = null;
   let refresh = () => {};
   let error = null;
   // Cue times refer to the 24 s film. Stages are related lessons, not a claim
@@ -92,6 +93,10 @@
     }
     localize();
   };
+  $('retryBtn').onclick = () => {
+    if (retryOrder) history.replaceState({...history.state, templeRetry: retryOrder.slice()}, '');
+    location.reload();
+  };
   $('helpBtn').onclick = () => $('help').showModal();
   $('licenseBtn').onclick = () => $('licenses').showModal();
   $('download').hidden = !online;
@@ -128,7 +133,9 @@
     error = [zh, en];
     $('loading').textContent = error[lang];
     $('loading').hidden = false;
-    for (const el of controls) el.disabled = true;
+    $('loading').classList.add('failed');
+    for (const el of controls) if (el.id !== 'retryBtn') el.disabled = true;
+    $('retryBtn').hidden = false;
   };
   let payload;
   try {
@@ -240,6 +247,7 @@
 
   let current, selected, exploded = false;
   const order = [];
+  retryOrder = order;
   const answered = new Map();
   const complete = phase => phase.units.every(u => u.installed);
   function nextPhase() {
@@ -252,7 +260,9 @@
   }
   // Keep the longest valid prefix of a v1 save, including free order within a ring.
   try {
-    const data = JSON.parse(localStorage.getItem(saveKey));
+    const retry = history.state?.templeRetry;
+    if (retry) history.replaceState({...history.state, templeRetry: undefined}, '');
+    const data = retry ? {history: retry} : JSON.parse(localStorage.getItem(saveKey));
     if (Array.isArray(data?.history)) {
       for (const id of data.history) {
         const u = units[id];
@@ -419,13 +429,13 @@
       num.textContent = pad(i + 1);
       title.textContent = p.title[lang];
       const tally = document.createElement('small');
-      tally.textContent = complete(p) ? '✓' : `${count}/${p.units.length}`;
+      tally.textContent = complete(p) ? '✓' : i > nextPhase() ? text('预览', 'Preview') : `${count}/${p.units.length}`;
       el.append(num, title, tally);
       el.classList.toggle('active', current === i);
       el.classList.toggle('done', complete(p));
       if (i === current) el.setAttribute('aria-current', 'step');
       list.append(el);
-      select.add(new Option(`${num.textContent} · ${p.title[lang]}${complete(p) ? ' ✓' : ''}`, String(i)));
+      select.add(new Option(`${num.textContent} · ${p.title[lang]}${complete(p) ? ' ✓' : i > nextPhase() ? text(' · 预览', ' · Preview') : ''}`, String(i)));
     });
     select.value = String(current);
     scrollInside(list, list.children[current]);
@@ -445,12 +455,22 @@
       el.setAttribute('aria-pressed', String(unit === selected));
       el.draggable = !unit.installed;
       el.ondragstart = e => {
+        box.querySelector('.selected')?.classList.remove('selected');
+        box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+        el.classList.add('selected');
+        el.setAttribute('aria-pressed', 'true');
         selected = unit;
         e.dataTransfer.setData('text/plain', String(unit.index));
         e.dataTransfer.effectAllowed = 'copy';
+        const badge = document.createElement('div');
+        badge.className = 'drag-label';
+        badge.textContent = unit.label[lang];
+        document.body.append(badge);
+        e.dataTransfer.setDragImage(badge, 18, 18);
+        setTimeout(() => badge.remove(), 0);
         showModel();
       };
-      el.ondragend = () => refresh();
+      el.ondragend = () => { $('canvas').classList.remove('drop-ready'); if (!$('toast').textContent) refresh(); };
       box.append(el);
     }
     scrollInside(box, box.querySelector('.selected'));
@@ -463,6 +483,8 @@
     $('toast').textContent = msg;
     if (msg) toastTimer = setTimeout(() => notify(), 2600);
   }
+  const placeHint = () => text('点金色安装位，或按「直接安装」· ' + selected.label[lang],
+    'Tap the gold target or press Place selected part · ' + selected.label[lang]);
   refresh = () => {
     if (error) return;
     notify();
@@ -472,6 +494,7 @@
     if (!selected || selected.installed || selected.phase !== current) {
       selected = stage.units.find(u => !u.installed);
     }
+    $('guideBtn').hidden = order.length !== 0 || current !== active;
     $('topProgress').textContent = `${order.length} / ${units.length}`;
     $('bar').style.width = 100 * order.length / units.length + '%';
     $('stageLabel').textContent = `${pad(current + 1)} / ${phases.length}　·　${text(stage.tag, palette[stage.tag][0])}`;
@@ -487,6 +510,9 @@
     $('placeBtn').disabled = $('finishBtn').disabled = finished || current !== active;
     document.querySelector('.actions').hidden = finished || active !== current;
     $('compareHall').hidden = !finished || active !== current;
+    $('completed').hidden = !finished || active !== current;
+    $('completedBtn').textContent = exploded ? text('合拢殿体', 'Rejoin the hall')
+      : text('分层观察内部结构', 'Separate the layers to look inside');
     $('currentBtn').hidden = current === active;
     $('currentBtn').textContent = finished ? text('查看完整祈年殿', 'Show the complete hall')
       : text('回到第 ' + (active+1) + ' 道工序', 'Resume stage ' + (active+1));
@@ -496,8 +522,8 @@
     $('explodeBtn').setAttribute('aria-pressed', String(exploded));
     $('explodeBtn').textContent = exploded ? text('合拢', 'Rejoin') : text('分层观察', 'Separate');
     $('hint').textContent = current !== active ? text('工序预览 · 拼装进度保留', 'Stage preview · Your build is unchanged')
-      : finished ? text('全殿落成 · 分层观察内部结构', 'Hall complete · Separate the layers to look inside')
-      : text('点金色安装位 · ' + selected.label[lang], 'Tap the gold target · ' + selected.label[lang]);
+      : finished ? text('21 道工序已完成！', 'All 21 stages complete!')
+      : placeHint();
     chapters();
     tray(stage);
     quiz(stage.title[0]);
@@ -543,12 +569,14 @@
   $('mobilePhase').onchange = e => go(Number(e.target.value));
   $('currentBtn').onclick = () => go(nextPhase());
   $('placeBtn').onclick = () => place(selected);
+  $('guideBtn').onclick = () => place(selected);
   $('finishBtn').onclick = () => {
     if (current !== nextPhase()) return;
     for (const u of phases[current].units) if (!u.installed) install(u);
     advance();
   };
   $('backBtn').onclick = undo;
+  $('completedBtn').onclick = () => $('explodeBtn').click();
   $('explodeBtn').onclick = () => {
     exploded = !exploded;
     fit();
@@ -573,27 +601,29 @@
   };
 
   const ray = new THREE.Raycaster();
-  function pick(x, y, dragged) {
-    if (current !== nextPhase()) {
-      notify(text('正在预览，回到当前工序可继续拼装。', 'Preview only. Resume your build to place parts.'));
-      return;
-    }
+  function hitTest(x, y) {
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera({x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1}, camera);
     const intersect = group => ray.intersectObjects(group.map(u => u.group), true)[0];
     const targetHit = intersect(phases[current].units.filter(u => !u.installed));
     const blocker = intersect(units.filter(u => u.installed));
-    if (targetHit && blocker && blocker.distance < targetHit.distance - .001) {
-      notify(text('安装位被遮挡。请旋转或分层观察。', 'Part hidden. Rotate the hall or separate the layers.'));
+    return {unit: targetHit?.object.userData.unit, blocked: Boolean(targetHit && blocker && blocker.distance < targetHit.distance - .001), blocker};
+  }
+  function pick(x, y, dragged) {
+    if (current !== nextPhase()) {
+      notify(text('正在预览，回到当前工序可继续拼装。', 'Preview only. Resume your build to place parts.'));
       return;
     }
-    const unit = targetHit?.object.userData.unit;
+    const {unit, blocked, blocker} = hitTest(x, y);
+    if (blocked) {
+      notify(text('安装位被遮挡，请旋转模型或按「分层观察」；也可直接安装。', 'Target hidden. Rotate or separate the layers, or place directly.'));
+      return;
+    }
     if (dragged || unit) {
       if (unit && unit === (dragged || selected)) place(unit);
-      else notify(text('请找这个构件对应的金色安装位', 'Find the matching gold target.'));
+      else notify(text('位置不对，请找金色安装位，或按「直接安装」。', 'Wrong spot. Find the gold target or press Place selected part.'));
     } else if (blocker) {
-      if (blocker.object.userData.unit.index === order.at(-1)) undo();
-      else notify(text('请按安装的逆序拆除', 'Undo parts in reverse order.'));
+      notify(text('已装构件不会被点击拆除；需要拆除请按「撤销上一步」。', 'Installed parts stay in place. Use Undo last step to remove one.'));
     }
   }
   const pointers = new Map();
@@ -644,20 +674,34 @@
     else return;
     e.preventDefault();
   };
-  $('canvas').ondragover = e => e.preventDefault();
+  $('canvas').ondragover = e => {
+    e.preventDefault();
+    const hit = hitTest(e.clientX, e.clientY);
+    const valid = current === nextPhase() && hit.unit === selected && !hit.blocked;
+    $('canvas').classList.toggle('drop-ready', valid);
+    e.dataTransfer.dropEffect = 'copy';
+    $('hint').textContent = valid ? text('松开，安装 ' + selected.label[lang], 'Release to place ' + selected.label[lang]) : placeHint();
+  };
+  $('canvas').ondragleave = () => {
+    $('canvas').classList.remove('drop-ready');
+    if (selected) $('hint').textContent = placeHint();
+  };
   $('canvas').ondrop = e => {
     e.preventDefault();
+    $('canvas').classList.remove('drop-ready');
     const key = e.dataTransfer.getData('text/plain');
     if (/^\d+$/.test(key) && units[key]) pick(e.clientX, e.clientY, units[key]);
   };
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault();
-    unavailable('三维视图暂时中断，请稍候。', '3D view paused. Waiting for WebGL.');
+    unavailable('三维视图暂时中断，拼装进度已保存。请重试。', '3D view paused. Your progress is saved. Please retry.');
   });
   canvas.addEventListener('webglcontextrestored', () => {
     error = null;
     for (const el of controls) el.disabled = false;
     $('loading').hidden = true;
+    $('loading').classList.remove('failed');
+    $('retryBtn').hidden = true;
     refresh();
   });
   refresh();

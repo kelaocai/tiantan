@@ -30,6 +30,12 @@ async page => {
     check(await chapters.count() === 21, 'Stages');
     check(!requestedFilm, 'Unexpected video preload');
     await progress(0);
+    check(await el('guideBtn').isVisible(), 'First-step guide');
+    await click('guideBtn');
+    await progress(1);
+    check(!(await el('guideBtn').isVisible()), 'Guide disappears after first placement');
+    await click('backBtn');
+    await progress(0);
     await step(13);
     check(await el('placeBtn').isDisabled(), 'Out-of-order installation');
     check((await el('question').getAttribute('href')).endsWith('lang=en#QN-004'), 'Bracket question');
@@ -76,6 +82,18 @@ async page => {
     await progress(183);
     await click('fullBtn');
     await progress(184);
+    let hitInstalled = false;
+    for (const y of [.55, .65, .75]) {
+      for (const x of [.4, .5, .6]) {
+        await canvas.click({position: {x: box.width * x, y: box.height * y}});
+        if ((await el('toast').innerText()).includes('已装构件')) hitInstalled = true;
+      }
+    }
+    check(hitInstalled, 'Expected a click on installed geometry');
+    await progress(184);
+    check(await el('completed').isVisible(), 'Completion call to action');
+    await click('completedBtn');
+    check(await el('explodeBtn').getAttribute('aria-pressed') === 'false', 'Completion action toggles layers');
     await step(13);
     await tab.locator('#quiz button').first().click();
     check(await tab.locator('#quiz .correct').count() === 1, 'Quiz');

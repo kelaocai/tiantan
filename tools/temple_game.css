@@ -4,6 +4,9 @@
   font: 15px/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", TempleCJK, sans-serif;
   color: var(--ink); background: var(--paper);
 }
+:lang(zh) {
+  font-family: TempleCJK, "PingFang SC", sans-serif;
+}
 * {box-sizing: border-box}
 [hidden] {display: none !important}
 body, h1, h2, p {margin: 0}
@@ -49,13 +52,20 @@ canvas {display: block; width: 100%; height: 100%}
 .part.done:disabled {opacity: .82}
 #stageLabel {color: var(--gold); text-transform: uppercase; font-size: 12px; font-weight: 650; letter-spacing: 1.65px}
 h1 {font: 500 clamp(23px,2.55vw,40px)/1.18 Georgia,"Songti SC",serif; letter-spacing: -.6px; margin-top: 5px}
+:lang(zh) h1, :lang(zh) dialog h2 {font-family: TempleCJK, sans-serif}
 .zoom {top: 22px; right: 20px; display: grid; gap: 6px}
 .viewport button {border-color: #ffffff4d; font-weight: 500; color: #f1f3ef; padding: 8px 11px}
 .viewport button:not(:disabled):hover, .viewport button[aria-pressed=true] {background: #ffffff18; color: var(--gold); border-color: #f9cc82aa}
 .zoom button {font-size: 21px; width: 36px; height: 36px; line-height: 1; padding: 2px; background: #0e293455}
 .hint {pointer-events: none; z-index: 1; bottom: calc(var(--strip) + 18px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 93%; background: #102733eb; border: 1px solid #ffffff24; border-radius: 7px; padding: 9px 15px; font-size: 13px; text-align: center; color: #fff8e7}
 #toast {color: var(--gold)}
+#guideBtn {position: absolute; z-index: 2; bottom: calc(var(--strip) + 80px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 88%; background: #f9cc82; color: #19343b; border: 2px solid #fff8e7; padding: 12px 18px; font-weight: 700; box-shadow: 0 5px 24px #081c27cc}
+#guideBtn:not(:disabled):hover {background: #ffe4ad; color: #19343b}
 #loading {inset: 30% 10%; display: grid; place-content: center; text-align: center; pointer-events: none}
+#loading.failed {inset: 32% 8% auto; z-index: 3; min-height: 60px; padding: 12px; background: #102733; color: #fff8e7; border: 1px solid #f9cc82; border-radius: 8px}
+#retryBtn {position: absolute; z-index: 3; top: 55%; left: 50%; transform: translateX(-50%); background: #a53b29}
+#canvas.drop-ready {outline: 4px solid #f9cc82; outline-offset: -5px; cursor: copy}
+.drag-label {position: fixed; left: 0; top: 0; background: #fbfaf6; color: #19343b; border: 2px solid #d39b46; border-radius: 7px; padding: 7px 12px; font: 600 14px TempleCJK, sans-serif; pointer-events: none; z-index: 10}
 .toolbar {height: var(--strip); bottom: 0; left: 0; right: 0; padding: 0 14px; gap: 7px; justify-content: center; border-top: 1px solid #ffffff25; background: #112a35}
 .toolbar button {white-space: nowrap; font-size: 13px}
 #fullBtn {margin-left: auto}
@@ -71,6 +81,8 @@ h1 {font: 500 clamp(23px,2.55vw,40px)/1.18 Georgia,"Songti SC",serif; letter-spa
 .primary, #currentBtn {background: var(--accent); color: white; border-color: var(--accent)}
 .primary:not(:disabled):hover, #currentBtn:not(:disabled):hover {background: #882b1c}
 #currentBtn {width: 100%}
+#completed {display: grid; gap: 9px; margin: 12px 0; padding: 14px; background: #e9f2e9; border-radius: 8px; color: #225d46}
+#completed button {width: 100%}
 #compareHall {display: block; padding: 11px 6px; border-radius: 6px; background: var(--accent); color: #fff; text-align: center; font-size: 14px; text-decoration: none}
 #compareHall:hover {background: #882b1c}
 .lesson, #quiz, footer {border-top: 1px solid var(--line); padding-top: 18px}

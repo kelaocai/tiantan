@@ -36,10 +36,12 @@
       <button id="zoomIn" aria-label="Zoom in">+</button>
       <button id="zoomOut" aria-label="Zoom out">−</button>
     </div>
+    <button id="guideBtn" hidden data-zh="第一步：装上金色坛基 →">First step: place the gold terrace →</button>
     <div id="loading" role="status">Preparing the hall…</div>
+    <button id="retryBtn" hidden data-zh="重试三维视图">Retry 3D view</button>
     <div class="hint"><span id="hint"></span><span id="toast" role="status" aria-live="polite"></span></div>
     <div class="toolbar">
-      <button id="backBtn" data-zh="拆一件">Undo</button>
+      <button id="backBtn" data-zh="撤销上一步">Undo last step</button>
       <button id="explodeBtn" data-zh="分层观察" aria-pressed="false">Separate</button>
       <button id="resetViewBtn" data-zh="复位视角">Fit view</button>
       <button id="fullBtn" data-zh="一键落成">Finish all</button>
@@ -51,10 +53,11 @@
       <div class="section-head"><h2 data-zh="本层构件">Parts</h2><span id="unitCount"></span></div>
       <div id="tray" aria-label="Parts"></div>
       <div class="actions">
-        <button id="placeBtn" class="primary" data-zh="安装选中件">Place part</button>
+        <button id="placeBtn" class="primary" data-zh="直接安装">Place selected part</button>
         <button id="finishBtn" data-zh="拼完本层">Finish stage</button>
       </div>
       <button id="currentBtn" hidden></button>
+      <div id="completed" hidden><strong data-zh="21 道工序完成！">All 21 stages complete!</strong><button id="completedBtn" class="primary" data-zh="分层观察内部结构">Separate the layers to look inside</button></div>
       <a id="compareHall" target="_blank" rel="noopener" hidden data-zh="查看原模型的构件 ↗">Inspect the original parts ↗</a>
     </section>
     <section class="lesson">
@@ -75,7 +78,7 @@
 <dialog id="help" aria-labelledby="helpTitle">
   <form method="dialog"><button data-zh="关闭">Close</button></form>
   <h2 id="helpTitle" data-zh="拼一座祈年殿">Build the Hall of Prayer</h2>
-  <p data-zh="选一件构件，点亮金色的安装位，或将构件拖到那里。也可以按「安装选中件」。点最后装好的构件可拆回一步。">Choose a part. Click its gold outline, drag it into place or press Place part. Click the last part you fitted to remove it.</p>
+  <p data-zh="选一件构件，点亮金色的安装位，或将构件拖到那里。也可以按「直接安装」。如需拆除，请按「撤销上一步」，点击已装构件不会拆除。">Choose a part. Click its gold outline, drag it into place or press Place selected part. Use Undo last step to remove a part; clicking an installed part will not undo it.</p>
   <p data-zh="拖动画面旋转，滚轮或双指缩放。选中画布后可用方向键转动，按回车安装。分层观察能看清被挡住的构件。">Drag to orbit. Pinch or scroll to zoom. Focus the model to rotate with the arrow keys and press Enter to place a part. Separate the layers to see inside.</p>
   <p data-zh="游戏把构件分成 21 道工序、184 个拼装单元。正在拼的这一步完成后才会解锁下一步。进度保存在当前浏览器，禁止本地存储时只保留到关闭页面。">Build 184 units across 21 stages. Complete each stage to unlock the next. If local storage is available, this browser saves your progress.</p>
   <p data-zh="拼装使用项目落成态的几何与位置，省略了逐瓦纹理和隐藏榫卯。考据链接及原模型需联网查看。">The game uses the finished model’s geometry and placement. Individual tile textures and hidden joints are omitted. Research links and the original viewer require a connection.</p>

@@ -1,179 +1,233 @@
-# Gujian · Chinese architecture in Python
+# Gujian 古建 · 用 Python 搭建中国古建筑
 
-[简体中文](README.zh-CN.md) · <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cobuild/logo-dark.svg"><img src="docs/images/cobuild/logo.png" width="32" alt="Project CoBuild"></picture> [**Project CoBuild · Pick a task**](#build-with-your-agent) · [**Explore in 3D**](https://kelaocai.github.io/tiantan/explore/?lang=en) · [**Visual atlas**](https://kelaocai.github.io/tiantan/?lang=en) · [Build a pavilion](#build-a-pavilion) · [Open research](research/README.md) · [Toolkit guide](docs/TOOLKIT.en.md) · [Original film project](README.en.md)
+**一人一件，合筑天坛。** 你做一块柱础，别人做一根柱子。我们用代码把这些构件拼成一座可以拆开研究、重新搭建的数字天坛。项目会为采用的作品保留作者署名。
 
-**Build the Temple of Heaven, one part at a time.** Start with a column base or a stone step. Model it in Python and check how it fits its neighbors in Blender.
-
-[![Beijing’s Hall of Prayer for Good Harvests. The white model on the left separates into layers and reassembles. The render on the right shows the blue tiles, painted beams and brackets. Open frame 250 in 3D.](docs/images/cobuild/assembly-compare.webp)](https://kelaocai.github.io/tiantan/explore/?lang=en&frame=250)
-
-**[Pick a part to build →](https://github.com/kelaocai/tiantan/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)** · [Starter task · Lingxing Gate stone supports #23](https://github.com/kelaocai/tiantan/issues/23) · [Explore the hall in 3D](https://kelaocai.github.io/tiantan/explore/?lang=en&frame=250)
-
-Check the comments and assignees before you start. If a part is free, comment with its ID and your target date, then [follow the contribution steps](#build-with-your-agent) to submit your model, tests and previews.
-
-### From three roofs to a single bracket set
-
-[See the brackets at frame 105](https://kelaocai.github.io/tiantan/explore/?lang=en&frame=105) · [Look up at the ceiling](https://kelaocai.github.io/tiantan/explore/?lang=en&view=inside) · [Download the original assembly shot · 15 s, 1080p, silent](examples/assembly.mp4?raw=true) · [Watch the 11-minute documentary](https://www.youtube.com/watch?v=YMZwzL-V8iw)
-
-On the left, the wireframe shows how the Hall of Prayer fits together. On the right, a photorealistic render shows the finished hall. Click the image to open the exploded view, orbit under the eaves and select a tile to see its source ID.
-
-**[Build the Hall of Prayer](https://kelaocai.github.io/tiantan/assemble/?lang=en)** · [Watch the 24-second reconstruction](https://kelaocai.github.io/tiantan/assemble/?lang=en&watch=1)
-
-Fit 184 units in 21 stages, from the first terrace to the gilded finial. Pause the film at the brackets and try fitting a set yourself. At the upper terrace, check why the model adds 52 cm before the first column base. Choose **Play offline** for a single HTML file, or [export your own](docs/SCENE.en.md#offline-hall-of-prayer-assembly-game).
-
-## Build with your agent
-
-[![Project CoBuild · One part each. One temple together. Digital rights technology provided by RightOS Technology.](docs/images/cobuild/cover-en.png)](https://github.com/kelaocai/tiantan/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)
-
-Pick one part of the Temple of Heaven. Your coding agent can model it in Python and render previews in Blender on your machine. Review the fit and submit the code and images.
-
-> **Project CoBuild · 众筑计划**
->
-> RightOS Technology plans to promote and distribute the work through YouTube and distribution partners, and to license high-resolution images and footage through stock media platforms. If a release featuring your model or render earns revenue, we plan to share that revenue with you and other contributors for as long as the release continues to earn.
->
-> We plan to track contributions through Git commits and a list of contributions used in each release, and to credit contributors in published files using C2PA. **Before you claim a task**, consider the time and computing resources you’ll provide. Eligibility, calculation methods, rates and payment schedules are still undecided. Claiming a task or having a PR merged does not guarantee payment. The [project license](LICENSE) remains unchanged.
-
-| Level | Component | Task details |
-|---|---|---|
-| Beginner | Stone post supports at the Circular Mound’s Lingxing Gate | [L01 · #23](https://github.com/kelaocai/tiantan/issues/23) |
-| Beginner | South steps of the Gate of Prayer for Good Harvests | [G01 · #20](https://github.com/kelaocai/tiantan/issues/20) |
-| Beginner | Column base and lower shaft at the same gate | [G02 · #21](https://github.com/kelaocai/tiantan/issues/21) |
-| Intermediate | Lattice panel for the east end bay of the Gate of Prayer | [G03 · #22](https://github.com/kelaocai/tiantan/issues/22) |
-| Advanced | East arch ring beneath Danbi Bridge | [D01 · #24](https://github.com/kelaocai/tiantan/issues/24) |
-
-**[Browse all open tasks](https://github.com/kelaocai/tiantan/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)**. Check the comments and assignees first. If nobody has claimed the task, comment “I’ll take L01 and share a first draft by Friday.” Use your own task ID and date. The first claim counts. You can start right away.
-
-**Copy this into your coding agent** and replace the first line with your issue URL. Each task above includes instructions in English and Chinese.
+**复制下面这段，发给能联网、能运行代码的 Agent。** 它会自己选任务、建模、测试，用本机 Blender 出样图。你来审看第一版，决定是否提交。
 
 ```text
-https://github.com/kelaocai/tiantan/issues/23
-Read the English brief in this issue and the contribution guide.
-Branch from the specified commit. Build only this component and test its parameters.
-Render locally in Blender. Inspect the wireframe, clay and material views and fix any issues.
-List sources, assumptions, reproduction steps and failed checks. Draft a PR for my review before publishing.
+请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md
+按指引选一个天坛众筑入门任务，在本地做出第一版给我看，等我确认后再发布。
 ```
 
-Follow the [contribution guide](CONTRIBUTING.en.md), link the issue in your PR and attach the previews there.
+[English](README.en.md) · <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cobuild/logo-dark.svg"><img src="docs/images/cobuild/logo.png" width="32" alt="Project CoBuild"></picture> [**众筑计划**](#用-agent-共建天坛) · [**在线拆解**](https://kelaocai.github.io/tiantan/explore/?lang=zh) · [**图像考据**](https://kelaocai.github.io/tiantan/?lang=zh) · [搭一座亭](#搭一座亭) · [开放考据](research/README.zh-CN.md) · [工具包手册](docs/TOOLKIT.md) · [天坛原工程](#film)
 
-## The Hall of Prayer in photographs
+[![祈年殿拆装对照。左侧白模逐层拆开三重屋面，再合拢。右侧写实渲染展示蓝瓦、彩绘和檐下斗栱。点击进入第 250 帧。](docs/images/cobuild/assembly-compare.webp)](https://kelaocai.github.io/tiantan/explore/?lang=zh&frame=250)
 
-**What changed in 124 years?** Start with the two front views on the left, then look up at the ceiling. Click the gallery to zoom in, compare photographs side by side or trace a plate to its source.
+### 从屋顶看到一攒斗栱
 
-[![Six plates showing the hall in 1900 and 2024, the ceiling in Zumbrun’s album and in 2013, painted eaves and a carved stone dragon spout.](docs/images/atlas-gallery.png)](https://kelaocai.github.io/tiantan/?lang=en)
+[到第 105 帧看檐下斗栱](https://kelaocai.github.io/tiantan/explore/?lang=zh&frame=105) · [进殿仰看藻井](https://kelaocai.github.io/tiantan/explore/?lang=zh&view=inside) · [下载原版装配镜头 · 15 秒，1080p 无声](examples/assembly.mp4?raw=true) · [看 11 分钟纪录片](https://www.youtube.com/watch?v=YMZwzL-V8iw)
 
-**[Open the visual atlas ↗](https://kelaocai.github.io/tiantan/?lang=en)** · [Compare the façades](https://kelaocai.github.io/tiantan/?lang=en#A02+E119) · [Compare the ceilings](https://kelaocai.github.io/tiantan/?lang=en#Z06+I007) · [Image credits and terms](NOTICE.en.md#atlas-gallery)
+左侧是祈年殿的白模线框，右侧是同一座建筑的写实渲染。点上图进入左侧的拆解机位，绕到屋檐下，点一片瓦就能查到它在工程里的编号。
 
-## Build a pavilion
+**[动手拼一座祈年殿](https://kelaocai.github.io/tiantan/assemble/?lang=zh)** · [看 24 秒光绪复建短片](https://kelaocai.github.io/tiantan/assemble/?lang=zh&watch=1)
 
-From a checkout of this repository with Python 3.10 or newer, run
+从第一层坛基到鎏金宝顶，分 21 道工序装好 184 个单元。短片放到斗栱时，可以跳过去亲手装一攒。拼到上层坛面时，还能查一查，模型为什么又抬高了 52 厘米才安柱础。点 **下载离线版** 保存单个 HTML，也可以[从源码导出](docs/SCENE.md#离线祈年殿拼装游戏)。
+
+## 用 Agent 共建天坛
+
+[![众筑计划 · 一人一件，共筑天坛。由权序科技提供数字版权技术服务支持。](docs/images/cobuild/cover-zh.png)](https://github.com/kelaocai/tiantan/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)
+
+Agent 用 Python 描述构件的尺寸和接合方式，用本机 Blender 打样。审看时，可以从一个问题开始——这块构件和旁边的构件能严丝合缝地装在一起吗？
+
+> **众筑计划 · Project CoBuild**
+>
+> 权序科技计划统一推广和发行共建作品，包括在 YouTube 发布影片、与发行商合作，以及通过图库和视频素材平台授权高清图片与视频。如果作品采用了你制作的构件或渲染的画面，我们计划在作品产生收入后，与你和其他参与者持续分享这部分收益。
+>
+> 我们计划用 Git 提交和各版本的采用清单记录谁贡献了什么，并在发布文件中用 C2PA 标注贡献来源。**认领前请考虑自己的时间和算力投入。**分成资格、计算方式、比例和结算周期尚未确定，认领任务或合并 PR 均不保证获得报酬。现行[项目许可](LICENSE)保持不变。
+
+| 难度 | 构件 | 任务详情 |
+|---|---|---|
+| 入门 | 圜丘棂星门柱脚夹杆石 | [L01 · #23](https://github.com/kelaocai/tiantan/issues/23) |
+| 入门 | 祈年门南侧石阶 | [G01 · #20](https://github.com/kelaocai/tiantan/issues/20) |
+| 入门 | 祈年门柱础与柱身下段 | [G02 · #21](https://github.com/kelaocai/tiantan/issues/21) |
+| 中等 | 祈年门东端边间门窗扇件 | [G03 · #22](https://github.com/kelaocai/tiantan/issues/22) |
+| 进阶 | 丹陛桥东侧券洞拱圈 | [D01 · #24](https://github.com/kelaocai/tiantan/issues/24) |
+
+**[查看全部开放任务](https://github.com/kelaocai/tiantan/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)** · [Agent 开工指南](START.md) · [贡献指南](CONTRIBUTING.md)
+
+同一构件可以有多种方案。已有首版时，Agent 会先对照现有成果，挑一个值得改进的细节。指定任务时，把 Issue 链接附在首页指令后即可。
+
+## 祈年殿图像考据
+
+**相隔 124 年，祈年殿有哪些变化？** 从左边两张正面照看起，再抬头看藻井。点击画廊进入图册，放大细节、并排对照，或按图号回查出处。
+
+[![祈年殿六宫格。左列为 1900 年与 2024 年的正面照，中列为詹布鲁恩画册中的天花与 2013 年藻井照片，右列为檐下彩画与石雕螭首。](docs/images/atlas-gallery.png)](https://kelaocai.github.io/tiantan/?lang=zh)
+
+**[打开图像考据图册 ↗](https://kelaocai.github.io/tiantan/?lang=zh)** · [对照百年正面照](https://kelaocai.github.io/tiantan/?lang=zh#A02+E119) · [对照殿内天花](https://kelaocai.github.io/tiantan/?lang=zh#Z06+I007) · [六图署名与许可](NOTICE.md#atlas-gallery)
+
+## 搭一座亭
+
+在仓库根目录，用 Python 3.10 或更高版本运行下面两行。
 
 ```sh
 python3 -m gujian init my-pavilion
 python3 -m gujian build my-pavilion --animate
 ```
 
-Open **`my-pavilion/out/index.html`** in a recent browser. It works offline. The same directory contains a GLB with a five-second assembly loop and a JSON file listing **40 components and 61 connections**. Python’s standard library is enough for this step.
+双击 **`my-pavilion/out/index.html`**，用较新的浏览器就能离线拆装。同一目录还有一份带 5 秒循环动画的 GLB，以及列出 **40 个构件、61 处连接** 的 JSON。完成这一步只需 Python 标准库。
 
-Change `"sides": 6` to `"sides": 8` in `building.json` and run the second command again. The post spacing, beams, rails and roof change together. Try `"tiles": "blue"` or `"railings": false` next.
+把 `building.json` 的 `"sides": 6` 改成 `"sides": 8`，再执行第二条命令。柱距、梁长、栏杆和屋面会一起变化。也可以试试 `"tiles": "blue"` 换蓝瓦，或用 `"railings": false` 去掉栏杆。
 
-<a href="https://kelaocai.github.io/tiantan/explore/?lang=en&amp;model=bracket&amp;open=65"><img src="docs/images/bracket.jpg" alt="Seven pieces of the film’s bracket set, separated in fitting order" width="49%"></a>
-<a href="https://kelaocai.github.io/tiantan/explore/?lang=en&amp;model=pavilion"><img src="docs/images/pavilion.jpg" alt="Generated hexagonal pavilion with green tiles, upturned corners and an open entrance" width="49%"></a>
+<a href="https://kelaocai.github.io/tiantan/explore/?lang=zh&amp;model=bracket&amp;open=65"><img src="docs/images/bracket.jpg" alt="原片斗栱特写的七件构件，按装配顺序拆开" width="49%"></a>
+<a href="https://kelaocai.github.io/tiantan/explore/?lang=zh&amp;model=pavilion"><img src="docs/images/pavilion.jpg" alt="六角攒尖亭，绿瓦、起翘、留出入口的栏杆" width="49%"></a>
 
-| Start with | What to try |
+| 从哪里开始 | 可以试什么 |
 |---|---|
-| [A **dougong** bracket set](examples/bracket/building.json) | [Select the second projecting arm](https://kelaocai.github.io/tiantan/explore/?lang=en&model=bracket&open=80&part=arm-2). Follow its support or [find the same piece under the eaves](https://kelaocai.github.io/tiantan/explore/?lang=en&model=hall&open=75&view=joint&part=p-730536fc51ee5e-02&focus=1). |
-| [A timber bay](examples/bay/building.json) | Change the span between two posts. [Fit two of the film’s bracket sets to a new bay](examples/reuse.py). |
-| [A pavilion](examples/pavilion/building.json) | [Lift the roof](https://kelaocai.github.io/tiantan/explore/?lang=en&model=pavilion&open=72). Compare four, six or eight sides in your own project. |
-| [The Hall of Prayer](https://kelaocai.github.io/tiantan/explore/?lang=en&view=joint) | Select any of 39,294 addressable parts in a lightweight view of the documentary model. Download the GLB or open the full film project below. |
+| [一攒斗栱](examples/bracket/building.json) | [点选第二跳翘昂](https://kelaocai.github.io/tiantan/explore/?lang=zh&model=bracket&open=80&part=arm-2)，沿连接追到上一件，或[在祈年殿檐下找到它](https://kelaocai.github.io/tiantan/explore/?lang=zh&model=hall&open=75&view=joint&part=p-730536fc51ee5e-02&focus=1)。 |
+| [两柱一梁](examples/bay/building.json) | 改两柱之间的跨度。也可以[给新的开间装两攒原片斗栱](examples/reuse.py)。 |
+| [六角亭](examples/pavilion/building.json) | [移开屋面](https://kelaocai.github.io/tiantan/explore/?lang=zh&model=pavilion&open=72)，再到自己的工程里比较四角、六角和八角。 |
+| [祈年殿](https://kelaocai.github.io/tiantan/explore/?lang=zh&view=joint) | 在原片的轻量模型里选取 39,294 个构件中的任意一个。可以下载 GLB，也可以到下方打开完整工程。 |
 
-## Assemble with named joints
+## 用安装点连接构件
 
-A column carries a local `base` and `top`. Attach it to a footing and its position follows the footing. A beam can specify two supports. Gujian checks that both ends line up before adding it.
+柱子的柱脚叫 `base`，柱头叫 `top`。把柱脚装在柱础顶面，柱子就跟随柱础定位。一根梁可以同时指定两端的支承点，工具包会核对两端是否对齐。
 
 ```python
 from gujian import Assembly, Column, Footing, HallBracket, save
 
-frame = Assembly("One column")
+frame = Assembly("一根柱")
 frame.add("stone", Footing())
 frame.attach("post", Column(height=3.2), "stone")
 HallBracket(scale=0.48).install(frame, parent="post")
 save(frame, "one-column", animate=True)
 ```
 
-[Parameters, installation frames and Blender export](docs/TOOLKIT.en.md) · [Python API](gujian) · [Showcase camera and timing](tools/showcase/shot.json)
+[参数、安装点与 Blender 导出](docs/TOOLKIT.md) · [Python 接口](gujian) · [展示镜头的机位与节奏](tools/showcase/shot.json) · [验证方法](docs/TESTS.md)
 
-The pavilion is a design study. Its dimensions and simplified brackets are editable. The seven-piece example comes from the documentary’s close-up. The kit checks geometric alignment and makes no structural safety assessment.
+六角亭是可调整尺寸和简化斗栱的设计习作。独立的七件斗栱来自原片特写。工具包只检查几何对位，不能用于结构安全判断。
 
-## Review the shot as it renders
+## 边渲染，边审片
 
-At frame **105** the camera is under the eaves. At **190** the three roofs are apart. See both in the first **14 key poses**. The next pass adds 41 frames for a 3 fps preview of the full 15 seconds. Resume to fill in 6, 12 and 24 fps.
+第 **105** 帧，镜头钻进檐下。第 **190** 帧，三重屋面已经拉开。第一轮只渲 **14 个关键时刻**，就能看到这两个机位。再补 41 帧，便能用 3 fps 看完 15 秒的运镜。确认节奏后，继续补到 6、12、24 fps。
 
-[![Offline review of the Hall, with key poses and a timeline of image changes](docs/images/render-review.webp)](docs/RENDERING.en.md)
+[![祈年殿离线审片页，可查看关键帧与相邻画面变化曲线](docs/images/render-review.webp)](docs/RENDERING.md)
 
-Try the reviewer on the included film with Pillow, FFmpeg and ffprobe. No Blender render is needed.
+装好 Pillow、FFmpeg 和 ffprobe 后，可以直接拿仓库里的短片试用，无需启动 Blender。
 
 ```sh
 python3 -m gujian inspect examples/assembly.mp4 --showcase -o renders/review
 ```
 
-Open **`renders/review/index.html`**. Select a frame, step through its neighbours or open its 3D camera. [Render in passes, resume a job and compare against reference frames](docs/RENDERING.en.md)
+打开 **`renders/review/index.html`**，选中一帧，逐帧看前后变化，或跳到对应的三维机位。[分轮渲染、断点续跑与基准帧比对](docs/RENDERING.md)
 
-## Where do the extra 52 cm come from?
+## 祈年殿前的 52 厘米从哪里来？
 
-In the film model, the upper terrace sits **5.20 m** above ground. The column bases start at **5.72 m**. Three steps rise 52.2 cm, ending 2 mm above that datum. Do the [two level marks on page 057 of *The Temple of Heaven*](https://kelaocai.github.io/tiantan/research/?lang=en&entry=levels-057#QN-001) refer to the same surfaces? A measured section could tell us.
+原片模型里，上层坛面离地 **5.20 米**，柱础底在 **5.72 米**。殿前三级踏跺共高 52.2 厘米，比两处标高之差多 2 毫米。[《天坛》第 057 页右下的两个标高](https://kelaocai.github.io/tiantan/research/?lang=zh&entry=levels-057#QN-001)指的也是这两个面吗？一张标出两个端点的测绘剖面，就能帮我们核对。
 
-[![Section of the model with the three terraces, the 5.72 m floor datum and an enlarged view of the steps.](docs/images/research-en.jpg)](https://kelaocai.github.io/tiantan/research/?lang=en#QN-001)
+[![祈年殿模型剖面，标出三层坛面、5.72 米的殿坪基准及放大的三级踏跺。](docs/images/research-zh.jpg)](https://kelaocai.github.io/tiantan/research/?lang=zh#QN-001)
 
-[Check the 52 cm rise](https://kelaocai.github.io/tiantan/research/?lang=en&compare=upper.floor#QN-001) · [Inspect the 2 mm gap](https://kelaocai.github.io/tiantan/research/?lang=en&compare=floor.tread#QN-001) · [Overlay the eave plans](https://kelaocai.github.io/tiantan/research/?lang=en&compare=lower#QN-003)
+[复算 52 厘米](https://kelaocai.github.io/tiantan/research/?lang=zh&compare=upper.floor#QN-001) · [查看 2 毫米差值](https://kelaocai.github.io/tiantan/research/?lang=zh&compare=floor.tread#QN-001) · [叠看两版檐线](https://kelaocai.github.io/tiantan/research/?lang=zh&compare=lower#QN-003)
 
-Help check [the height of the steps](https://kelaocai.github.io/tiantan/research/?lang=en#QN-001), [two conflicting totals for the Circular Mound](https://kelaocai.github.io/tiantan/research/?lang=en#QN-002) or [a ceiling photograph dated to around 1945](https://kelaocai.github.io/tiantan/research/?lang=en#QN-006). [Point to a detail in a photograph](https://kelaocai.github.io/tiantan/research/?lang=en&region=F127.7e9a0b5e7efe.1136.720.696.522#QN-005) and share the view. A page or drawing number helps even when the image is restricted.
+欢迎查证[殿前的高差](https://kelaocai.github.io/tiantan/research/?lang=zh#QN-001)、[圜丘通高的两种记载](https://kelaocai.github.io/tiantan/research/?lang=zh#QN-002)或[一张约摄于 1945 年的天花照片拍在哪里](https://kelaocai.github.io/tiantan/research/?lang=zh#QN-006)。可以[在照片上选一处细节](https://kelaocai.github.io/tiantan/research/?lang=zh&region=F127.7e9a0b5e7efe.1136.720.696.522#QN-005)分享给别人。原图不便公开，提供图号、页码或馆藏号也很有帮助。
 
-The [repair table](https://kelaocai.github.io/tiantan/research/?lang=en&entry=steps#QN-001) counts three white stone steps. How high was each one? In the [Qing works register](https://kelaocai.github.io/tiantan/research/?lang=en&entry=lower#QN-004), follow the highlighted columns to compare the three tiers of brackets. [Read the reconstruction records](docs/atlas/QING-REBUILD.en.md).
+[民国修缮表](https://kelaocai.github.io/tiantan/research/?lang=zh&entry=steps#QN-001)写着“殿外周圍白石三級”，每级有多高？打开[清代工程做法册](https://kelaocai.github.io/tiantan/research/?lang=zh&entry=lower#QN-004)，按标出的栏号读下、中、上檐，看看三处斗口差在哪儿。[读重建图档补编](docs/atlas/QING-REBUILD.md)。
 
-[All 32 pages of Zumbrun’s *Temple of Heaven*](docs/atlas/README.en.md#group-zumbrun) · [Compare the historic and modern ceiling views](https://kelaocai.github.io/tiantan/?lang=en#Z06+I007)
+[詹布鲁恩《天坛》全 32 页](docs/atlas/README.md#group-zumbrun) · [对照祈年殿天花旧影与现代照片](https://kelaocai.github.io/tiantan/?lang=zh#Z06+I007)
 
-**[Explore the evidence and contribute](https://kelaocai.github.io/tiantan/research/?lang=en)** · [All six discussions](research/README.md) · [How the model uses historical evidence](docs/EVIDENCE.en.md)
+**[进入开放考据，整理一条线索](https://kelaocai.github.io/tiantan/research/?lang=zh)** · [六个课题与讨论](research/README.zh-CN.md) · [模型怎样使用史料](docs/EVIDENCE.md)
 
-<a id="直接下载三维模型"></a>
+---
 
-## The original Temple of Heaven project
+<a id="film"></a>
 
-[![Hall of Prayer and marble terrace. Open the full 6000 × 4000 still.](docs/daylight/images/marble-B.webp)](docs/daylight/full/marble.webp?raw=true)
+## 天坛营造记 · 木石与天光
 
-**[Watch on YouTube](https://www.youtube.com/watch?v=YMZwzL-V8iw)** · [Five parts on X](https://x.com/kelaocai/status/2134939030064369868) · [54-second roof sequence](examples/roof.mp4?raw=true) · [91 shots with sources](docs/SHOTS.en.md)
+**用 Python 和 Blender 从零搭起北京天坛祈年殿。** 这是一部可以拆开重拍的三维纪录片。建模代码、三维模型和 91 个分镜都在这里。 [English](README.en.md#film)
 
-The original **`tt.py`** workbench, its 20 chapters and the 10-minute editable cut remain independent. The published film is the 11-minute edition. [Open the film guide](README.en.md) or [read it in Chinese](README.zh-CN.md#film).
+[![从白石栏杆到三重蓝瓦，祈年殿三维渲染全景。点击查看 6000 × 4000 大图。](docs/daylight/images/marble-B.webp)](docs/daylight/full/marble.webp?raw=true)
 
-[Blender scene · 400 MB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Blender-v1.0.0.zip) · [Temple complex GLB · 28.6 MB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Lite-v1.0.0.glb) · [Ten Blender components · 314 MB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Components-v1.0.0.zip) · [Checksums](https://github.com/kelaocai/tiantan/releases/tag/v1.0.0)
+**[▶ 看 11 分钟有声正片](https://www.youtube.com/watch?v=YMZwzL-V8iw)**　·　[在 X 分 5 段看](https://x.com/kelaocai/status/2134939030064369868)　·　[下载三维模型](#直接下载三维模型)
 
-<a id="如果这一镜由你来拍"></a>
+三重屋檐伸出这么远，靠什么托住？先把蓝瓦拿掉，看看下面的木头是怎么搭起来的。
 
-### Look closer
+[![屋顶营造动画。檩木连成环，椽子向外排开，望板逐块铺上。点击播放正片。](docs/images/roof.webp)](https://www.youtube.com/watch?v=YMZwzL-V8iw)
 
-<a href="https://kelaocai.github.io/tiantan/daylight/?lang=en&amp;mode=M#rafter"><img src="docs/daylight/images/rafter-M.webp" width="52%" alt="Compare glazed tiles, drip ends and rafters under the same light"></a>
-<a href="docs/daylight/full/angle.webp?raw=true"><img src="docs/daylight/images/angle-B.webp" width="46.2%" alt="Vermilion lattice doors, full-size still"></a>
+[下载 54 秒屋顶营造动画](examples/roof.mp4?raw=true)（720p，7.9 MB，中文字幕，无声） · [从第 52 镜看木构分解](docs/SHOTS.md#11从斗口到屋檐)
 
-[Compare materials and sunlight](https://kelaocai.github.io/tiantan/daylight/?lang=en#marble) · [1900 and 2024 side by side](https://kelaocai.github.io/tiantan/?lang=en#A02+E119) · [Dragon and phoenix motifs](https://kelaocai.github.io/tiantan/motifs/?lang=en) · [中文全景](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble) · <a href="https://kelaocai.github.io/tiantan/daylight/?lang=zh&amp;mode=M#rafter">中文檐下对照</a>
+## 如果这一镜由你来拍
 
-<a id="一键开箱"></a>
-<a id="在电脑上试一试"></a>
-<a id="打开离线分镜台"></a>
-<a id="剪一段自己的样片"></a>
+<a href="https://kelaocai.github.io/tiantan/daylight/?lang=zh&amp;mode=M#rafter"><img src="docs/daylight/images/rafter-M.webp" width="52%" alt="蓝琉璃瓦、滴水与椽头，点击对照材质变化"></a>
+<a href="docs/daylight/full/angle.webp?raw=true"><img src="docs/daylight/images/angle-B.webp" width="46.2%" alt="光照下的朱漆隔扇，点击查看 4824 × 3618 大图"></a>
 
-### Try the film tools
+**[试着给蓝瓦换一束光](https://kelaocai.github.io/tiantan/daylight/?lang=zh&mode=M#rafter)**。拖动白线，盯住檐下那道金线。按 `M` 看只改材质的版本，再按 `B` 加上新的光影。哪一版更适合做特写？
+
+[换到全景看天光](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble) · [放大看朱漆隔扇](docs/daylight/full/angle.webp?raw=true) · [用 Blender 渲出自己的第一张图](docs/daylight/README.md)
+
+**试着让凤凰提前两秒出场。** 下面三个镜头已经备好。把盘龙那一镜的结束帧从 `108` 改到 `60`，再看一遍，节奏有什么不同？
+
+<a href="shots/boards"><img src="examples/stills/boards.jpg" width="32%" alt="铺望板"></a>
+<a href="shots/dragon"><img src="examples/stills/dragon.jpg" width="32%" alt="盘龙特写"></a>
+<a href="shots/bird"><img src="examples/stills/bird.jpg" width="32%" alt="凤凰出场"></a>
+
+[直接试剪这三个镜头](#剪一段自己的样片) · [浏览全部 91 个分镜](docs/SHOTS.md) · [在 Blender 里换机位](docs/SCENE.md#在-blender-中调整机位)
+
+## 一键开箱
+
+**只想先看看？** 点开下表任一入口就能在浏览器里体验，无需安装 Python 或 Blender。
+
+| 想看什么 | 从这里开始 |
+|---|---|
+| 一座殿怎么从第一根柱子搭到屋顶 | [翻看 20 章分镜，点镜名看工程，点资料编号查出处](docs/SHOTS.md) |
+| 一百多年间，祈年殿哪里变了 | [把 1900 年和 2024 年的照片并排看](https://kelaocai.github.io/tiantan/?lang=zh#A02+E119) |
+| 龙在上还是凤在上，隔一个开间会变吗 | [对照实拍、SVG 画稿和三维模型](https://kelaocai.github.io/tiantan/motifs/?lang=zh) |
+
+想下次接着拍？点右上角的 **Star** 收藏项目。如果你发现哪处构件搭错了，欢迎带上镜号和参考图，[一起修这一处](CONTRIBUTING.md)。
+
+## 直接下载三维模型
+
+| 下载 | 大小 | 适合用途 |
+|---|---:|---|
+| [Blender 完整动画工程](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Blender-v1.0.0.zip) | 400 MB | 91 台相机，10 分钟营造动画。解压后用 Blender 5.3 打开 `Tiantan.blend`。 |
+| [轻量 GLB](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Lite-v1.0.0.glb) | 28.6 MB | 浏览落成后的静态建筑群。查看器需支持 `EXT_mesh_gpu_instancing`。 |
+| [独立构件包](https://github.com/kelaocai/tiantan/releases/download/v1.0.0/Tiantan-Components-v1.0.0.zip) | 314 MB | 10 份可单独打开的 Blender 文件，从一组斗栱到整座祈年殿。 |
+
+[版本说明与校验值](https://github.com/kelaocai/tiantan/releases/tag/v1.0.0) · [该版本模型许可](https://github.com/kelaocai/tiantan/blob/v1.0.0/LICENSE-CONTENT.md)
+
+## 在电脑上试一试
+
+[下载项目 ZIP](https://github.com/kelaocai/tiantan/archive/refs/heads/main.zip) 并解压。在包含 `tt.py` 的文件夹里打开终端。以下示例使用 Python 3.10–3.12，Windows 上可将 `python3` 换成 `py`。
+
+### 打开离线分镜台
+
+只需 Python。运行下面这条命令，再双击生成的 `renders/index.html`。
 
 ```sh
-python3 tt.py check
 python3 tt.py desk
+```
+
+顶部可切换中英文。点「分镜」，搜「龙须」或 `dragon whiskers`，选第 64 镜。打开「逐镜校注」查看复原依据，或[试试选段和导出笔记](docs/EDITING.md#使用离线分镜台)。
+
+### 剪一段自己的样片
+
+装好 [FFmpeg](https://ffmpeg.org/download.html)（含 ffprobe 和 libx264）后运行下方命令。项目自带三个镜头，无需安装 Blender。
+
+```sh
 python3 tt.py demo
 ```
 
-Open `renders/index.html` to explore the bilingual storyboard. The last command uses FFmpeg, ffprobe and libx264 to edit three bundled clips into `renders/workbench.mp4`. [Change the cut](README.en.md#make-your-first-cut) · [Move a camera](docs/SCENE.en.md#move-the-camera-in-blender)
+打开 `renders/workbench.mp4`，就能看到一段约 10.7 秒的样片，画面从屋顶的木板切到藻井里的盘龙和凤凰。中文字幕在同名的 `.srt` 文件里。
 
-<a id="祈年殿图像考据"></a>
-<a id="继续创作"></a>
+用文本编辑器打开 [edits/workbench.json](edits/workbench.json)，把 `dragon` 下的 `"end": 108` 改成 `"end": 60`，保存后再运行一次 `python3 tt.py demo`。改回 `108` 并重新运行，即可恢复原剪辑。
 
-## Contribute
+<details>
+<summary>查复原依据 · 145 条图像考据与 87 条纹样判读</summary>
 
-Try changing a component, or point out a detail that needs better evidence. Include the project parameters, a part ID or shot number, and a reference image where relevant. [Contributing](CONTRIBUTING.en.md) · [Checks](docs/TESTS.en.md) · [Historical evidence](docs/EVIDENCE.en.md)
+## 祈年殿图像考据
 
-Noncommercial research, academic activities and personal use are free. For commercial use, including modified versions, contact Wu Kelin at RightOS Technology ([kelaocai@rightos.cn](mailto:kelaocai@rightos.cn)) in advance to negotiate and obtain [written copyright permission](LICENSE). Third-party material has separate terms. [Credits and usage notes](NOTICE.en.md)
+**[打开祈年殿纹样考据](https://kelaocai.github.io/tiantan/motifs/?lang=zh)** · [GitHub 图文版](docs/atlas/motifs/README.md)
+
+龙在上，还是凤在上？沿着祈年殿往旁边挪一个开间，答案就变了。对照实拍、13 份 SVG 画稿和 30 张建模示例，逐条查阅 87 条判读的出处和推绘依据。
+
+**[在线打开图册](https://kelaocai.github.io/tiantan/?lang=zh)** · [GitHub 图文版](docs/atlas/README.md) · [下载离线版](https://kelaocai.github.io/tiantan/tiantan-atlas.zip)
+
+[把 1900 年和 2024 年放在一起看](https://kelaocai.github.io/tiantan/?lang=zh#A02+E119)，或放大看看[石栏下的龙和凤](https://kelaocai.github.io/tiantan/?lang=zh#F127+F124)。图册按部位整理了 145 条中英考据，71 张图版可放大、并排对照。每条都可回查出处，附图各自标明作者与许可。
+
+</details>
+
+## 继续创作
+
+[改字幕与剪辑](docs/EDITING.md) · [在 Blender 里调整机位](docs/SCENE.md#在-blender-中调整机位) · [核对史料](docs/EVIDENCE.md) · [参与共建](CONTRIBUTING.md)
+
+公开工程包含建模代码、镜头和文稿，对应 **10 分钟版（20 章、91 镜）**。完整成片、配音、配乐、字体文件及第三方原图未随仓库发布。部分施工过程依据史料推演。
+
+制作方法受 Krish Nerkar 的 [sagrada-familia](https://github.com/krishnerkar/sagrada-familia) 启发。非商业研究、学术活动和个人非商业自用免费。直接商用或修改后商用均须事先联系权序科技吴坷麟（[kelaocai@rightos.cn](mailto:kelaocai@rightos.cn)）协商并取得[书面版权授权](LICENSE)。[使用范围及致谢](NOTICE.md)

@@ -1,6 +1,6 @@
 # Gujian toolkit
 
-[简体中文](TOOLKIT.md) · [Home](../README.md) · [Open the 3D viewer](https://kelaocai.github.io/tiantan/explore/?lang=en) · [Documentary workbench](../README.en.md)
+[简体中文](TOOLKIT.md) · [Home](../README.en.md) · [Open the 3D viewer](https://kelaocai.github.io/tiantan/explore/?lang=en) · [Documentary workbench](../README.en.md#film)
 
 Gujian builds timber assemblies in metres. Start with the seven pieces of the film’s **dougong** (a bracket set between the post and roof), a two-post bay, or a polygonal pavilion. Each project has its own parameters, model, assembly record and viewer. The original film still uses `tt.py`.
 

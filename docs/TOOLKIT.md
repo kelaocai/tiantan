@@ -1,6 +1,6 @@
 # Gujian 古建工具包
 
-[English](TOOLKIT.en.md) · [中文首页](../README.zh-CN.md) · [打开三维装配台](https://kelaocai.github.io/tiantan/explore/?lang=zh) · [纪录片工作台](../README.zh-CN.md#film)
+[English](TOOLKIT.en.md) · [中文首页](../README.md) · [打开三维装配台](https://kelaocai.github.io/tiantan/explore/?lang=zh) · [纪录片工作台](../README.md#film)
 
 Gujian 用米制参数搭建木构。可以从原片特写里的七件斗栱、两柱一梁的开间或多边形亭子开始。每个新工程都有自己的参数、模型、装配清单和浏览页。天坛原片继续用 `tt.py`。
 

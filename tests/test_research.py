@@ -391,7 +391,7 @@ class ResearchTests(unittest.TestCase):
         details = research.read(research.RESEARCH / "details.json")
         for lang, page in [("zh", "README.zh-CN.md"), ("en", "README.md")]:
             guide = (research.RESEARCH / page).read_text(encoding="utf-8")
-            home = (research.ROOT / page).read_text(encoding="utf-8")
+            home = (research.ROOT / ("README.md" if lang == "zh" else "README.en.md")).read_text(encoding="utf-8")
             for key, q in self.questions.items():
                 if not q["issue"]:
                     continue
@@ -479,7 +479,7 @@ class ResearchTests(unittest.TestCase):
         targets = set()
         for lang, suffix, atlas_suffix in (("zh", ".zh-CN", ""), ("en", "", ".en")):
             seen = set()
-            for page in (root / f"README{suffix}.md", research.RESEARCH / f"README{suffix}.md",
+            for page in (root / f"README{atlas_suffix}.md", research.RESEARCH / f"README{suffix}.md",
                          atlas.ATLAS / f"QING-REBUILD{atlas_suffix}.md"):
                 data = page.read_text(encoding="utf-8")
                 matches = re.findall(r"research/\?lang=(\w+)&entry=([^#)]+)#(QN-\d{3})", data)

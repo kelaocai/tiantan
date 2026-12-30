@@ -2,7 +2,7 @@
 
 [简体中文](CONTRIBUTING.md) · **English**
 
-[Home](README.md) / [Shot index](docs/SHOTS.en.md) / [Checks](docs/TESTS.en.md)
+[Home](README.en.md) / [Shot index](docs/SHOTS.en.md) / [Checks](docs/TESTS.en.md)
 
 Start with one source, one frame or one word. Record the original shot number, ID and local frame so others can locate it after a recut.
 

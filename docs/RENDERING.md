@@ -1,6 +1,6 @@
 # 分轮渲染与逐帧验收
 
-[English](RENDERING.en.md) · [古建首页](../README.zh-CN.md) · [工具包手册](TOOLKIT.md) · [天坛原工程](../README.zh-CN.md#film)
+[English](RENDERING.en.md) · [古建首页](../README.md) · [工具包手册](TOOLKIT.md) · [天坛原工程](../README.md#film)
 
 ## 先用现成短片试一遍
 

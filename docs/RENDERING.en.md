@@ -1,6 +1,6 @@
 # Render and review a shot
 
-[简体中文](RENDERING.md) · [Gujian](../README.md) · [Toolkit guide](TOOLKIT.en.md) · [Film workbench](../README.en.md)
+[简体中文](RENDERING.md) · [Gujian](../README.en.md) · [Toolkit guide](TOOLKIT.en.md) · [Film workbench](../README.en.md#film)
 
 ## Start with the finished film
 

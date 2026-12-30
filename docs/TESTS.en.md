@@ -2,7 +2,7 @@
 
 [简体中文](TESTS.md) · **English**
 
-[Home](../README.md) / [Editing](EDITING.en.md) / [Contributing](../CONTRIBUTING.en.md)
+[Home](../README.en.md) / [Editing](EDITING.en.md) / [Contributing](../CONTRIBUTING.en.md)
 
 These checks cover timing, media, geometry and references. The results below describe a baseline run. Historical judgments require separate review.
 

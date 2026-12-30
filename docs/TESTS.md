@@ -2,7 +2,7 @@
 
 **简体中文** · [English](TESTS.en.md)
 
-[首页](../README.zh-CN.md) / [剪辑手册](EDITING.md) / [贡献指南](../CONTRIBUTING.md)
+[首页](../README.md) / [剪辑手册](EDITING.md) / [贡献指南](../CONTRIBUTING.md)
 
 以下是基准工程的复查方法与一次实测结果。验证分成时间线、媒体、几何与资料四部分。通过技术检查并不能证明复原中的历史判断正确。
 

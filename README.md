@@ -4,9 +4,11 @@
 
 ![让你的 Agent 来建天坛。复制下方指令，发给能联网、能运行代码的编程 Agent。](docs/images/cobuild/start.png)
 
-```text
-请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md
-按指引选一个天坛众筑入门任务，在本地做出第一版给我看，等我确认后再发布。
+**在终端运行** · 已安装 Claude Code 可直接复制运行。用 Codex 请把 `claude` 换成 `codex`。其他 Agent 只需复制引号内的文字。
+
+```bash
+claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md
+按指引选一个天坛众筑入门任务，在本地做出第一版给我看，等我确认后再发布。'
 ```
 
 [English](README.en.md) · <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cobuild/logo-dark.svg"><img src="docs/images/cobuild/logo.png" width="32" alt="Project CoBuild"></picture> [**众筑计划**](#用-agent-共建天坛) · [**在线拆解**](https://kelaocai.github.io/tiantan/explore/?lang=zh) · [**图像考据**](https://kelaocai.github.io/tiantan/?lang=zh) · [搭一座亭](#搭一座亭) · [开放考据](research/README.zh-CN.md) · [工具包手册](docs/TOOLKIT.md) · [天坛原工程](#film)

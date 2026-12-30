@@ -2,11 +2,11 @@
 
 **Build the Temple of Heaven, one part at a time.** Even a single column base can become a credited part of a digital temple that anyone can take apart, study and rebuild.
 
-**Paste this into your coding agent.** It picks a task, builds and tests a model, and renders previews. You review the result and decide whether to submit it.
+**Run in a terminal with Claude Code installed.** For Codex, replace `claude` with `codex`. For other coding agents, paste the text inside the quotes.
 
-```text
-Read https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md
-Follow the guide in English. Pick a beginner CoBuild task and build a local draft for my review. Wait for approval before publishing.
+```bash
+claude 'Read https://raw.githubusercontent.com/kelaocai/tiantan/main/START.md
+Follow the guide in English. Pick a beginner CoBuild task and build a local draft for my review. Wait for approval before publishing.'
 ```
 
 [简体中文](README.md) · <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cobuild/logo-dark.svg"><img src="docs/images/cobuild/logo.png" width="32" alt="Project CoBuild"></picture> [**Project CoBuild · Pick a task**](#build-with-your-agent) · [**Explore in 3D**](https://kelaocai.github.io/tiantan/explore/?lang=en) · [**Visual atlas**](https://kelaocai.github.io/tiantan/?lang=en) · [Build a pavilion](#build-a-pavilion) · [Open research](research/README.md) · [Toolkit guide](docs/TOOLKIT.en.md) · [Original film project](#film)

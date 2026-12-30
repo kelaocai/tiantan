@@ -17,6 +17,22 @@ async page => {
   const progress = async n => check(await el('topProgress').innerText() === n + ' / 184', 'Expected ' + n);
   const chapters = tab.locator('#chapters button');
   const step = n => chapters.nth(n - 1).click();
+  // External text drags must never act like parts or overwrite stage hints.
+  const externalDrag = async () => {
+    const hint = await el('hint').innerText();
+    await el('canvas').evaluate(node => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.setData('text/plain', '0');
+      const {left, top, width, height} = node.getBoundingClientRect();
+      for (const type of ['dragover', 'dragleave', 'drop']) {
+        node.dispatchEvent(new DragEvent(type, {
+          dataTransfer, clientX: left + width / 2, clientY: top + height * .65, cancelable: true
+        }));
+      }
+    });
+    check(!errors.length, errors.join('\n'));
+    check(await el('hint').innerText() === hint, 'Drag changed the stage hint');
+  };
   let requestedFilm = false;
   tab.on('pageerror', error => errors.push(error.message));
   tab.on('dialog', dialog => dialog.accept());
@@ -36,7 +52,10 @@ async page => {
     check(!(await el('guideBtn').isVisible()), 'Guide disappears after first placement');
     await click('backBtn');
     await progress(0);
+    await externalDrag();
+    await progress(0);
     await step(13);
+    await externalDrag();
     check(await el('placeBtn').isDisabled(), 'Out-of-order installation');
     check((await el('question').getAttribute('href')).endsWith('lang=en#QN-004'), 'Bracket question');
     await click('currentBtn');
@@ -82,6 +101,7 @@ async page => {
     await progress(183);
     await click('fullBtn');
     await progress(184);
+    await externalDrag();
     let hitInstalled = false;
     for (const y of [.55, .65, .75]) {
       for (const x of [.4, .5, .6]) {
@@ -95,6 +115,7 @@ async page => {
     await click('completedBtn');
     check(await el('explodeBtn').getAttribute('aria-pressed') === 'false', 'Completion action toggles layers');
     await step(13);
+    await externalDrag();
     await tab.locator('#quiz button').first().click();
     check(await tab.locator('#quiz .correct').count() === 1, 'Quiz');
     await step(16);

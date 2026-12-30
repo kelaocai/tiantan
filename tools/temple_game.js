@@ -440,6 +440,11 @@
     select.value = String(current);
     scrollInside(list, list.children[current]);
   }
+  let dragging = null;
+  function clearDrag() {
+    dragging = null;
+    $('canvas').classList.remove('drop-ready');
+  }
   function tray(phase) {
     const box = $('tray');
     box.replaceChildren();
@@ -453,13 +458,13 @@
       el.classList.toggle('done', unit.installed);
       el.classList.toggle('selected', unit === selected);
       el.setAttribute('aria-pressed', String(unit === selected));
-      el.draggable = !unit.installed;
+      el.draggable = !unit.installed && current === nextPhase();
       el.ondragstart = e => {
         box.querySelector('.selected')?.classList.remove('selected');
         box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
         el.classList.add('selected');
         el.setAttribute('aria-pressed', 'true');
-        selected = unit;
+        dragging = selected = unit;
         e.dataTransfer.setData('text/plain', String(unit.index));
         e.dataTransfer.effectAllowed = 'copy';
         const badge = document.createElement('div');
@@ -470,7 +475,11 @@
         setTimeout(() => badge.remove(), 0);
         showModel();
       };
-      el.ondragend = () => { $('canvas').classList.remove('drop-ready'); if (!$('toast').textContent) refresh(); };
+      el.ondragend = () => {
+        if (!dragging) return;
+        clearDrag();
+        if (selected) $('hint').textContent = placeHint();
+      };
       box.append(el);
     }
     scrollInside(box, box.querySelector('.selected'));
@@ -486,6 +495,7 @@
   const placeHint = () => text('点金色安装位，或按「直接安装」· ' + selected.label[lang],
     'Tap the gold target or press Place selected part · ' + selected.label[lang]);
   refresh = () => {
+    clearDrag();
     if (error) return;
     notify();
     const stage = phases[current], active = nextPhase();
@@ -674,23 +684,32 @@
     else return;
     e.preventDefault();
   };
+  // Only an active drag from our own tray may change the assembly.
+  const canDrop = () => dragging && dragging === selected && !dragging.installed
+    && dragging.phase === current && current === nextPhase() && !error;
   $('canvas').ondragover = e => {
     e.preventDefault();
+    if (!canDrop()) {
+      e.dataTransfer.dropEffect = 'none';
+      return;
+    }
     const hit = hitTest(e.clientX, e.clientY);
-    const valid = current === nextPhase() && hit.unit === selected && !hit.blocked;
+    const valid = hit.unit === dragging && !hit.blocked;
     $('canvas').classList.toggle('drop-ready', valid);
     e.dataTransfer.dropEffect = 'copy';
-    $('hint').textContent = valid ? text('松开，安装 ' + selected.label[lang], 'Release to place ' + selected.label[lang]) : placeHint();
+    $('hint').textContent = valid ? text('松开，安装 ' + dragging.label[lang], 'Release to place ' + dragging.label[lang]) : placeHint();
   };
   $('canvas').ondragleave = () => {
     $('canvas').classList.remove('drop-ready');
-    if (selected) $('hint').textContent = placeHint();
+    if (canDrop()) $('hint').textContent = placeHint();
   };
   $('canvas').ondrop = e => {
     e.preventDefault();
-    $('canvas').classList.remove('drop-ready');
-    const key = e.dataTransfer.getData('text/plain');
-    if (/^\d+$/.test(key) && units[key]) pick(e.clientX, e.clientY, units[key]);
+    if (!canDrop()) return;
+    const unit = dragging;
+    clearDrag();
+    $('hint').textContent = placeHint();
+    if (e.dataTransfer.getData('text/plain') === String(unit.index)) pick(e.clientX, e.clientY, unit);
   };
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault();

@@ -19,8 +19,6 @@ from director_config import validated
 from photo import build_scene, check, configure, expose
 
 
-
-
 def main(argv):
     if len(argv) != 2:
         raise ValueError("Pass the hall build folder and shot JSON")

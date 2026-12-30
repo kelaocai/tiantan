@@ -16,9 +16,9 @@
 <div class="viewfinder"><div id="frame"><canvas id="preview" aria-label="相机实时取景画面"></canvas><div class="frame-corners"></div><div class="reticle">+</div><span class="frame-label">CAM 01 · LIVE PREVIEW</span></div></div>
 <div class="note">网页取景为 Three.js 实时近似；最终画质、阴影和材质以 Blender Cycles 为准。</div>
 <div class="settings"><div class="field-title">镜头与画幅 <span>36 mm 全画幅传感器</span></div>
-<label>焦距 <output id="lens-value">35 mm</output><input id="lens" type="range" min="18" max="100" value="35" step="1"></label>
+<label>焦距 <output id="lens-value">32 mm</output><input id="lens" type="range" min="18" max="100" value="32" step="1"></label>
 <div class="row"><label>画幅比例<select id="aspect"><option value="3:2">3:2 · 横幅</option><option value="16:9">16:9 · 宽银幕</option><option value="4:3">4:3 · 标准</option><option value="1:1">1:1 · 方幅</option><option value="2:3">2:3 · 竖幅</option><option value="9:16">9:16 · 竖屏</option></select></label><label>长边像素<select id="side"><option value="960">960 · 小样</option><option value="1920">1920 · 审片</option><option value="3840" selected>3840 · 正式</option></select></label></div>
-<div class="row"><label>相机高度 / m<input id="height" type="number" min="0.2" max="100" step="0.1" value="5"></label><label>注视高度 / m<input id="aim-height" type="number" min="0" max="100" step="0.1" value="16"></label></div>
+<div class="row"><label>相机高度 / m<input id="height" type="number" min="0.2" max="100" step="0.1" value="5.5"></label><label>注视高度 / m<input id="aim-height" type="number" min="0" max="100" step="0.1" value="15.5"></label></div>
 <div class="coords" id="coordinates" aria-live="polite"></div></div>
 <div class="shoot"><button id="shoot" type="button" disabled><span>●</span> 拍摄 · 导出本地渲染脚本 <span>↗</span></button><p>下载 Python 脚本后，在仓库根目录运行；只渲染单帧 PNG，不上传、不发布。</p></div>
 </aside>

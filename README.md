@@ -29,9 +29,7 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 ## 让 Agent 围着天坛拍照
 
-**自己先找机位：** [打开祈年殿导演台](https://kelaocai.github.io/tiantan/director/)，在已有的 Three.js 模型里用 WASD 漫游、方向键环视；鼠标左键拖动转向、中键平移、右键前后移动。停下就是当前镜头。右侧实时取景并调整焦距、画幅和输出大小，点击「拍摄」下载脚本，再[按本地说明](docs/director/README.md)用 Blender 渲染单帧。网页只做近似取景，最终画质以 Blender 为准。
-
-**让 Agent 先拍四张：** 把下方指令发给 Agent，先看正面、侧面、斜后方、台阶下四个角度，再选一张出高清图；也可以直接指定「站在南阶下仰拍，三重蓝瓦和宝顶都要入画」。[看材质与光影示例](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble)
+[打开祈年殿导演台](https://kelaocai.github.io/tiantan/director/)，拖动鼠标选机位，调好焦距和画幅，点「拍摄」下载脚本，交给 Agent [在本地渲染](docs/director/README.md)。也可以直接复制下面的指令，让 Agent 帮你选景。
 
 ```text
 请在本地打开 https://github.com/kelaocai/tiantan，缺少工程就克隆一份。
@@ -41,7 +39,10 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 按原构图渲染一张长边 3840 像素的 PNG，附上机位参数。只在本地拍单帧，不做动画、不发布。
 ```
 
-下面每张左侧是同机位 Blender 小样，右侧是导演台实时取景和拍摄设置；网页轻量模型没有完整台基与环境，画面只用于找角度，不等同于最终渲染。
+<details>
+<summary>对照四个机位的网页取景与 Blender 小样</summary>
+
+左侧是 Blender 渲染，右侧是网页取景。网页轻量模型省略了部分台基和环境，适合预览构图。
 
 ![01 正面：左侧 Blender 全殿小样，右侧导演台正面取景与 32 mm 焦距设置。](docs/director/images/shot-01.webp)
 
@@ -50,6 +51,8 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 ![03 斜后方：左侧 Blender 全殿小样，右侧导演台斜后方取景与 39 mm 焦距设置。](docs/director/images/shot-03.webp)
 
 ![04 台阶下：左侧 Blender 全殿小样，右侧导演台仰视取景与 44 mm 焦距设置。](docs/director/images/shot-04.webp)
+
+</details>
 
 <a id="film"></a>
 

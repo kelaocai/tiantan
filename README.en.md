@@ -27,7 +27,7 @@ Follow the guide in English. Pick a beginner CoBuild task and build a local draf
 
 ## Photograph the temple with your agent
 
-Pick a favorite from four angles or specify a view, such as “Look up from the south steps and keep all three roofs and the finial in frame.” [See a sample render](https://kelaocai.github.io/tiantan/daylight/?lang=en#marble)
+[Open the director desk](https://kelaocai.github.io/tiantan/director/) to frame a shot and download a local Blender render script. Or let your agent scout the hall. Pick a favorite from four angles or specify a view, such as “Look up from the south steps and keep all three roofs and the finial in frame.” [See a sample render](https://kelaocai.github.io/tiantan/daylight/?lang=en#marble)
 
 ```text
 Open https://github.com/kelaocai/tiantan locally. Clone it if needed.

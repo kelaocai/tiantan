@@ -28,7 +28,7 @@
   const navigate=new T.PerspectiveCamera(45,1,.05,1200);
   const camera=new T.PerspectiveCamera(45,1,.05,1200);
   const toWeb=([x,y,z])=>new T.Vector3(x,z,-y);
-  let eye=[0,-79,5.5],aim=[0,0,15.5],yaw=0,pitch=0,focusDistance=80;
+  let eye,aim,yaw,pitch,focusDistance;
   let pending=false,loaded=false,lastFrame=0;
   const keys=new Set();
   const allowed=new Set(['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright','shift']);
@@ -43,7 +43,7 @@
   }
   function measurePose() {
     const dx=aim[0]-eye[0],dy=aim[1]-eye[1],dz=aim[2]-eye[2];
-    focusDistance=Math.max(.1,Math.hypot(dx,dy,dz));
+    focusDistance=Math.hypot(dx,dy,dz);
     yaw=Math.atan2(dx,dy);
     pitch=Math.atan2(dz,Math.hypot(dx,dy));
   }
@@ -60,19 +60,26 @@
       cam.fov=T.MathUtils.radToDeg(2*Math.atan(36/(2*Number($('lens').value)*cam.aspect)));
       cam.updateProjectionMatrix();
     }
-    const [w,h]=$('aspect').value.split(':').map(Number);
     $('lens-value').value=$('lens').value+' mm';
     $('height').value=eye[2].toFixed(1);
     $('aim-height').value=aim[2].toFixed(1);
-    $('frame').style.aspectRatio=`${w} / ${h}`;
-    $('frame').style.width=w>=h?'100%':'auto';
-    $('frame').style.height=w<h?'100%':'auto';
+    const active=document.querySelector('[data-preset].active');
+    document.querySelector('.frame-label').textContent=active
+      ? 'CAM '+active.textContent.slice(0,2)+' · LIVE PREVIEW' : 'LIVE PREVIEW';
     $('coordinates').textContent=`相机 X ${eye[0].toFixed(1)} · Y ${eye[1].toFixed(1)} · Z ${eye[2].toFixed(1)} m\n注视 X ${aim[0].toFixed(1)} · Y ${aim[1].toFixed(1)} · Z ${aim[2].toFixed(1)} m`;
     $('shoot').disabled=!loaded || focusDistance<.1;
-    $('status').textContent=focusDistance<.1?'相机与注视点不能重合':'预览就绪';
+    $('status').textContent=!loaded?'等待模型':focusDistance<.1?'相机与注视点不能重合':'预览就绪';
     render();
   }
   function resize() {
+    const frame=$('frame'), box=frame.parentElement;
+    const [w,h]=$('aspect').value.split(':').map(Number);
+    const style=getComputedStyle(box);
+    const scale=Math.min((box.clientWidth-2*parseFloat(style.paddingLeft))/w,
+      (box.clientHeight-2*parseFloat(style.paddingTop))/h);
+    if (scale<=0) return;
+    frame.style.width=w*scale+'px';
+    frame.style.height=h*scale+'px';
     const a=stage.getBoundingClientRect(),b=preview.getBoundingClientRect();
     if (!a.width || !b.width) return;
     for (const [renderer,box] of [[overview,a],[view,b]]) {
@@ -80,7 +87,7 @@
       renderer.setSize(Math.round(box.width),Math.round(box.height),false);
     }
     navigate.aspect=a.width/a.height;
-    camera.aspect=b.width/b.height;
+    camera.aspect=w/h;
     sync();
   }
   function preset(key) {
@@ -93,13 +100,17 @@
   }
   document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset));
   $('reset-view').onclick=()=>preset('front');
-  $('lens').oninput=sync;
+  function customView() {
+    document.querySelector('[data-preset].active')?.classList.remove('active');
+    sync();
+  }
+  $('lens').oninput=customView;
   $('aspect').onchange=resize;
   for (const [id,target] of [['height','eye'],['aim-height','aim']]) {
     $(id).addEventListener('change',()=>{
       const value=Number($(id).value);
-      if (Number.isFinite(value)) (target==='eye'?eye:aim)[2]=Math.min(100,Math.max(target==='eye'?.2:0,value));
-      measurePose();sync();
+      if (Number.isFinite(value)) (target==='eye'?eye:aim)[2]=Math.min(100,Math.max(target==='eye' ? .2 : 0,value));
+      measurePose();customView();
     });
   }
   stage.addEventListener('click',()=>stage.focus());
@@ -136,8 +147,7 @@
     eye[1]=Math.max(-150,Math.min(150,eye[1]));
     eye[2]=Math.max(.2,Math.min(100,eye[2]));
     aimFromAngles();
-    document.querySelectorAll('[data-preset]').forEach(b=>b.classList.remove('active'));
-    sync();
+    customView();
   });
   function endDrag(event) {
     if (drag?.id===event.pointerId && !event.buttons) drag=null;
@@ -173,8 +183,7 @@
         eye[0]=Math.max(-150,Math.min(150,eye[0]));
         eye[1]=Math.max(-150,Math.min(150,eye[1]));
         aimFromAngles();
-        document.querySelectorAll('[data-preset]').forEach(b=>b.classList.remove('active'));
-        sync();
+        customView();
       }
     }
     requestAnimationFrame(tick);
@@ -219,7 +228,6 @@
     }
   }
   new ResizeObserver(resize).observe(stage);
-  new ResizeObserver(resize).observe($('frame'));
-  document.querySelector('[data-preset="front"]').classList.add('active');
-  measurePose();resize();load();requestAnimationFrame(tick);
+  new ResizeObserver(resize).observe($('frame').parentElement);
+  preset('front');resize();load();requestAnimationFrame(tick);
 })();

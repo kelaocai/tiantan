@@ -18,6 +18,14 @@ class DirectorConfigTest(unittest.TestCase):
     def test_valid_shot(self):
         self.assertEqual(config.validated(self.shot), self.shot)
 
+    def test_rejects_boolean_version(self):
+        with self.assertRaises(ValueError):
+            config.validated(dict(self.shot, version=True))
+
+    def test_rejects_oversized_coordinate(self):
+        with self.assertRaises(ValueError):
+            config.validated(dict(self.shot, eye=[10**400, 0, 0]))
+
     def test_rejects_coincident_camera(self):
         self.shot['aim'] = self.shot['eye'][:]
         with self.assertRaises(ValueError):

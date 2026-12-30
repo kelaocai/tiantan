@@ -3,13 +3,13 @@ import math
 
 
 def validated(data):
-    if not isinstance(data, dict) or data.get("version") != 1:
+    if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("Unsupported shot version")
     for key in ("eye", "aim"):
         xyz = data.get(key)
         if not isinstance(xyz, list) or len(xyz) != 3 or any(
-            not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v)
-            or abs(v) > 1200 for v in xyz
+            not isinstance(v, (int, float)) or isinstance(v, bool) or abs(v) > 1200
+            or not math.isfinite(v) for v in xyz
         ):
             raise ValueError(f"Invalid {key} coordinates")
     if math.dist(data["eye"], data["aim"]) < .1:

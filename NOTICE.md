@@ -43,6 +43,8 @@
 
 ## 祈年殿静帧研究
 
+[四机位小样与导演台取景截图](docs/director/images/shot-01.webp)为本项目公开全殿场景在本地 Blender Cycles 的渲染和 Three.js 离线模型的界面截图，并列展示但画质与场景细节不等同于正式成片。原创画面按[项目许可协议](LICENSE-CONTENT.md)分享。
+
 [材质与光影](docs/daylight/README.md)中的两组对照和隔扇静帧为吴坷麟和《天坛营造记》项目的三维渲染作品。原创图文按 [项目许可协议](LICENSE-CONTENT.md) 分享。发布图不含据实物照片提取的题字。参照图仍按[考据图册](docs/atlas/README.md)各自的署名和许可使用。
 
 - [Poly Haven · CC0](https://polyhaven.com/license) 的 [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) 由 Greg Zaal 制作、Jarod Guest 处理天空，[Kloofendal 28d Misty](https://polyhaven.com/a/kloofendal_28d_misty_puresky) 由 Jenelle van Heerden 拍摄、Greg Zaal 处理。均使用 4K Pure Sky 版。[Fine Grained Wood](https://polyhaven.com/a/fine_grained_wood) 作者为 Rob Tuytel。
@@ -51,7 +53,7 @@
 
 ## 字体与题字
 
-原片排印采用小米 [MiSans](https://hyperos.mi.com/font/zh/)。使用字体请阅读[官网说明](https://hyperos.mi.com/font/zh/faq)和随附许可。工程从本机读取 MiSans，仓库不附带该字体。构件图册和拼装游戏另附各自的 Noto 字体子集，许可见 [图册](tools/assets/NotoSansCJK-LICENSE)和[游戏](tools/assets/NotoSansSC-OFL.txt)。字幕和匾额字形分属不同工序。
+原片排印采用小米 [MiSans](https://hyperos.mi.com/font/zh/)。使用字体请阅读[官网说明](https://hyperos.mi.com/font/zh/faq)和随附许可。工程从本机读取 MiSans，仓库不附带该字体。构件图册、拼装游戏和导演台另附各自的 Noto 字体子集；导演台使用 © 2010–2012 Google Corporation 的 Noto Sans CJK SC 子集，许可见 [图册及导演台](tools/assets/NotoSansCJK-LICENSE)和[游戏](tools/assets/NotoSansSC-OFL.txt)。字幕和匾额字形分属不同工序。
 
 公开版对没有字样依据的题额保留空白。要研究原物字形，可参看下列记录。使用照片或其改编成果时须另外履行相应授权、署名、修改标识和相同方式共享等义务。
 

@@ -12,3 +12,5 @@ BLENDER=/path/to/blender python3 /path/to/tiantan-shot.py
 ```
 
 需要 Python 3.10–3.12 与 Blender 5.3。若未搭好全殿，脚本会按 `docs/daylight/README.md` 的流程生成 `renders/director-hall/`；中断后可继续。Blender 在 CPU 上单帧渲染、使用 `shots.json` 中 `wide` 的默认程序化日光，输出到 `renders/director-hall/results/director-*/director.png`，同时写入 `shot.json` 保存机位、36 mm 传感器、画幅、采样、灯光与校验摘要。长边与取景比例按网页选项设置，不生成动画、不上传。正式尺寸建议先导出 960 像素小样核对构图再拍。
+
+导演台使用 Noto Sans CJK SC 的离线字体子集（© 2010–2012 Google Corporation），以便缺少中文系统字体的浏览器也能显示界面。字体继续按 [SIL OFL 1.1](../../tools/assets/NotoSansCJK-LICENSE) 授权。

@@ -25,11 +25,13 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 [![祈年殿六宫格。左列为 1900 年与 2024 年的正面照，中列为詹布鲁恩画册中的天花与 2013 年藻井照片，右列为檐下彩画与石雕螭首。](docs/images/atlas-gallery.png)](https://kelaocai.github.io/tiantan/?lang=zh)
 
-[本地导演台：自由摆机位并导出单帧渲染脚本](docs/director/README.md) · [图像考据](https://kelaocai.github.io/tiantan/?lang=zh) · [纹样对照](https://kelaocai.github.io/tiantan/motifs/?lang=zh) · [图片署名与许可](NOTICE.md#atlas-gallery)
+[图像考据](https://kelaocai.github.io/tiantan/?lang=zh) · [纹样对照](https://kelaocai.github.io/tiantan/motifs/?lang=zh) · [图片署名与许可](NOTICE.md#atlas-gallery)
 
 ## 让 Agent 围着天坛拍照
 
-把这段发给 Agent，先看四个角度，再选一张出高清图。也可以直接指定「站在南阶下仰拍，三重蓝瓦和宝顶都要入画」。[看渲染示例](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble)
+**自己先找机位：** [打开祈年殿导演台](https://kelaocai.github.io/tiantan/director/)，在已有的 Three.js 模型里用 WASD 漫游、方向键环视；鼠标左键拖动转向、中键平移、右键前后移动。停下就是当前镜头。右侧实时取景并调整焦距、画幅和输出大小，点击「拍摄」下载脚本，再[按本地说明](docs/director/README.md)用 Blender 渲染单帧。网页只做近似取景，最终画质以 Blender 为准。
+
+**让 Agent 先拍四张：** 把下方指令发给 Agent，先看正面、侧面、斜后方、台阶下四个角度，再选一张出高清图；也可以直接指定「站在南阶下仰拍，三重蓝瓦和宝顶都要入画」。[看材质与光影示例](https://kelaocai.github.io/tiantan/daylight/?lang=zh#marble)
 
 ```text
 请在本地打开 https://github.com/kelaocai/tiantan，缺少工程就克隆一份。
@@ -38,6 +40,16 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 如果我已指定机位，只拍该角度的小样。等我选定后，锁定机位、焦距和光照，
 按原构图渲染一张长边 3840 像素的 PNG，附上机位参数。只在本地拍单帧，不做动画、不发布。
 ```
+
+下面每张左侧是同机位 Blender 小样，右侧是导演台实时取景和拍摄设置；网页轻量模型没有完整台基与环境，画面只用于找角度，不等同于最终渲染。
+
+![01 正面：左侧 Blender 全殿小样，右侧导演台正面取景与 32 mm 焦距设置。](docs/director/images/shot-01.webp)
+
+![02 侧面：左侧 Blender 全殿小样，右侧导演台侧面取景与 48 mm 焦距设置。](docs/director/images/shot-02.webp)
+
+![03 斜后方：左侧 Blender 全殿小样，右侧导演台斜后方取景与 39 mm 焦距设置。](docs/director/images/shot-03.webp)
+
+![04 台阶下：左侧 Blender 全殿小样，右侧导演台仰视取景与 44 mm 焦距设置。](docs/director/images/shot-04.webp)
 
 <a id="film"></a>
 

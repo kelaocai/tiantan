@@ -31,6 +31,8 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 **[打开祈年殿导演台 ↗](https://kelaocai.github.io/tiantan/director/)** · 拖动鼠标选机位，调好焦距和画幅，点「拍摄」下载脚本，交给 Agent [在本地渲染](docs/director/README.md)。
 
+**[参加构件高清摄影](docs/STILLS.md)** · 从琉璃瓦、朱门或格扇中选一个角度，交一张原生 4K 图就能参与。
+
 [![点击进入导演台。左侧为 02 侧面机位的线上操作截图，右侧为同一 48 mm 机位的 Blender 渲染。](docs/director/images/director-example.webp)](https://kelaocai.github.io/tiantan/director/)
 
 也可以把下面这段发给 Agent，让它帮你选景。

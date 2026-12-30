@@ -4,6 +4,8 @@
 
 可以从一条史料、一帧画面或一个字开始。先看[分镜索引](docs/SHOTS.md)。记录原始镜号、英文代号和镜内帧，即使影片另剪也能定位。
 
+**[为已有构件拍一张高清图](docs/STILLS.md)** · 选一个角度，交一张原生 4K PNG 即可独立记名。拍摄前先看[开放摄影任务](https://github.com/kelaocai/tiantan/issues?q=is%3Aopen%20is%3Aissue%20label%3Aphotography)。
+
 ## 补一条考据
 
 先查[开放考据目录](research/README.zh-CN.md)。有对应课题时，记下 `QN-` 编号，在[读图页](https://kelaocai.github.io/tiantan/research/?lang=zh)选择「我有新证据」。请写明原始出处、页码或图号、年代、位置，以及证据支持或质疑的具体判断。高度要注明起止点和单位。可以先保存 Markdown，页面不会代发。

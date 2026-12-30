@@ -6,6 +6,8 @@
 
 Start with one source, one frame or one word. Record the original shot number, ID and local frame so others can locate it after a recut.
 
+**[Photograph a component](docs/STILLS.en.md)** · [Pick a view](https://github.com/kelaocai/tiantan/issues?q=is%3Aopen%20is%3Aissue%20label%3Aphotography) and contribute one native 4K still.
+
 ## Contribute a source
 
 Look for an existing question in [Open research](research/README.md). Keep its `QN-` ID and choose **Contribute evidence** in the [reader](https://kelaocai.github.io/tiantan/research/?lang=en). Give the original source, page or drawing number, date, location and the specific claim it supports or challenges. For measurements, include the units and both endpoints. Save the Markdown locally. The reader sends nothing.

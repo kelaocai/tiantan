@@ -29,6 +29,8 @@ Follow the guide in English. Pick a beginner CoBuild task and build a local draf
 
 **[Open the director desk ↗](https://kelaocai.github.io/tiantan/director/)** · Frame your shot, choose a focal length and aspect ratio, then download the script for your agent to render locally in Blender.
 
+**[Contribute a 4K still](docs/STILLS.en.md)** · Choose one view of the glazed tiles, vermilion doors or lattice panel.
+
 [![Open the director desk. The live controls for side view 02 and the resulting Blender still share the same 48 mm camera.](docs/director/images/director-example.webp)](https://kelaocai.github.io/tiantan/director/)
 
 Or paste this prompt into your agent to scout four angles.

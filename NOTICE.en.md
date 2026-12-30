@@ -51,7 +51,7 @@ The two [light and material comparisons](docs/daylight/README.en.md) and the lat
 
 ## Fonts and inscriptions
 
-The film uses Xiaomi [MiSans](https://hyperos.mi.com/font/zh/). Read the [official FAQ](https://hyperos.mi.com/font/zh/faq) and supplied licence. MiSans loads locally and is excluded from the repository. The component catalogue and game ship separate Noto subsets. See the [catalogue licence](tools/assets/NotoSansCJK-LICENSE) and [game font licence](tools/assets/NotoSansSC-OFL.txt). Subtitle typography and plaque lettering are separate production steps.
+The film uses Xiaomi [MiSans](https://hyperos.mi.com/font/zh/). Read the [official FAQ](https://hyperos.mi.com/font/zh/faq) and supplied licence. MiSans loads locally and is excluded from the repository. The component catalogue, director desk and game ship separate Noto subsets. The director desk uses Noto Sans CJK SC (© 2010–2012 Google Corporation). See the [catalogue and director desk licence](tools/assets/NotoSansCJK-LICENSE) and [game font licence](tools/assets/NotoSansSC-OFL.txt). Subtitle typography and plaque lettering are separate production steps.
 
 Public models leave unprovided lettering blank. The following records help study the originals. If reusing photographs or adaptations, check applicable permissions, attribution, change notices and share-alike obligations.
 

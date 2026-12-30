@@ -90,3 +90,7 @@ Thumbs.db
 !/docs/images/assembly.webp
 !/docs/images/render-review.webp
 !/docs/explore/quanxu_logo.png
+
+# 导演台四机位样图
+!/docs/director/images/*.webp
+!/docs/director/noto-sans-sc-subset.woff

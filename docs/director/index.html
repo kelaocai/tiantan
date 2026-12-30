@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>祈年殿 · 导演台</title><link rel="stylesheet" href="director.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header><div><div class="eyebrow">GUJIAN / CAMERA STUDIO <span>01 — 04</span></div><h1>祈年殿 <em>导演台</em></h1></div><div class="header-right"><span class="live-dot"></span> 本地拍摄工作台 <a href="../explore/">返回模型 ↗</a></div></header>
+<main>
+<section class="set"><div class="section-head"><div><span class="index">01 / SCENE</span><h2>进入镜头</h2></div><span class="hint">WASD 移动 · 方向键转向 · Shift 加速</span></div>
+<div class="stage"><canvas id="stage" aria-label="第一人称沉浸式祈年殿取景" tabindex="0"></canvas><div class="stage-tag">祈年殿 · 实时漫游 <span>FIRST PERSON</span></div><div id="loading" role="status">正在加载祈年殿模型…</div><div class="crosshair" aria-hidden="true">+</div><div class="compass">W A S D <span>↑ ↓ ← →</span></div></div>
+<div class="stage-foot"><div>W 前进 · S 后退 · A / D 平移 · 方向键环视 · Q / E 下降 / 上升</div><button id="reset-view" type="button">回到正面机位 ↗</button></div>
+<div class="presets"><div class="field-title">建议机位 <span>从已有 Blender 镜头取景</span></div><div class="preset-row"><button data-preset="front">01 正面</button><button data-preset="side">02 侧面</button><button data-preset="rear">03 斜后方</button><button data-preset="steps">04 台阶下</button></div></div>
+</section>
+<aside><div class="section-head"><div><span class="index">02 / VIEWFINDER</span><h2>实时取景</h2></div><span class="status" id="status">预览就绪</span></div>
+<div class="viewfinder"><div id="frame"><canvas id="preview" aria-label="相机实时取景画面"></canvas><div class="frame-corners"></div><div class="reticle">+</div><span class="frame-label">CAM 01 · LIVE PREVIEW</span></div></div>
+<div class="note">网页取景为 Three.js 实时近似；最终画质、阴影和材质以 Blender Cycles 为准。</div>
+<div class="settings"><div class="field-title">镜头与画幅 <span>36 mm 全画幅传感器</span></div>
+<label>焦距 <output id="lens-value">35 mm</output><input id="lens" type="range" min="18" max="100" value="35" step="1"></label>
+<div class="row"><label>画幅比例<select id="aspect"><option value="3:2">3:2 · 横幅</option><option value="16:9">16:9 · 宽银幕</option><option value="4:3">4:3 · 标准</option><option value="1:1">1:1 · 方幅</option><option value="2:3">2:3 · 竖幅</option><option value="9:16">9:16 · 竖屏</option></select></label><label>长边像素<select id="side"><option value="960">960 · 小样</option><option value="1920">1920 · 审片</option><option value="3840" selected>3840 · 正式</option></select></label></div>
+<div class="row"><label>相机高度 / m<input id="height" type="number" min="0.2" max="100" step="0.1" value="5"></label><label>注视高度 / m<input id="aim-height" type="number" min="0" max="100" step="0.1" value="16"></label></div>
+<div class="coords" id="coordinates" aria-live="polite"></div></div>
+<div class="shoot"><button id="shoot" type="button" disabled><span>●</span> 拍摄 · 导出本地渲染脚本 <span>↗</span></button><p>下载 Python 脚本后，在仓库根目录运行；只渲染单帧 PNG，不上传、不发布。</p></div>
+</aside>
+</main>
+<footer><span>TIANTAN PROJECT / DIRECTOR DESK</span><span>模型为网页轻量版 · 摄影坐标以 Blender 场景为准</span></footer>
+<script src="../explore/three.min.js"></script><script src="director.js"></script>
+</body></html>

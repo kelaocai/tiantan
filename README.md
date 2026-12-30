@@ -25,7 +25,7 @@ claude '请读取 https://raw.githubusercontent.com/kelaocai/tiantan/main/START.
 
 [![祈年殿六宫格。左列为 1900 年与 2024 年的正面照，中列为詹布鲁恩画册中的天花与 2013 年藻井照片，右列为檐下彩画与石雕螭首。](docs/images/atlas-gallery.png)](https://kelaocai.github.io/tiantan/?lang=zh)
 
-[图像考据](https://kelaocai.github.io/tiantan/?lang=zh) · [纹样对照](https://kelaocai.github.io/tiantan/motifs/?lang=zh) · [图片署名与许可](NOTICE.md#atlas-gallery)
+[本地导演台：自由摆机位并导出单帧渲染脚本](docs/director/README.md) · [图像考据](https://kelaocai.github.io/tiantan/?lang=zh) · [纹样对照](https://kelaocai.github.io/tiantan/motifs/?lang=zh) · [图片署名与许可](NOTICE.md#atlas-gallery)
 
 ## 让 Agent 围着天坛拍照
 

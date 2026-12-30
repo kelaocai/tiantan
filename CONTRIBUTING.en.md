@@ -32,6 +32,10 @@ For a [Gujian](docs/TOOLKIT.en.md) change, start with a small Python example or 
 
 Mark unverified numbers as leads. Check author, edition and repost history. Prefer survey records, quoted source passages and dated photographs with a known location. Identify inferences and illustrative actions clearly.
 
+## Project CoBuild: competing component proposals
+
+A claim records intent, not exclusive ownership. Review the existing proposals, then comment with what you plan to test, your evidence and your expected first draft date. You can start with a small evidence note or a model comparison before committing to a full build. Maintainers compare evidence, reproducibility and assembly fit, and may select or combine the best contributions with attribution. Use `Refs #N` in candidate PRs; claiming or merging a first draft does not automatically close the issue. Existing drafts remain open to improvements; preserve the original authorship and commit history.
+
 ## Work independently
 
 ```sh

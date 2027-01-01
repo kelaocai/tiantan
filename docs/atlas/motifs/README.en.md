@@ -1034,7 +1034,7 @@ The star chart at Longfu Temple and the dragon in the Hall of Supreme Harmony be
 
 ### BJ26 · [Replacement of a plain phoenix spout at the Temple of Heaven](https://m.bjnews.com.cn/detail/1784434400129176.html)
 
-Field report and park interview · The Beijing News · Zhang Lu and Lai Yimeng · 19 July 2026. Compared with a Beijing News video on the replacement and an uncredited profile photograph.
+Field report and park interview · The Beijing News · Zhang Lu and Lai Yimeng · 19 July 2026. Compared with a Beijing News video on the replacement and a profile photograph by Lai Yimeng, an intern at The Beijing News.
 
 Park staff reported a temporary undecorated wooden substitute around Spring Festival, later replaced by a carved piece. The plain surface appears at 00:02. The interview supplies the material identification. Compare the opening at 00:20 and 01:42.
 

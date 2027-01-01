@@ -162,7 +162,32 @@
     }
   }
 
+  function phoenixEvidence(row) {
+    const gallery = $("phoenixEvidence");
+    gallery.hidden = row.id !== "S.09";
+    if (gallery.hidden) return;
+    const frames = [
+      ["00:02",50,"光面件 · 片中注明图片源自社交平台","Plain substitute · image credited to social media"],
+      ["00:20",500,"正面凹口内的小孔","Small opening inside the recess"],
+      ["00:24",600,"圆眼珠和腹缘斜纹","Round pupil and diagonal strokes below"],
+      ["00:40",1000,"冠峰斜槽与根部叠卷","Grooved crest and stacked scrolls"],
+      ["01:40",2500,"眼尾、喙侧短纹和叠卷","Tapered eye, beak marks and scrolls"],
+      ["01:42",2550,"斜看喙缘与内孔","Oblique view of the rim and inner hole"]
+    ];
+    const plate = (file, caption, width, height) =>
+      '<a target="_blank" rel="noreferrer" href="phoenix-spout/' + file +
+      '"><img loading="lazy" width="' + width + '" height="' + height +
+      '" src="phoenix-spout/' + file + '" alt="' + escape(caption) + '">' + escape(caption) + ' ↗</a>';
+    gallery.innerHTML = '<h3>' + say("排水凤首 · 原照与六帧对读","Phoenix spout · photograph and six frames") + '</h3><p>' +
+      link(papers.BJ26.url, say("新京报 · 2026 年 7 月 19 日","The Beijing News · 19 July 2026")) + '　' +
+      link("https://github.com/kelaocai/tiantan/blob/main/research/phoenix-spout.md",say("像素选区与抽帧方法","Crop coordinates and frame extraction")) +
+      '</p><div class="spoutGrid">' + plate("5742885598432144235.jpeg",say("赖艺萌 摄 · 新京报实习生","Photo by Lai Yimeng, intern at The Beijing News") + " · 4032 × 2520",4032,2520) +
+      '<div>' + frames.map(([time,n,z,e],i) => plate("phoenix-0"+(i+1)+".png",time+" · "+say("第 "+n+" 帧","Frame "+n)+" · "+say(z,e),540,960)).join("") +
+      '</div></div><p class="small">' + say("视频取自新京报「知道视频」，帧号从 0 起。镜头未确认拍摄同一件。仅作在线考据，图片权利归原权利人，不随离线包分发。","Frames from The Beijing News (知道视频), numbered from zero. Shots may show different carvings. For online study only. Rights remain with the owners. Images are excluded from the offline archive.") + '</p>';
+  }
+
   function show(row) {
+    phoenixEvidence(row);
     item = row;
     photo = row.plate;
     mode = "detail";

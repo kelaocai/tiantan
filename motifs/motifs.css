@@ -73,3 +73,12 @@ footer p{margin-top:16px}.paper h3{line-height:1.55}
 }
 @media(max-width:365px){#mainMenu{gap:6px;font-size:12px}#lang{font-size:12px;padding:4px 6px}.bar button{font-size:12px}.legend .row{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#phoenixEvidence{margin:22px 0;border-top:1px solid var(--line);padding-top:18px}
+.spoutGrid,.spoutGrid>div{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.spoutGrid>div{grid-template-columns:repeat(3,1fr);gap:12px}
+.spoutGrid a{display:block;font-size:13px;min-width:0;text-decoration:none}
+.spoutGrid img{display:block;width:100%;height:auto;margin-bottom:6px;border-radius:4px}
+.spoutGrid a:hover{text-decoration:underline}
+@media(max-width:950px){.spoutGrid{grid-template-columns:1fr}}
+@media(max-width:540px){.spoutGrid>div{grid-template-columns:repeat(2,1fr)}}

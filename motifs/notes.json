@@ -697,6 +697,29 @@
     "The star chart at Longfu Temple and the dragon in the Hall of Supreme Harmony belong to other ceilings."
    ],
    "url": "https://paper.people.com.cn/rmrb/pad/content/202503/22/content_30063539.html"
+  },
+  "BJ26": {
+   "kind": [
+    "现场报道与园方采访",
+    "Field report and park interview"
+   ],
+   "title": [
+    "天坛“光版”排水凤首已换新，古建石构件修缮有何标准？",
+    "Replacement of a plain phoenix spout at the Temple of Heaven"
+   ],
+   "book": [
+    "新京报 · 张璐、赖艺萌 · 2026-07-19。另对读新京报「知道视频」《天坛“磨皮版”排水凤首已换新》及报道配图（新京报实习生赖艺萌摄）。",
+    "The Beijing News · Zhang Lu and Lai Yimeng · 19 July 2026. Compared with a Beijing News video on the replacement and a profile photograph by Lai Yimeng, an intern at The Beijing News."
+   ],
+   "applies": [
+    "园方受访者称，春节前后有一处暂用无纹木件，后换为有纹构件。视频约 00:02 可见光面件，材质依据采访。00:20 正面和 01:42 斜面可对读喙内孔口。",
+    "Park staff reported a temporary undecorated wooden substitute around Spring Festival, later replaced by a carved piece. The plain surface appears at 00:02. The interview supplies the material identification. Compare the opening at 00:20 and 01:42."
+   ],
+   "limit": [
+    "链接为文字报道。视频按所见 25 帧/秒、约 105 秒版本计时。侧照与各镜头缺方位编号，不能配成同一件的修缮前后照。",
+    "The link points to the article. Times refer to the 25 fps video copy lasting about 105 seconds. Without bay identifiers the photograph and shots cannot establish a before-and-after pair."
+   ],
+   "url": "https://m.bjnews.com.cn/detail/1784434400129176.html"
   }
  },
  "drawings": {
@@ -790,6 +813,13 @@
     "Scrolling passion flowers on a Dragon Well pillar"
    ],
    "hash": "55464b3dee8fbba6e9bda1fffffbb2d986029331f5774037f177180524f62424"
+  },
+  "d14": {
+   "title": [
+    "凤首侧纹与正面孔口（朱点示孔，非等比）",
+    "Phoenix profile and frontal opening (red dot, not to scale)"
+   ],
+   "hash": "23251e77fe5d4066c399ac1ff154f2cae5fda184deae8e56ba11d3a774435ce3"
   }
  },
  "studies": {
@@ -3790,12 +3820,12 @@
     "A phoenix crest and hooked beak"
    ],
    "observation": [
-    "与上成螭首并看，凤首近眼较平，后脑连羽，端部下转成喙。斜射光能看清喙底。",
-    "The eye sits in a flatter plane than the eye of the upper dragon. A feathered crest leads back while the front curves down to a beak."
+    "F124 可见上喙下钩，喙根有一道弧棱。侧照中，冠前端回卷，向墙连续起六峰，峰内有斜槽。喙侧三道短曲纹，眼尾收尖，近墙处三枚卷纹上下叠排。视频 00:24 可辨圆眼珠和腹缘斜纹，01:40 只见狭长眼线。",
+    "F124 shows a hooked upper beak with a curved ridge at its base. In the profile photograph a front curl leads into six grooved crests. Three short wavy cuts mark the beak. The eye tapers towards three stacked scrolls by the wall. At 00:24 a round pupil and diagonal belly strokes are visible. At 01:40 only a narrow eye line is clear."
    ],
    "decision": [
-    "按侧影分开羽冠、眼和喙。凤首与翔凤柱头对应，不沿用上成的眉骨和下颌。",
-    "The silhouette separates crest, eye and beak. The phoenix spout corresponds to the phoenix on the post above."
+    "侧看先分出钩喙与下唇，转到正面再看凹口深处的小孔。图中朱点只标孔位，孔径、坡度和石内走向待查。六峰与三卷按侧照这件记录，光面临时件不作纹样依据。",
+    "Read the hook and lower lip in profile, then locate the smaller hole within the recess from the front. Red marks its position only. Diameter, gradient and internal route remain unknown. The counts apply to the photographed example. Exclude the plain temporary piece from ornament studies."
    ],
    "sources": [
     "S05",
@@ -3813,12 +3843,15 @@
    "role": "alternate",
    "refs": [
     "L04",
-    "BIB02"
+    "BIB02",
+    "BJ26"
    ],
    "studies": [
     "white"
    ],
-   "drawings": []
+   "drawings": [
+    "d14"
+   ]
   },
   {
    "id": "S.10",

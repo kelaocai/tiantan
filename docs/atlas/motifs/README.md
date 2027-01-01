@@ -574,11 +574,11 @@
 
 ### [S.09　凤首的羽冠与曲喙](https://kelaocai.github.io/tiantan/motifs/?lang=zh#S.09) · 题材有据
 
-与上成螭首并看，凤首近眼较平，后脑连羽，端部下转成喙。斜射光能看清喙底。
+F124 可见上喙下钩，喙根有一道弧棱。侧照中，冠前端回卷，向墙连续起六峰，峰内有斜槽。喙侧三道短曲纹，眼尾收尖，近墙处三枚卷纹上下叠排。视频 00:24 可辨圆眼珠和腹缘斜纹，01:40 只见狭长眼线。
 
-按侧影分开羽冠、眼和喙。凤首与翔凤柱头对应，不沿用上成的眉骨和下颌。
+侧看先分出钩喙与下唇，转到正面再看凹口深处的小孔。图中朱点只标孔位，孔径、坡度和石内走向待查。六峰与三卷按侧照这件记录，光面临时件不作纹样依据。
 
-同部位另照 F124 · [S05](https://kelaocai.github.io/tiantan/?lang=zh#S05) · [F124](https://kelaocai.github.io/tiantan/?lang=zh#F124) · [M04](https://kelaocai.github.io/tiantan/?lang=zh#M04) · [S06](https://kelaocai.github.io/tiantan/?lang=zh#S06) · [L04](#ref-L04) · [BIB02](#ref-BIB02) · [凤首出水](studies/white.webp)
+同部位另照 F124 · [S05](https://kelaocai.github.io/tiantan/?lang=zh#S05) · [F124](https://kelaocai.github.io/tiantan/?lang=zh#F124) · [M04](https://kelaocai.github.io/tiantan/?lang=zh#M04) · [S06](https://kelaocai.github.io/tiantan/?lang=zh#S06) · [L04](#ref-L04) · [BIB02](#ref-BIB02) · [BJ26](#ref-BJ26) · [凤首出水](studies/white.webp) · [SVG · 凤首侧纹与正面孔口（朱点示孔，非等比）](drawings/d14.svg)
 
 ### [S.10　云形勾嘴的短水口](https://kelaocai.github.io/tiantan/motifs/?lang=zh#S.10) · 题材有据
 
@@ -1029,6 +1029,16 @@
 将祈年殿放在明清藻井形制发展中比较。
 
 不同建筑分别举例。不能把隆福寺天文图、太和殿盘龙作为本殿形制。
+
+<a id="ref-BJ26"></a>
+
+### BJ26 · [天坛“光版”排水凤首已换新，古建石构件修缮有何标准？](https://m.bjnews.com.cn/detail/1784434400129176.html)
+
+现场报道与园方采访 · 新京报 · 张璐、赖艺萌 · 2026-07-19。另对读新京报「知道视频」《天坛“磨皮版”排水凤首已换新》及报道配图（新京报实习生赖艺萌摄）。
+
+园方受访者称，春节前后有一处暂用无纹木件，后换为有纹构件。视频约 00:02 可见光面件，材质依据采访。00:20 正面和 01:42 斜面可对读喙内孔口。
+
+链接为文字报道。视频按所见 25 帧/秒、约 105 秒版本计时。侧照与各镜头缺方位编号，不能配成同一件的修缮前后照。
 
 <a id="reuse"></a>
 

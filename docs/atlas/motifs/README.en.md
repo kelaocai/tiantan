@@ -574,11 +574,11 @@ Source detail F126 · [F126](https://kelaocai.github.io/tiantan/?lang=en#F126) �
 
 ### [S.09　A phoenix crest and hooked beak](https://kelaocai.github.io/tiantan/motifs/?lang=en#S.09) · Documented
 
-The eye sits in a flatter plane than the eye of the upper dragon. A feathered crest leads back while the front curves down to a beak.
+F124 shows a hooked upper beak with a curved ridge at its base. In the profile photograph a front curl leads into six grooved crests. Three short wavy cuts mark the beak. The eye tapers towards three stacked scrolls by the wall. At 00:24 a round pupil and diagonal belly strokes are visible. At 01:40 only a narrow eye line is clear.
 
-The silhouette separates crest, eye and beak. The phoenix spout corresponds to the phoenix on the post above.
+Read the hook and lower lip in profile, then locate the smaller hole within the recess from the front. Red marks its position only. Diameter, gradient and internal route remain unknown. The counts apply to the photographed example. Exclude the plain temporary piece from ornament studies.
 
-Alternate view F124 · [S05](https://kelaocai.github.io/tiantan/?lang=en#S05) · [F124](https://kelaocai.github.io/tiantan/?lang=en#F124) · [M04](https://kelaocai.github.io/tiantan/?lang=en#M04) · [S06](https://kelaocai.github.io/tiantan/?lang=en#S06) · [L04](#ref-L04) · [BIB02](#ref-BIB02) · [Phoenix outlet](studies/white.webp)
+Alternate view F124 · [S05](https://kelaocai.github.io/tiantan/?lang=en#S05) · [F124](https://kelaocai.github.io/tiantan/?lang=en#F124) · [M04](https://kelaocai.github.io/tiantan/?lang=en#M04) · [S06](https://kelaocai.github.io/tiantan/?lang=en#S06) · [L04](#ref-L04) · [BIB02](#ref-BIB02) · [BJ26](#ref-BJ26) · [Phoenix outlet](studies/white.webp) · [SVG · Phoenix profile and frontal opening (red dot, not to scale)](drawings/d14.svg)
 
 ### [S.10　The short cloud spout](https://kelaocai.github.io/tiantan/motifs/?lang=en#S.10) · Documented
 
@@ -1029,6 +1029,16 @@ Expert commentary · People’s Daily, 22 March 2025, Ming and Qing ceilings
 Places the form of this caisson among other Ming and Qing examples.
 
 The star chart at Longfu Temple and the dragon in the Hall of Supreme Harmony belong to other ceilings.
+
+<a id="ref-BJ26"></a>
+
+### BJ26 · [Replacement of a plain phoenix spout at the Temple of Heaven](https://m.bjnews.com.cn/detail/1784434400129176.html)
+
+Field report and park interview · The Beijing News · Zhang Lu and Lai Yimeng · 19 July 2026. Compared with a Beijing News video on the replacement and a profile photograph by Lai Yimeng, an intern at The Beijing News.
+
+Park staff reported a temporary undecorated wooden substitute around Spring Festival, later replaced by a carved piece. The plain surface appears at 00:02. The interview supplies the material identification. Compare the opening at 00:20 and 01:42.
+
+The link points to the article. Times refer to the 25 fps video copy lasting about 105 seconds. Without bay identifiers the photograph and shots cannot establish a before-and-after pair.
 
 <a id="reuse"></a>
 

@@ -10,6 +10,7 @@
 
 | 内容 | 适用许可 |
 |---|---|
+| [祈谷坛凤首侧照与六张视频帧](research/phoenix-spout.md) | 新京报实习生赖艺萌摄（侧照）、新京报「知道视频」（视频帧）。首帧另标社交平台来源。仅作考据引用，不随项目许可转授。 |
 | Python、Objective-C++、Metal、脚本、网页程序和测试 | [项目许可协议](LICENSE) |
 | 原创图文、模型造型、纹样设计、摄影编排、调色表及示例画面 | [项目许可协议](LICENSE) |
 | 装配台上的[权序科技标志](https://cdn.common.cblink.net/cblink/common/quanxu_logo.png) | 权序科技保留标志的相关权利 |

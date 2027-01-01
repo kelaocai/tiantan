@@ -25,8 +25,8 @@ class MotifTests(unittest.TestCase):
         expected |= {"motifs/studies/" + k + ".webp" for k in self.data["studies"]}
         self.assertEqual(files, expected)
         self.assertEqual(len(self.rows), 87)
-        self.assertEqual(len(self.data["papers"]), 29)
-        self.assertEqual(len(self.data["drawings"]), 13)
+        self.assertEqual(len(self.data["papers"]), 30)
+        self.assertEqual(len(self.data["drawings"]), 14)
         self.assertEqual(len(self.data["studies"]), 30)
         self.assertTrue(all("A03" not in row["sources"] for row in self.rows.values()))
         html = (self.folder / "index.html").read_text(encoding="utf-8")

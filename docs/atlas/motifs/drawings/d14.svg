@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 360" width="960" height="360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect width="960" height="360" fill="#f6f2e8"/>
+<defs>
+ <g id="feather">
+  <path d="M0 0 Q18 -4 40 -29 Q64 -53 76 -7 L76 0" fill="#ede4cf" stroke="#253e46" stroke-width="3"/>
+  <path d="M14 -1 Q36 -12 49 -31 M29 0 Q46 -13 56 -27 M44 0 Q56 -10 62 -21 M58 0 L68 -12"/>
+ </g>
+ <g id="scroll">
+  <path d="M-48 -25 C-25 -12 -36 28 0 28 A28 28 0 1 0 -23 -4 C-22 25 18 23 18 0 A14 14 0 1 0 -10 2 Q-6 15 5 6 Q10 -2 1 -3"/>
+  <path d="M-48 -13 Q-42 29 -14 33 M-44 -32 Q-34 -26 -29 -14 M26 -14 Q56 -24 82 -49 Q69 -20 40 -6 Q21 17 78 -5"/>
+ </g>
+</defs>
+<g stroke="#253e46" stroke-width="3" fill="#fffaf0">
+ <path d="M646 83 L180 83 Q145 82 151 100 Q66 110 40 190 C37 207 71 184 84 204 Q98 225 62 251 Q61 269 151 290 Q165 313 221 308 Q308 295 460 311 L646 314 Z"/>
+ <path d="M151 100 Q182 189 154 290 M154 86 C121 39 204 26 199 64 Q196 88 172 68 Q164 54 183 56"/>
+ <path d="M658 42 V326 M671 42 V326"/>
+ <path d="M792 88 C676 149 738 303 818 305 C923 303 944 115 841 88 Q815 40 792 88 Z"/>
+</g>
+<g stroke="#936431" stroke-width="2">
+ <use xlink:href="#feather" x="183" y="82"/><use xlink:href="#feather" x="259" y="82"/>
+ <use xlink:href="#feather" x="335" y="82"/><use xlink:href="#feather" x="411" y="82"/>
+ <use xlink:href="#feather" x="487" y="82"/><use xlink:href="#feather" x="563" y="82"/>
+ <path d="M216 140 Q224 117 310 130 Q251 144 225 139 Q239 129 270 133 M109 173 q-8 8 0 21 t0 23 M122 173 q-8 8 0 21 t0 23 M135 173 q-8 8 0 21 t0 23"/>
+ <path d="M475 125 C506 78 541 128 601 96 Q572 158 519 133 Z M522 121 C547 96 551 139 528 126 Q546 151 580 114"/>
+ <use xlink:href="#scroll" x="550" y="173"/><use xlink:href="#scroll" x="550" y="235"/>
+ <use xlink:href="#scroll" transform="translate(554 288) scale(0.7)"/>
+ <path d="M162 289 Q176 307 219 298 C252 288 199 263 195 284 C192 301 231 289 211 282 M218 298 Q330 287 514 306"/>
+ <path d="M814 92 C720 91 723 282 816 283 C912 282 911 91 814 92 Z"/>
+</g>
+<path d="M768 169 Q812 140 863 169 Q862 215 815 231 Q770 214 768 169 Z" fill="#c9baa2" stroke="#253e46" stroke-width="3"/>
+<circle cx="815" cy="192" r="11" fill="#923d28"/>
+</svg>

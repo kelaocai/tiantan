@@ -10,6 +10,7 @@ Noncommercial research, academic activities and personal use are free. For comme
 
 | Material | Terms |
 |---|---|
+| [Phoenix spout photograph and six video frames](research/phoenix-spout.md) | Profile by Lai Yimeng, intern at The Beijing News. Frames from The Beijing News (知道视频). The first credits a social platform. Research references only, excluded from the project license. |
 | Python, Objective-C++, Metal, scripts, web code and tests | [Project license](LICENSE) |
 | Original illustrations and text, model forms, motifs, camera design, colour tables and sample images | [Project license](LICENSE) |
 | [RightOS Technology logo](https://cdn.common.cblink.net/cblink/common/quanxu_logo.png) in the assembly studio | Rights retained by RightOS Technology |

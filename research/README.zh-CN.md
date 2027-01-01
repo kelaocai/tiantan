@@ -40,6 +40,8 @@
 
 ## 引用照片里的一个细节
 
+对照[中层凤首的侧照与六帧记录](phoenix-spout.md)，可分辨张喙和内孔。上层螭首的水道仍待独立核实。
+
 [放大 F127 的螭首嘴部](https://kelaocai.github.io/tiantan/research/?lang=zh&region=F127.7e9a0b5e7efe.1136.720.696.522#QN-005)，能看见开口。水道在石头里怎么走？还要找剖面，或者从背面拍到的照片。也可以看 [E171 的斗栱与彩画](https://kelaocai.github.io/tiantan/research/?lang=zh&region=E171.8d7c7d81874f.276.684.1024.768#QN-004)或 [I007 的井口与格井](https://kelaocai.github.io/tiantan/research/?lang=zh&region=I007.63724897e99b.10.148.1064.798#QN-006)。I007 是现代参照图，旧影 JS04-069 请到档案馆查看。
 
 1. 在「实拍对照」中点照片下的「放大」。点小图移动选框，拖动滑块调整范围。方向键每次移动 1 像素，按住 Shift 每次移动 10 像素。

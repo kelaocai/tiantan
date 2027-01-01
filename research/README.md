@@ -40,6 +40,8 @@ In the [published readings](readings.json), `span` groups sources about the same
 
 ## Cite a detail in a photograph
 
+The [middle-tier phoenix study (Chinese)](phoenix-spout.md) compares a profile photograph with six video frames. It distinguishes the open beak from the smaller hole inside. The upper dragon’s channel remains unresolved.
+
 Can you see the passage behind [the spout’s mouth on F127](https://kelaocai.github.io/tiantan/research/?lang=en&region=F127.7e9a0b5e7efe.1136.720.696.522#QN-005)? The opening is visible. A section or a view from the other side could help trace the channel. Try the [painted brackets on E171](https://kelaocai.github.io/tiantan/research/?lang=en&region=E171.8d7c7d81874f.276.684.1024.768#QN-004) or the [rim of the caisson on I007](https://kelaocai.github.io/tiantan/research/?lang=en&region=I007.63724897e99b.10.148.1064.798#QN-006). I007 is a modern reference photograph. The historic photograph JS04-069 remains at the archive.
 
 1. Under **Photographs**, choose **Inspect**. Tap the overview to move the box, use the slider to zoom, or nudge it with the arrow keys. Hold Shift to move ten pixels at a time.

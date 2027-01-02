@@ -1,3 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<rect width="40" height="40" rx="5" fill="#163e50"/>
-<g stroke="#fff9eb" stroke-width="1.75"><path d="M20 8q-3 5-12 7h24Q23 13 20 8ZM12 16q0 2-6 4h28q-6-2-6-4M10 21q-1 2-6 4h32q-5-2-6-4M10 26v5m6-5v5m8-5v5m6-5v5M6 32h28"/></g><circle cx="20" cy="6.4" r="1.9" fill="#dfb676"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Project CoBuild</title>
+  <rect width="32" height="32" rx="7" fill="#eae6ff"/>
+  <g transform="translate(2 1.5) scale(.14583333)">
+    <path fill="#060709" d="M54 40 95 14 172 80V140L147 156 130 107 95 85 54 62Z"/>
+    <path fill="#1d1d21" d="M54 40 95 14 135 39V56L172 80 147 96Z"/>
+    <path fill="#633fc4" d="M20 85 75 52 96 14 135 39V58L125 52 104 66V75L62 102V140L41 153 20 140Z"/>
+    <path fill="#8963fa" d="M54 39 95 13 135 39 41 99 20 85 75 52Z"/>
+    <path fill="#5c3abc" d="M41 99 104 59V75L62 102V140L41 153Z"/>
+    <path fill="#060709" d="M45 123 63 112 99 135V181L45 149Z"/>
+    <path fill="#1d1d21" d="M45 123 63 112 107 140 89 151Z"/>
+    <path fill="#5c3abc" d="M77 141 130 108V124L141 131V142L129 150 132 152V158L99 180V155Z"/>
+    <path fill="#8963fa" d="M77 141 94 130V127L129 106V124L141 131 99 157Z"/>
+  </g>
+</svg>

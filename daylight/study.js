@@ -4,7 +4,7 @@
   const data = window.TT_STUDY;
   const home = new URL(".", document.currentScript.src);
   const params = new URLSearchParams(location.search);
-  let en = (params.get("lang") || navigator.language).toLowerCase().startsWith("en");
+  let en = (window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en")) === "en";
   const t = (zh, english) => en ? english : zh;
   const local = strings => strings[Number(en)];
   const modes = {A:["原版","Original"],M:["材质","Surface"],L:["光影","Light"],B:["综合","Both"]};
@@ -257,6 +257,7 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     en=!en;
+    window.TIANTAN_LOCALE?.remember(en?"en":"zh");
     texts();
   };
   el("enlarge").onclick=expand;

@@ -8,6 +8,7 @@ from watermark import FORMATS, LOGO, read, mark, extract
 OUT = Path(sys.argv[1]).resolve()
 BRAND = "11c73c40fb60385eede7989ff684fabd544529df18198346fd5fe5d2c2175962"
 ICON = "bafb994aa09f4b36cb331195b7869dde0d22cb21493b1a5e10199fad4941aa98"
+COBUILD_ICON = "91c00bd0ff7129d860a98bc41ac5f0b5fe53f279a6cb3f2b41535d5e16a28e10"
 ARCHIVE = "tiantan-atlas.zip"
 logo = read(LOGO)
 
@@ -69,7 +70,7 @@ def build():
         (OUT / p).parent.mkdir(parents=True, exist_ok=True)
         ext = p.suffix.lower()
         if ext in FORMATS or ext == ".svg":
-            if digest(p.read_bytes()) not in (BRAND, ICON):
+            if digest(p.read_bytes()) not in (BRAND, ICON, COBUILD_ICON):
                 images.append(p)
                 continue
         elif ext in (".html", ".js", ".css", ".md", ".json", ".txt"):

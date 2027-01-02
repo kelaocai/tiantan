@@ -274,8 +274,7 @@
   }
 
   function readLocation() {
-    const param = new URLSearchParams(location.search).get("lang");
-    en = param ? param === "en" : !navigator.language.toLowerCase().startsWith("zh");
+    en = (window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en")) === "en";
     language();
     show(get(hash()) || item || get("B.05"));
     search();
@@ -328,6 +327,7 @@
   };
   $("lang").onclick = () => {
     en = !en;
+    window.TIANTAN_LOCALE?.remember(en ? "en" : "zh");
     const prior = {photo, mode, right};
     language();
     show(item);

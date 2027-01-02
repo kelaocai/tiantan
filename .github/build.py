@@ -87,6 +87,8 @@ def build():
             if z.read(name) != (OUT / name).read_bytes():
                 raise ValueError(name)
     (OUT / "rightos-images.json").write_text(json.dumps(rows, indent=2))
+    from seo import render
+    render(OUT)
     print(len(rows), "verified images")
 
 

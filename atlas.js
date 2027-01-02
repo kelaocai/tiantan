@@ -10,7 +10,13 @@
   const names = Object.fromEntries(topics.map(t => [t.id, t.label]));
   const host = "https://github.com/kelaocai/tiantan";
   const online = "https://kelaocai.github.io/tiantan/";
-  let en = (window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en")) === "en";
+  function english() {
+    const query = new URLSearchParams(location.search).get("lang");
+    if (query === "en" || query === "zh") return query === "en";
+    if (location.pathname.endsWith("/en.html")) return true;
+    return (window.TIANTAN_LOCALE?.initial() ?? (/^zh/i.test(navigator.language) ? "zh" : "en")) === "en";
+  }
+  let en = english();
   let group = "", filter = "all", chosen = "", matches = [], opened = [];
   let clearShare, restoredFocus;
   const say = (z, e) => en ? e : z;
@@ -97,7 +103,24 @@
   }
   function language() {
     document.documentElement.lang=en?"en":"zh-CN";
-    document.title=say("祈年殿图像考据 · 天坛营造记","Visual atlas · Hall of Prayer for Good Harvests");
+    const meta = $("#atlasMeta");
+    if (meta) {
+      const data = JSON.parse(meta.textContent)[Number(en)];
+      const url = online + (en ? "en.html" : "?lang=zh");
+      document.title = data.title;
+      $('link[rel="canonical"]').href = url;
+      $('meta[property="og:url"]').content = url;
+      $('meta[property="og:locale"]').content = en ? "en_US" : "zh_CN";
+      $$('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(m=>m.content=data.description);
+      $$('meta[property="og:title"],meta[name="twitter:title"]').forEach(m=>m.content=data.title);
+      $$('meta[property="og:image:alt"],meta[name="twitter:image:alt"]').forEach(m=>m.content=data.alt[1]);
+      $$("#hero img").forEach((img,i)=>img.alt=data.alt[i]);
+      const ld = $('script[type="application/ld+json"]');
+      const schema = JSON.parse(ld.textContent);
+      Object.assign(schema,{name:data.title,description:data.description,url,inLanguage:document.documentElement.lang});
+      schema.about.name = say("北京天坛祈年殿","Hall of Prayer for Good Harvests");
+      ld.textContent = JSON.stringify(schema);
+    } else document.title=say("祈年殿图像考据 · 天坛营造记","Visual atlas · Hall of Prayer for Good Harvests");
     $$("[data-z]").forEach(n=>n.textContent=en?n.dataset.e:n.dataset.z);
     $("#motifs").href = "motifs/index.html?lang=" + (en ? "en" : "zh");
     $("#submitPhoto").href="https://rightos.cn/cobuild/?lang="+(en?"en":"zh");
@@ -128,6 +151,8 @@
       link(host+"/blob/main/LICENSE",say("项目许可","Project license")),
       link(host+"/blob/main/LICENSE-CONTENT"+(en?".en":"")+".md",say("原创文字使用说明","Use of notes"))
     ].join("");
+    if (meta) $("#links").insertAdjacentHTML("beforeend",en ?
+      '<a href="./?lang=zh" hreflang="zh-CN">简体中文</a>' : '<a href="en.html" hreflang="en">English</a>');
     $("#cancel").textContent=say("取消","Clear");
     $("#zip").hidden=local;
     $("#prev").ariaLabel=say("上一张","Previous");
@@ -213,7 +238,7 @@
   }
   const viewer=$("#viewer");
   function address(ids) {
-    const query="?lang="+(en?"en":"zh");
+    const query=local || !$("#atlasMeta") ? "?lang="+(en?"en":"zh") : (en ? "en.html" : "./?lang=zh");
     return query+(ids.length?"#"+ids.join("+"):"");
   }
   function setUrl(ids, push) {
@@ -250,7 +275,7 @@
     select([matches[(i+matches.length+delta)%matches.length].id]);
   }
   function route() {
-    const selected=(window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en"))==="en";
+    const selected=english();
     if(selected!==en){en=selected;language();}
     select(location.hash.slice(1).split("+"),false);
   }
@@ -296,7 +321,7 @@
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss();
   };
   $("#share").onclick=async()=>{
-    const u=online+address(opened);
+    const u=new URL(address(opened),online).href;
     try{
       await navigator.clipboard.writeText(u);
       $("#share").textContent=say("已复制","Copied");

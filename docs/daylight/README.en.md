@@ -13,6 +13,8 @@
 
 Each view has four separate Cycles renders on the same machine. A is the original. M changes the surface, L changes the lighting, B combines both. Camera, exposure, sun direction, sample limit and seed stay fixed. Press `A M L B` to switch, `← →` to change shots and `+ − 0` to zoom or reset. With the divider in focus, the arrow keys move it.
 
+In **Both**, change the left image while keeping the combined render on the right. [Compare the tiles under the same light](https://kelaocai.github.io/tiantan/daylight/?lang=en&base=L#rafter) or [see how the eaves catch the light with the same surfaces](https://kelaocai.github.io/tiantan/daylight/?lang=en&base=M#marble).
+
 **Why use M for the tiles on the homepage?** In [photographs F120 and E171](https://kelaocai.github.io/tiantan/?lang=en#F120+E171) you can trace the layers of brackets below the rafter ends. Keeping the original sky makes the thin gold outlines easier to follow in this view. [Compare the surface change](https://kelaocai.github.io/tiantan/daylight/?lang=en&mode=M#rafter) or [open the 4608 × 3072 image](full/rafter-M.webp?raw=true).
 
 ## Start with the finial

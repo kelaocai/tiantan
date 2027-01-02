@@ -141,6 +141,10 @@ class DaylightGalleryTests(unittest.TestCase):
             for shot in COMPARISONS:
                 self.assertIn(f"daylight/?lang={lang}#{shot}", page)
                 self.assertIn(f"full/{shot}.webp", page)
+            for shot, base in (("rafter", "L"), ("marble", "M")):
+                self.assertIn(f"daylight/?lang={lang}&base={base}#{shot}", page)
+                for mode in (base, "B"):
+                    self.assertIn(f"images/{shot}-{mode}.webp", self.manifest["assets"])
             for url in re.findall(r"\]\(([^)\s]+)\)", page):
                 parsed = urlsplit(url)
                 if parsed.scheme:

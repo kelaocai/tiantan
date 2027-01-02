@@ -71,3 +71,9 @@ python3 tt.py plan dragon-light --bare
 中文原稿在各镜、各章和文献文件中，英文译文按相同编号保存在 [desk/en.json](desk/en.json)。两种语言的名称、年代、实测与推定口径应一致。运行 `python3 tools/guide.py` 更新两种语言的分镜和文献索引，并按[中英文复查](docs/TESTS.md#中英文复查)检查切换效果。新增个人剪辑和衍生镜不需要改这些文件。若改了共有几何、材质色彩或摄影程序，公开样例的输入指纹会失效。请通过真实重拍更新底片和静帧，验证后再更新对应清单。禁止单改散列来冒充重拍。
 
 发布方须复核所有样例确实来自不含个人素材的干净目录，并保留作者与许可信息。提交贡献意味着你有权提供这些内容，并同意代码及原创内容采用[项目许可协议](LICENSE)。第三方授权有额外条件的素材，请先提供链接和权利说明，不直接上传。
+
+### 贡献者荣誉名单
+
+提交的 PR 经审核合并至 `main` 后，GitHub Actions 会根据 GitHub 的已合并 PR 记录自动维护图册贡献者名单、头像、主页和 PR 链接（仅真人账户，按 GitHub 用户 ID 去重，不以提交数量排名）。未合并的 PR、机器人与其他分支的 PR 不计入。已确认的角色与贡献描述保留在 `tools/contributor_overrides.json`；新贡献者先显示真实 GitHub 用户名和已采纳 PR，不推断身份或权利。该名单是贡献记录，不擅自变更版权或承诺分润。
+
+维护者可以从 Actions 页面手动运行 `Update contributor credits` 进行补查；每日也会自动校验。自动任务只更新 Pages 的两份名单数据和离线图册 ZIP，不修改模型、图片或其他页面内容。若数据不完整则停止，不会覆盖既有贡献者。离线源码生成前可用 `gh api --paginate --slurp 'repos/kelaocai/tiantan/pulls?state=closed&base=main&per_page=100' > /tmp/tiantan-prs.json`，然后运行 `python3 tools/sync_contributors.py --input /tmp/tiantan-prs.json --source .` 刷新本地种子数据。

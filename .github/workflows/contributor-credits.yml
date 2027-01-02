@@ -1,0 +1,88 @@
+name: Update contributor credits
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+# Only trusted, merged main code runs with write permissions. Do not use
+# pull_request_target or execute a fork's branch with these permissions.
+permissions:
+  contents: read
+
+concurrency:
+  group: tiantan-contributor-pages
+  cancel-in-progress: false
+
+jobs:
+  credits:
+    if: github.repository == 'kelaocai/tiantan' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+      pages: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: source
+          persist-credentials: false
+      - name: Checkout existing published site
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: docs/qinian-pages
+          path: pages
+      - name: Verify and generate merged contributor roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp 'repos/kelaocai/tiantan/pulls?state=closed&base=main&per_page=100' > "$RUNNER_TEMP/merged-prs.json"
+          python3 source/tools/sync_contributors.py --input "$RUNNER_TEMP/merged-prs.json" --pages pages
+      - name: Commit only contributor data and offline archive
+        shell: bash
+        working-directory: pages
+        run: |
+          set -euo pipefail
+          git add -- contributors-data.js daylight/contributors-data.js tiantan-atlas.zip
+          if ! git diff --cached --quiet; then
+            # Dedicated GitHub Actions attribution, not a simulated human commit.
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: synchronize accepted contributor credits'
+            git push origin HEAD:docs/qinian-pages
+          fi
+      - name: Request Pages build and confirm published roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        working-directory: pages
+        run: |
+          set -euo pipefail
+          site='https://kelaocai.github.io/tiantan'
+          commit=$(git rev-parse HEAD)
+          matches() {
+            for path in contributors-data.js daylight/contributors-data.js; do
+              curl -fsS --max-time 30 "$site/$path?credit=$commit" -o "$RUNNER_TEMP/online-credit.js" || return 1
+              cmp -s "$path" "$RUNNER_TEMP/online-credit.js" || return 1
+            done
+          }
+          if matches; then
+            echo 'Both online credit rosters already match.'
+            exit 0
+          fi
+          # GITHUB_TOKEN pushes do not trigger branch-based Pages builds.
+          gh api -X POST repos/kelaocai/tiantan/pages/builds --jq '.status'
+          for i in {1..30}; do
+            if matches; then
+              echo "Verified both online credit rosters ($commit)."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Pages did not publish the matching roster within five minutes.' >&2
+          exit 1

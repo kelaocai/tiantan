@@ -20,7 +20,7 @@ else:
     from profiles import STEPS
 
 SOURCE = ROOT / "docs" / "daylight"
-STATIC = ("index.html", "study.css", "study.js", "mark.svg", "contributors.css", "contributors.js")
+STATIC = ("index.html", "study.css", "study.js", "mark.svg", "contributors.css", "contributors-data.js", "contributors.js")
 
 
 def read(path):

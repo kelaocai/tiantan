@@ -1,15 +1,9 @@
-/* Public, curated project credit roster. Update only for verified contributions;
-   keep the daylight copy in sync. No follower/commit-count ranking or compensation claims. */
+/* Public project credit viewer: roster generated from merged PRs with curated descriptions. */
 (() => {
   "use strict";
-  const roster = [
-    {login:"kelaocai", name:"吴坷麟 · Wu Kelin", id:3643401, role:["项目发起人","Project founder"],
-     detail:["发起天坛复原，持续维护模型、影片与考据图册。","Initiated the reconstruction and maintains the models, film and research atlas."], prs:[]},
-    {login:"elevenwd", name:"elevenwd", id:27636308, role:["构件共建","Component contributor"],
-     detail:["祈年门石阶、柱础、格扇、瓦件、栏杆、朱门及御路试样。","Gate component studies: steps, column bases, lattice, tiles, balustrades, doors and approaches."], prs:[32,33,34,35,36,37,38]},
-    {login:"Raymond8196", name:"Qin Lingguang", id:74589615, role:["复拍与光影共建","Render and lighting contributor"],
-     detail:["复拍修正天空斜边，增加固定光照与固定材质的对照。","Matched retakes: corrected the sky horizon and added controlled lighting/material comparisons."], prs:[46,47]}
-  ];
+  const roster = typeof module !== "undefined" && module.exports
+    ? require("./contributors-data.js") : window.TIANTAN_CONTRIBUTORS;
+  if (!Array.isArray(roster)) return;
   const canonical = "https://kelaocai.github.io/tiantan/";
   function shareData(person, en) {
     const url = new URL(canonical);

@@ -21,7 +21,7 @@
     inferred:['从相关结构或影像推算，仍需实物印证。','Inferred from related structures or images, pending direct evidence.'],
     open:['现有材料还不能回答，欢迎提供线索。','Available evidence does not settle the question. New sources are welcome.']
   };
-  let en = params.get('lang') !== 'zh', current, mode, sharing;
+  let en = (window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en")) === 'en', current, mode, sharing;
   const comparison = window.comparisonPlate && window.OPEN_RESEARCH.comparisons && window.evidenceComparison;
   let selectedPair, measurement;
   const resolve = () => questions.find(q => q.id === location.hash.slice(1)) || questions[0];
@@ -467,6 +467,7 @@
   $('share').onclick=()=>dialog(true);
   $('lang').onclick=()=>{
     en=!en;
+    window.TIANTAN_LOCALE?.remember(en?'en':'zh');
     if (!file) {
       const url=new URL(location.href);
       url.searchParams.set('lang',locale());
@@ -483,7 +484,7 @@
   window.addEventListener('hashchange',()=>render(true));
   window.addEventListener('popstate',()=>{
     if (!file) {
-      en=new URLSearchParams(location.search).get('lang')!=='zh';
+      en=(window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en"))==='en';
       language();
     }
     render(true);

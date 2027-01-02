@@ -1674,5 +1674,13 @@
       480,
       392
     ]
+  },
+  "verification/rightos-delivery.webp": {
+    "id": "e8b97abe",
+    "sha256": "ee03387eda5c4c428a4bfd5b7615ad99f3979a77d581ca1676d59f73f1987b12",
+    "size": [
+      640,
+      427
+    ]
   }
 }

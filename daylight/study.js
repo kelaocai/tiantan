@@ -9,6 +9,11 @@
   const local = strings => strings[Number(en)];
   const modes = {A:["原版","Original"],M:["材质","Surface"],L:["光影","Light"],B:["综合","Both"]};
   const heading = {A:["原版","Original"],M:["只调材质","Surface only"],L:["只调光影","Light only"],B:["材质与光影","Surface + light"]};
+  const guides = {
+    A:["左右拖动白线，左边是原版。","Drag the divider. The original is on the left."],
+    M:["拖动白线，固定材质看光影变化。","Drag to compare lighting with the same surfaces."],
+    L:["拖动白线，固定光影看材质变化。","Drag to compare surfaces under the same light."]
+  };
   const link = (base, id) => base + "?lang=" + t("zh","en") + (id ? "#" + id : "");
   const repo = "https://github.com/kelaocai/tiantan";
   const atlas = "https://kelaocai.github.io/tiantan/";
@@ -19,6 +24,10 @@
   const entries = data.plates;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const modesUI = [...el("choices").querySelectorAll("button")];
+  const basesUI = [...el("reference").querySelectorAll("button")];
+  const initialBase = (params.get("base") || "A").toUpperCase();
+  let baseMode = basesUI.some(b => b.dataset.base === initialBase) ? initialBase : "A";
+  const leftMode = () => mode === "B" ? baseMode : "A";
   const count = entries.length;
   const pad = n => String(n).padStart(2,"0");
   const indexOf = () => Math.max(0, entries.findIndex(e => e.id === location.hash.slice(1)));
@@ -41,6 +50,7 @@
     const fraction = active ? split : 0;
     plate.style.setProperty("--split",fraction+"%");
     plate.classList.toggle("single",!active);
+    el("reference").hidden = !active || mode !== "B";
     divider.hidden = !active;
     divider.setAttribute("aria-valuenow", Math.round(split));
     el("left").style.visibility = !active || fraction*w/100 < el("left").scrollWidth+37 ? "hidden" : "visible";
@@ -54,7 +64,7 @@
     el("guide").textContent = zoom > 1
       ? t("拖动画面查看细节，双击回到全图。","Drag to pan. Double-click to fit the image.")
       : active
-      ? t("左右拖动白线，左边始终是原版。","Drag the divider. The original is on the left.")
+      ? local(guides[leftMode()])
       : t("双击图片放大，或用下方按钮缩放。","Double-click to zoom or use the buttons under the image.");
   }
 
@@ -79,7 +89,14 @@
       ? t("基准画面保留原有贴图和照明。四张图共用同一台相机、曝光、太阳方向和采样数。",
           "The original maps and lights are intact. All four renders use the same camera, exposure, sun direction and sample count.")
       : local(p.notes[mode]);
-    el("left").textContent = local(heading.A);
+    const left = local(heading[leftMode()]);
+    el("left").textContent = left;
+    divider.setAttribute("aria-label", t("左图所占百分比，","Percentage showing the left image, ")+left);
+    for(const b of basesUI) {
+      b.textContent = local(modes[b.dataset.base]);
+      b.setAttribute("aria-pressed",String(leftMode()===b.dataset.base));
+      b.title = local(heading[b.dataset.base]);
+    }
     el("right").textContent = side;
     plate.setAttribute("aria-label", local(p.title)+" · "+side);
     for(const b of modesUI) {
@@ -134,10 +151,10 @@
     css.setProperty("--aspect",p.width/p.height);
     const base=el("original"), after=el("revised");
     const current=file(p,mode);
-    const old=file(p,"A");
+    const old=file(p,leftMode());
     place();
     if (base.src===old && after.src===current && base.naturalWidth && after.naturalWidth && !el("status").textContent) {
-      base.alt=local(p.title)+" · "+local(heading.A);
+      base.alt=local(p.title)+" · "+local(heading[leftMode()]);
       after.alt=local(p.title)+" · "+local(heading[mode]);
       return;
     }
@@ -151,7 +168,7 @@
       if (left.naturalWidth!==right.naturalWidth || left.naturalHeight!==right.naturalHeight)
         throw Error("Image mismatch");
       base.src=left.src; after.src=right.src;
-      base.alt=local(p.title)+" · "+local(heading.A);
+      base.alt=local(p.title)+" · "+local(heading[leftMode()]);
       after.alt=local(p.title)+" · "+local(heading[mode]);
       await Promise.all([base.decode(),after.decode()]);
       if (seq!==id) return;
@@ -168,6 +185,8 @@
     url.searchParams.set("lang", t("zh","en"));
     if (mode==="B") url.searchParams.delete("mode");
     else url.searchParams.set("mode", mode);
+    if (leftMode()==="A") url.searchParams.delete("base");
+    else url.searchParams.set("base",leftMode());
     url.hash = entries[index].id;
     try { history.replaceState(null,"",url.href); } catch {}
     url.searchParams.set("lang",t("en","zh"));
@@ -189,7 +208,7 @@
     document.documentElement.lang = t("zh-Hans","en");
     const copy={
       series:["天坛营造记","Temple of Heaven"],folio:["祈年殿 · 材质与光影","A study of light and materials"],
-      atlas:["考据图册","Atlas"], manual:["复现实验","Reproduce"],
+      leftLabel:["左图","Left image"],atlas:["考据图册","Atlas"], manual:["复现实验","Reproduce"],
       language:["English","中文"],evidence:["实物依据与推绘范围","Sources and interpretation"],
       settings:["渲染参数","Render settings"], expand:expanded?["退出","Close"]:["放大看","Expand"],
       copyright:data.project
@@ -203,7 +222,7 @@
     el("language").lang=t("en","zh-Hans");
     for (const [k,v] of Object.entries({
       prev:["上一组","Previous shot"],next:["下一组","Next shot"],minus:["缩小","Zoom out"],
-      plus:["放大","Zoom in"],reset:["恢复原始比例","Reset zoom"],divider:["原版所占百分比","Percentage showing the original"],
+      plus:["放大","Zoom in"],reset:["恢复原始比例","Reset zoom"],
       choices:["渲染状态","Render pass"],strip:["切换机位","Select a shot"]
     })) el(k).setAttribute("aria-label",local(v));
     el("enlarge").setAttribute("aria-pressed",String(expanded));
@@ -250,6 +269,10 @@
     place();
   };
   modesUI.forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+  basesUI.forEach(b=>b.onclick=()=>{
+    baseMode=b.dataset.base;
+    switchMode("B");
+  });
   entries.forEach((p,i)=>{
     const b=document.createElement("button");
     const im=new Image();

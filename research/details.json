@@ -1,11 +1,11 @@
 {
-  "E117": {"version": "341a2ec83353", "box": [654, 707, 708, 531], "label": ["南阶与台基", "South steps"]},
-  "E119": {"version": "6be251110dfa", "box": [804, 580, 552, 414], "label": ["正门与坛面", "Door and terrace"]},
-  "E125": {"version": "f93418063cc9", "box": [276, 775, 1032, 774], "label": ["中檐和下檐", "Two lower eaves"]},
-  "E171": {"version": "8d7c7d81874f", "box": [276, 684, 1024, 768], "label": ["斗栱与彩画", "Painted brackets"]},
-  "F120": {"version": "fa156831467d", "box": [115, 742, 992, 744], "label": ["下檐与额枋", "Lower eaves"]},
-  "F126": {"version": "6c38cb7d1f29", "box": [306, 561, 1056, 792], "label": ["螭首侧面", "Spout in profile"]},
-  "F127": {"version": "7e9a0b5e7efe", "box": [1136, 720, 696, 522], "label": ["嘴部开口", "Mouth opening"]},
-  "I007": {"version": "63724897e99b", "box": [10, 148, 1064, 798], "label": ["井口与格井", "Caisson rim"]},
-  "I008": {"version": "35a74d3f7bef", "box": [269, 180, 860, 645], "label": ["柱头金纹", "Gilded scrolls"]}
+  "E117": {"version": "0a4dedca4e64", "box": [654, 707, 708, 531], "label": ["南阶与台基", "South steps"]},
+  "E119": {"version": "776804dbb27e", "box": [804, 580, 552, 414], "label": ["正门与坛面", "Door and terrace"]},
+  "E125": {"version": "9b5db0302288", "box": [276, 775, 1032, 774], "label": ["中檐和下檐", "Two lower eaves"]},
+  "E171": {"version": "4019afd09723", "box": [276, 684, 1024, 768], "label": ["斗栱与彩画", "Painted brackets"]},
+  "F120": {"version": "ae68181d5210", "box": [115, 742, 992, 744], "label": ["下檐与额枋", "Lower eaves"]},
+  "F126": {"version": "f159469b0b3c", "box": [306, 561, 1056, 792], "label": ["螭首侧面", "Spout in profile"]},
+  "F127": {"version": "eb5deaac60fe", "box": [1136, 720, 696, 522], "label": ["嘴部开口", "Mouth opening"]},
+  "I007": {"version": "ea5dea982e1e", "box": [10, 148, 1064, 798], "label": ["井口与格井", "Caisson rim"]},
+  "I008": {"version": "e9de9b38cbeb", "box": [269, 180, 860, 645], "label": ["柱头金纹", "Gilded scrolls"]}
 }

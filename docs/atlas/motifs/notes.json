@@ -728,98 +728,98 @@
     "朱地龙纹垫板",
     "Red frieze with dragons"
    ],
-   "hash": "cd0df59ec52f67126bd7928b60d67275e63b40b12978383c8d280978428cf534"
+   "hash": "6026903680707e6cc3e52eb3562aab148b8b54852ddc4170804cb30ddac79d62"
   },
   "d02": {
    "title": [
     "柱头团龙",
     "Front-facing dragons on the capital"
    ],
-   "hash": "4825ea5f53947fd405e4e2851d65e2964d28bb838b8f6ef5da64156bfe3b7dee"
+   "hash": "d82f5bf0a0e71c3283daef172189045a358f9dc6f9318ea5b22204aa51768611"
   },
   "d03": {
    "title": [
     "圆椽寿字",
     "Round rafter end · alternative reading"
    ],
-   "hash": "f4befee6041504a39bf9b5f9d3cb71556a186b0dc1ff50502e7e47b3bec197f4"
+   "hash": "833a8fcf854c55e086f3c2876a3afe834d0512cc55e15f514b7f8f2b32054ce6"
   },
   "d04": {
    "title": [
     "门扇贴金边线",
     "Gilded trim on the door"
    ],
-   "hash": "d4b44f433419ef4acd9b53d284f1ebe0c99ab3fbb1de6b8b9bb504830f13bb68"
+   "hash": "632d7cdfaf193020fc94c11ec5721294abb15765803809f5faaef6a1b8264234"
   },
   "d05": {
    "title": [
     "绿地双凤大枋",
     "Paired phoenixes on green"
    ],
-   "hash": "9c46351ccee60819f41960846cce59ca8f9036155f559f6c49d1c16bb314d36d"
+   "hash": "cdd567465834c73f326a864952a493d75ceb430ef2685560c0d7481677f28287"
   },
   "d06": {
    "title": [
     "升降双龙大枋",
     "Paired dragons on blue"
    ],
-   "hash": "cd79aa0ac2950de2f416907c22d1e269092f9ed44ca1f4e42d0b58b7642cc109"
+   "hash": "5b45056de2a8c83ccbd495f4692bf5a51d51f1efde964ed383c50d918617fd39"
   },
   "d07": {
    "title": [
     "挑檐檩与行龙",
     "Dragons below the rafters"
    ],
-   "hash": "ed4b0447486fb57be9122bf123ac4c14eb211954eda97eb6b8e5f8a973eac1db"
+   "hash": "a8e8083dfb174a3d1c566b6a2179b88166b0978a74c34549728c9cc638ee83a4"
   },
   "d08": {
    "title": [
     "箍边交替金纹",
     "Flowers along the band"
    ],
-   "hash": "94c22c2f070c5ab52b5bbacff6603a9be532ec87cc96d0a606294d8af495e47e"
+   "hash": "afe3723ef5f0fad53bdbeb7dc1252a62aea4900b9265a7b66ba347ed1b229833"
   },
   "d09": {
    "title": [
     "龙井柱折肩与卷草",
     "Pillar collar and scrolls"
    ],
-   "hash": "55e0877bda0e7635c1f2f01ae609c612a29834a61831ca58fd6cadad5a721c41"
+   "hash": "720ec01c474cad67ecf0ecee8a44522b2a65a6b7c1fb8c0228851e6ac3fb216d"
   },
   "d10": {
    "title": [
     "井口梁箍头团凤",
     "Phoenix roundels on the beam"
    ],
-   "hash": "22e40a23ccb5d7dee1087a00bafd42fc98f9e582e11223db759caf10458cc30c"
+   "hash": "35ad1850a1fe13c857fd4ebf1e46cdf307bc94474de414615571e6bb42b502ff"
   },
   "d11": {
    "title": [
     "井口梁箍头团龙",
     "Dragon roundels on the beam"
    ],
-   "hash": "ea0109e69c17ecb901a0aa31c3fa4724ae193310557ac7f83e6be84366fdd7c3"
+   "hash": "e8c23548554545684bef9a6b2e9b3fd041966fb075b6d6c94ae46a7662c86c95"
   },
   "d12": {
    "title": [
     "龙井柱脚 · 海水江崖与花枝",
     "Rocks, waves and stems at the foot of a pillar"
    ],
-   "hash": "f1ac5614c139f021f1eede93076ba572336ed703022c7e95b5c0e4f99c05d838"
+   "hash": "722aff6abff87e82554f4596c416634f81a265c9995ba789b3a62dca00f057af"
   },
   "d13": {
    "title": [
     "龙井柱缠枝西番莲",
     "Scrolling passion flowers on a Dragon Well pillar"
    ],
-   "hash": "55464b3dee8fbba6e9bda1fffffbb2d986029331f5774037f177180524f62424"
+   "hash": "ae099fb50e69e1cc75de65cdcdd1fb9a31243d413a169b5a3b36db350f4106ea"
   },
   "d14": {
    "title": [
     "凤首侧纹与正面孔口（朱点示孔，非等比）",
     "Phoenix profile and frontal opening (red dot, not to scale)"
    ],
-   "hash": "23251e77fe5d4066c399ac1ff154f2cae5fda184deae8e56ba11d3a774435ce3"
+   "hash": "67b34d1ba8171366920404756689e44cfbc50280c1b648c54c6e3b56ded0c98a"
   }
  },
  "studies": {
@@ -828,7 +828,7 @@
     "蓝琉璃托起宝顶",
     "The finial and its base"
    ],
-   "hash": "dd5f32cbbb5185ca4eb675c11ede792778e0d27c7937a0d66d6d57f770ac0397",
+   "hash": "d10b230ee128f53b542b4d07dbf48f616a51107bae831902f8817945d6940b40",
    "size": [
     1328,
     996
@@ -840,7 +840,7 @@
     "束腰与金龙",
     "Dragons on the waist"
    ],
-   "hash": "0a5fc62bb29733d7704738e129a1d5e1f078924eea65bb5fba1215336661c2bf",
+   "hash": "5aa77f33d9042185e8fd601091db3702158256b8a9f2db350792c6edb630ef53",
    "size": [
     1328,
     917
@@ -852,7 +852,7 @@
     "瓦垄与椽头",
     "Tiles above the eaves"
    ],
-   "hash": "3d45532dc43c54f8ad0af70be2d162732dde85ad566d373390fa5c313e1b0b59",
+   "hash": "9b961e5a55c0f00369c4d10e69e536b2de5f7fb679e385ac804397e429913f9d",
    "size": [
     1272,
     848
@@ -864,7 +864,7 @@
     "勾头与滴水",
     "End tiles and drip tiles"
    ],
-   "hash": "035259e23250c8db866a3547d0e9ec0ec596711bbc61eb1158d2430b12f6c5cc",
+   "hash": "42bba8fb4a2d21e98a20355ed69c61ac3828eb81d5663b186ea67b02ee9f69d2",
    "size": [
     1272,
     848
@@ -876,7 +876,7 @@
     "柱头科与平身科",
     "Bracket sets"
    ],
-   "hash": "d698b1fbbbd21d88b4d631184e3a0f8cc4bb415ad388dfaf4ea5524428528590",
+   "hash": "b2467a9f509ec765211a2ec0126fe1a4f31ea5b0dcff6a0e3968a4a1f32907d0",
    "size": [
     1328,
     936
@@ -888,7 +888,7 @@
     "从额枋到檐口",
     "From beam to eave"
    ],
-   "hash": "6741d1d4e37a702196d4b9c2c7dd08199f1003f608ea33cc61a2d42051619783",
+   "hash": "df4d53f6965a70e49d53f66a32628cd847ea2f48c3f01058f04086a053c2e5c6",
    "size": [
     1336,
     897
@@ -900,7 +900,7 @@
     "檐间围板",
     "Between two roofs"
    ],
-   "hash": "d3c32d467d1107c40c7b254bb7d214518681e8a688b22ec29496d2e58ebabd9f",
+   "hash": "947249a5ca3654f810d7c2afd0527fe3bf624bca4c28479e136665c81376544d",
    "size": [
     1328,
     935
@@ -912,7 +912,7 @@
     "明间上凤下龙",
     "Phoenixes and dragons"
    ],
-   "hash": "5d4a5ab483410cae136c1c0ef32add8f8e05442c0854a5ca2969726989a0561c",
+   "hash": "fb109cb0560526b90b99e367d33ac291acf87385d2feef5deb8fa2c440d6166d",
    "size": [
     1800,
     835
@@ -924,7 +924,7 @@
     "明间方心近看",
     "Central paintings in detail"
    ],
-   "hash": "12f2b1a58491db30f658ee67a86747b663e2a1f376d4fdd05153e27e13fd5c97",
+   "hash": "aa33b90c8aaafdc7fcfffd3aee92516916c008bddace2d271290e4644cf0b351",
    "size": [
     1736,
     1099
@@ -936,7 +936,7 @@
     "柱头团龙",
     "A column capital"
    ],
-   "hash": "d08c833e37e2dda56671b50c0f722daccd37be559d7953ff74fb46aa948c1509",
+   "hash": "ddf03e7dca55c1f07ac7adc8a1e8f57ab4e463adcf1909f72729c3653a0f725a",
    "size": [
     1736,
     1269
@@ -948,7 +948,7 @@
     "推门看金环",
     "Inside the doorway"
    ],
-   "hash": "7aebf50740ca7ec9a17ff99448d1d75b3caf06d6895f5d2ff80f5f8c23312d4c",
+   "hash": "0768b82d92246f32ff51e5c7c0a706a39629182ce266d240a46d15bca8ce78a0",
    "size": [
     1280,
     960
@@ -960,7 +960,7 @@
     "裙板与绦环",
     "Lower door panels"
    ],
-   "hash": "d6b8cb1b693ccac5de9631c265d759652c715707123c52703d9830219b9b4c1f",
+   "hash": "6a1f2618633c7179a725f36d15cf2b64d933bae9dbc853213edc13ec56a2da16",
    "size": [
     1280,
     922
@@ -972,7 +972,7 @@
     "登阶一望",
     "On the steps"
    ],
-   "hash": "78bd17ff3604e164920498754ae3d962f50502b40e94b6e68dd6eeb03d232d7b",
+   "hash": "1209b888a899029a20ef81d775f15ba8bb472ec3929f4c428b7a155adc5768a1",
    "size": [
     1360,
     897
@@ -984,7 +984,7 @@
     "栏板下的出水",
     "Beneath the balustrade"
    ],
-   "hash": "c74bd01b49c651a2553a2cb0bd80a066154539796328e836a8d9bbecde750fd2",
+   "hash": "12dd9c2d46d23196d09b0d0feccd399d574d3b9329d9ddf70417dc709bdc1f7a",
    "size": [
     1360,
     832
@@ -996,7 +996,7 @@
     "水流经过的石缝",
     "Traces of runoff"
    ],
-   "hash": "a39eeaf9fff3b4e1a9b1b86c4b6614a1ad0a4017851ea40f495d5eff9a07d722",
+   "hash": "5ac022311a8c0e2542558d42d53291b96fc2b96cd538ccb778c30b868e548ab0",
    "size": [
     1360,
     963
@@ -1008,7 +1008,7 @@
     "上成盘龙",
     "Dragon post"
    ],
-   "hash": "4fa35acf9604380a8de34a47c5b4608e85f9809715c0ca8b0928875bcc859598",
+   "hash": "cc6de1a079bd354ded478a8c77cf631ce1055877738a4755ac5f06983ea352e5",
    "size": [
     1328,
     994
@@ -1020,7 +1020,7 @@
     "中成翔凤",
     "Phoenix post"
    ],
-   "hash": "72665e338764e1c91f4551bf2f9c57adc9fbb9329d2655fdf2d61199e974d5e6",
+   "hash": "d72a1d39f66bdd1e188f5b78ffe5a6ab54e02f63c0cd7dbdee1eaaae063ea919",
    "size": [
     1328,
     994
@@ -1032,7 +1032,7 @@
     "下成朵云",
     "Cloud post"
    ],
-   "hash": "8faa610fd9ba82531262a5e78d2d07cd074500b1e6e227c26049eab6f6f22adc",
+   "hash": "1e89563530a7ce5ebbc018f40084112b0f33cc2f185d552b12f086f757ca56bd",
    "size": [
     1328,
     994
@@ -1044,7 +1044,7 @@
     "螭首出水",
     "Dragon outlet"
    ],
-   "hash": "11ed694a2a15c1bf6071e7104c599e82beafefa491551256ffbc918fd49286e1",
+   "hash": "2fe380744e191c9399e1e0220999586f58b10bb0ac7594fcfdc3fc68101089ca",
    "size": [
     1248,
     909
@@ -1056,7 +1056,7 @@
     "凤首出水",
     "Phoenix outlet"
    ],
-   "hash": "987938375d0dd60c919b41d5125732654ee144a632035c876cde9ca7d30f9383",
+   "hash": "b032058bdd3aa76ccbe1b68fcf596808a315cc251e6ec3a2a60682709118dfa9",
    "size": [
     1360,
     963
@@ -1068,7 +1068,7 @@
     "云形出水",
     "Cloud outlet"
    ],
-   "hash": "f416de1d4a954e9c7c95050f009ac4fcfe7b2c966fc9b41858ad10982b573dd7",
+   "hash": "9566b9f701414c9c2349c953ca08263f0727bf2d7ac6eb499814b59549a83d0d",
    "size": [
     1360,
     963
@@ -1080,7 +1080,7 @@
     "上成丹陛石",
     "Upper ramp stone"
    ],
-   "hash": "b650952112ac536907c19a1c252b7dd82e40edf2b4b2710360ce7da4806be81d",
+   "hash": "36e9c13570c00d67b822063a4c24eb75e00cd7883fecda6c6a75ad93f9a99e4a",
    "size": [
     797,
     1328
@@ -1092,7 +1092,7 @@
     "中成丹陛石",
     "Middle ramp stone"
    ],
-   "hash": "844197646516e2b2af737b70c4215bcf55e17b129b76d1e9e182a5658a9bdaff",
+   "hash": "7f5d9fd945395f79295b209ba5f7b8e4ba1c03b6737fb26454eb42666ec296a3",
    "size": [
     802,
     1336
@@ -1104,7 +1104,7 @@
     "下成丹陛石",
     "Lower ramp stone"
    ],
-   "hash": "cd47de23cfa86c502fc6b95cc81f6f138022386b303e63ad4106a3e6e2caaa1e",
+   "hash": "97cae68296292a4883d4add4a4138abbca97483bbe4b839e5dec3edb037b81a1",
    "size": [
     802,
     1336
@@ -1116,7 +1116,7 @@
     "龙井柱上端",
     "Gilding near the capital"
    ],
-   "hash": "5f5b35e6a55325e99f7696e43e07342d1d92c4a3d7e8ea5abc3ace99e2578751",
+   "hash": "7a9f08aa6e0777cad2cfc5ee7aea001314df0398d58b7fdef83bab0b92c81ec1",
    "size": [
     891,
     1248
@@ -1128,7 +1128,7 @@
     "沥粉贴金",
     "Raised gold leaf"
    ],
-   "hash": "d07def54cd1b6224d797bfe953a070ec1164481a652c63bf88350808f0387fde",
+   "hash": "b67ac3ab016b8039c6205687bdc9beabb81f34e50187f5700c920c617f7e0441",
    "size": [
     1170,
     1360
@@ -1140,7 +1140,7 @@
     "柱脚的海水江崖",
     "Waves and peaks at the column base"
    ],
-   "hash": "e78b789b98b24757aa2b857a8142c0c20fdaf7ad6b700089d1a6cf03e90c5c94",
+   "hash": "2d679bf12a5121c561dac0b6bcc279271d0134f3fdbd56d61e86912586d5178f",
    "size": [
     1461,
     1800
@@ -1152,7 +1152,7 @@
     "仰望四方井口",
     "Looking up from the floor"
    ],
-   "hash": "4027a6c70cd05cae8fcacea93ba274686594929bf32899278ec836e81095c1be",
+   "hash": "16d34729ce4c2e53ca5573c57f885ea90fadfa7d06a487ba2c4f5ee7c822f2fb",
    "size": [
     1360,
     1360
@@ -1164,7 +1164,7 @@
     "同心格井",
     "The concentric ceiling"
    ],
-   "hash": "c7e82253034a8123f787db78336523e4c9f82017e1216969b28676a4702653d3",
+   "hash": "0b8db536653eaed9870ce4cc0e2613f0cacf3f90f5bb61e2be645589871a14c6",
    "size": [
     1360,
     1360
@@ -1176,7 +1176,7 @@
     "藻井彩格",
     "Coffer detail"
    ],
-   "hash": "24bf0b990a43325e19491ac50a75c5b9d88af47ac896c86e0381d5d7d6572287",
+   "hash": "86becc0bcfc8485646806e915d116a506f6e27faf84adb33b7439b4c2b8fec99",
    "size": [
     1736,
     1389

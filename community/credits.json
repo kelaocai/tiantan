@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "ac064a4f2fd191c12fab",
+    "title": "RightOS · 发布验收 / Delivery test",
+    "author": "RightOS QA",
+    "x_handle": "kelaocai",
+    "github": "kelaocai",
+    "description": "Temporary test pattern · 非正式投稿，验收后移除",
+    "created": 1798917737,
+    "policy": "v2",
+    "sha256": "76e9598aa7f93655ddeb19000b87b045ee56bc2807a4fccf076ec4e84e7a6fc2",
+    "watermark": "188ddbbb"
+  }
+]

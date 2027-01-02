@@ -43,7 +43,20 @@
   const grid = el("div","credit-grid"), footer = el("a","credit-source");
   footer.href = "https://github.com/kelaocai/tiantan/graphs/contributors";
   footer.target="_blank"; footer.rel="noopener noreferrer";
-  section.append(meta,heading,intro,grid,footer);
+  // Rights notices are handled privately by the project maintainer, not through public comments.
+  const rights=el("section","credit-rights"); rights.id="copyright-notice";
+  rights.setAttribute("aria-labelledby","copyright-notice-heading");
+  const rightsHeading=el("h3","credit-rights-heading"), rightsText=el("p"), rightsEvidence=el("p"), rightsHandling=el("p");
+  rightsHeading.id="copyright-notice-heading";
+  const contact=el("a","credit-rights-contact","kelaocai@163.com");
+  contact.href="mailto:kelaocai@163.com?subject="+encodeURIComponent("天坛图册版权反馈 / Temple of Heaven copyright notice");
+  const contactLine=el("p"), contactLabel=el("span");
+  contactLine.append(contactLabel,contact);
+  rights.append(rightsHeading,rightsText,rightsEvidence,rightsHandling,contactLine);
+  section.append(meta,heading,intro,grid,footer,rights);
+  const pageFooter=document.querySelector("main > footer, body > footer");
+  const rightsLink=el("a","credit-rights-link"); rightsLink.href="#copyright-notice";
+  if(pageFooter) pageFooter.append(rightsLink);
   const cards = roster.map(person => {
     const card = el("article","credit-card");
     card.id = "credit-" + person.login;
@@ -122,6 +135,12 @@
     heading.textContent=tr("共建贡献者","Contributors");
     intro.textContent=tr("每一处细节，都有共同营造者的贡献。感谢每一份已采用的工作。","Every detail has a story of collaboration. We thank everyone whose work has been adopted.");
     footer.textContent=tr("GitHub 完整贡献记录 ↗","Full GitHub contribution history ↗");
+    rightsHeading.textContent=tr("版权声明与权利反馈","Copyright notice and rights requests");
+    rightsText.textContent=tr("本项目为免费开源的古建筑研究与复原项目，尊重原作者和权利人的合法权益。第三方史料、照片及图纸以各自的权利状态和许可为准，项目开源许可不覆盖第三方材料。","This free, open-source architectural research and reconstruction project respects authors’ and rights holders’ lawful interests. Third-party historical materials, photographs and drawings retain their own rights status and licences; the project’s open-source licence does not cover them.");
+    rightsEvidence.textContent=tr("若您认为图册中的图片使用不妥或侵犯您的版权，请提供图片编号或链接、真实身份及联系方式，以及权属和相关争议的初步证明，如原始文件、首次发表记录、授权文件或版权登记证书等。请通过邮件提交，不必公开个人证明材料。","If an image is displayed inappropriately or may infringe your copyright, please email its record ID or URL, your identity and contact details, and preliminary evidence of ownership and the concern (such as original files, first-publication records, authorization documents or a copyright registration). Please do not post personal evidence publicly.");
+    rightsHandling.textContent=tr("收到反馈后我们将及时核实，必要时先行停止展示；经核实确认权属及相关问题后，将及时更正、停止公开或删除相应材料。","We will promptly review your request and suspend display where necessary. Once the rights and concern are verified, we will promptly correct, withdraw or remove the relevant material as appropriate.");
+    contactLabel.textContent=tr("联系项目维护者：","Contact the project maintainer: ");
+    rightsLink.textContent=tr("版权声明与权利反馈","Copyright and rights requests");
     for (const c of cards) {
       c.role.textContent=c.person.role[+isEnglish()];
       c.detail.textContent=c.person.detail[+isEnglish()];

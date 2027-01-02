@@ -46,8 +46,8 @@
   rights.setAttribute("aria-labelledby","copyright-notice-heading");
   const rightsHeading=el("h3","credit-rights-heading"), rightsText=el("p"), rightsEvidence=el("p"), rightsHandling=el("p");
   rightsHeading.id="copyright-notice-heading";
-  const contact=el("a","credit-rights-contact","kelaocai@163.com");
-  contact.href="mailto:kelaocai@163.com?subject="+encodeURIComponent("天坛图册版权反馈 / Temple of Heaven copyright notice");
+  const contact=el("a","credit-rights-contact","kelaocai@gmail.com");
+  contact.href="mailto:kelaocai@gmail.com?subject="+encodeURIComponent("天坛图册版权反馈 / Temple of Heaven copyright notice");
   const contactLine=el("p"), contactLabel=el("span");
   contactLine.append(contactLabel,contact);
   rights.append(rightsHeading,rightsText,rightsEvidence,rightsHandling,contactLine);

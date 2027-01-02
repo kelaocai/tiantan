@@ -31,3 +31,13 @@ class ContributorsTests(unittest.TestCase):
         self.assertIn('c.xLabel.textContent=tr("分享到 X","Share on X")', script)
         self.assertNotIn('c.x.textContent=', script)
         self.assertIn('.credit-action-x{display:inline-flex;align-items:center;', style)
+
+    def test_rights_notice_has_private_contact_and_language_support(self):
+        script = (ROOT / 'docs/atlas/contributors.js').read_text()
+        self.assertIn('rights.id="copyright-notice"', script)
+        self.assertIn('rightsLink.href="#copyright-notice"', script)
+        self.assertIn('mailto:kelaocai@163.com', script)
+        self.assertIn('权属和相关争议的初步证明', script)
+        self.assertIn('preliminary evidence of ownership', script)
+        self.assertIn('必要时先行停止展示', script)
+        self.assertIn('project’s open-source licence does not cover them', script)

@@ -22,3 +22,12 @@ class ContributorsTests(unittest.TestCase):
         page = (ROOT / "docs/atlas/index.html").read_text()
         self.assertIn("img-src 'self' https://avatars.githubusercontent.com;", page)
         self.assertIn("connect-src 'none';", page)
+
+    def test_x_share_icon_is_decorative_and_survives_localization(self):
+        script = (ROOT / 'docs/atlas/contributors.js').read_text()
+        style = (ROOT / 'docs/atlas/contributors.css').read_text()
+        self.assertIn('xIcon.setAttribute("aria-hidden","true")', script)
+        self.assertIn('x.append(xIcon,xLabel)', script)
+        self.assertIn('c.xLabel.textContent=tr("分享到 X","Share on X")', script)
+        self.assertNotIn('c.x.textContent=', script)
+        self.assertIn('.credit-action-x{display:inline-flex;align-items:center;', style)

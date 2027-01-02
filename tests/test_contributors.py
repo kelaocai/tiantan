@@ -41,3 +41,15 @@ class ContributorsTests(unittest.TestCase):
         self.assertIn('preliminary evidence of ownership', script)
         self.assertIn('必要时先行停止展示', script)
         self.assertIn('project’s open-source licence does not cover them', script)
+
+    def test_compact_sidebar_preserves_credit_deep_links_and_limits_preview(self):
+        script = (ROOT / 'docs/atlas/contributors.js').read_text()
+        style = (ROOT / 'docs/atlas/contributors.css').read_text()
+        self.assertIn('const previewLimit=5', script)
+        self.assertIn('c.card.hidden=!showAll && i>=previewLimit', script)
+        self.assertIn('cards[index].setExpanded(true)', script)
+        self.assertIn('window.addEventListener("hashchange",revealAnchor)', script)
+        self.assertIn('pageFooter.before(rights)', script)
+        self.assertIn('grid-template-columns:clamp(210px,19vw,255px) minmax(0,1fr)', style)
+        self.assertIn('class="page credit-layout atlas-credit-layout"', (ROOT / 'docs/atlas/index.html').read_text())
+        self.assertIn('class="credit-layout daylight-credit-layout"', (ROOT / 'docs/daylight/index.html').read_text())

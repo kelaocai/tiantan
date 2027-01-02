@@ -239,7 +239,7 @@
   function expand() {
     expanded=!expanded;
     document.body.classList.toggle("expanded",expanded);
-    for(const n of document.querySelectorAll("header, aside, #strip, .record, footer")) n.inert=expanded;
+    for(const n of document.querySelectorAll("header, aside, #strip, .record, #contributors, #copyright-notice, footer")) n.inert=expanded;
     el("expand").textContent=expanded?t("退出","Close"):t("放大看","Expand");
     el("enlarge").setAttribute("aria-pressed",String(expanded));
     place();

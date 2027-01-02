@@ -13,6 +13,8 @@
 
 每组由同一台设备在 Blender Cycles 中独立渲染四次。A 是原版，M 只改材质，L 只改光影，B 两者都改。相机、曝光、太阳方向、采样上限和随机种子不变。网页支持按 `A M L B` 切换状态，用 `← →` 换机位，`+ − 0` 缩放。焦点在分界线上时，用方向键移动分界线。
 
+选「综合」后可以换左图，右图保持综合版。用[光影版对照蓝瓦](https://kelaocai.github.io/tiantan/daylight/?lang=zh&base=L#rafter)，看同一光照下瓦面的变化。再用[材质版对照全景](https://kelaocai.github.io/tiantan/daylight/?lang=zh&base=M#marble)，看同一材质下檐底的明暗。
+
 **首页为什么选 M 版蓝瓦？** 对照 [F120 和 E171 两张实拍](https://kelaocai.github.io/tiantan/?lang=zh#F120+E171)，可以顺着椽头往下数斗栱的层次。这一镜保留原天光，檐下的金线更容易看清。打开[材质版对照](https://kelaocai.github.io/tiantan/daylight/?lang=zh&mode=M#rafter)，或[查看这张图的 4608 × 3072 版本](full/rafter-M.webp?raw=true)。
 
 ## 第一张图，从宝顶开始

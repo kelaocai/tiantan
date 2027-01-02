@@ -70,6 +70,7 @@ def rig(s, k, views, side, environment=None):
         preset.get("tilt", 0.0),
         preset.get("cloud", 0.0),
         environment,
+        level_horizon=k == "wide",
     )
     sun = preset.get("sun", (-5.2, -7.6, 4.8))
     light(

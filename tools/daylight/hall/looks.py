@@ -347,7 +347,8 @@ def light(name, kind, loc, aim, energy, size, color=(1, 0.96, 0.87)):
 
 
 def sky(
-    s, name="clear", angle=0.0, power=1.0, visible=1.0, sat=1.06, tilt=0.0, cloud=0.0, environment=None
+    s, name="clear", angle=0.0, power=1.0, visible=1.0, sat=1.06, tilt=0.0, cloud=0.0, environment=None,
+    *, level_horizon=False,
 ):
     # 统一四套 HDR 天空的环境能量。保留日光灯的独立物理强度。
     # 全天二次采样的限幅均值，作为曝光校准，不做入射辐照度实测。
@@ -381,13 +382,26 @@ def sky(
     rot.rotation_type = "Z_AXIS"
     rot.inputs["Angle"].default_value = math.radians(angle)
     l(coord.outputs["Generated"], rot.inputs[0])
+    level = level_horizon and environment is None and abs(tilt) > 0.02
+    ray = n("LightPath", -1190 if level else -352, 810)
     direction = rot.outputs[0]
     if abs(tilt) > 0.02:
         az = math.radians({"clear": 124.19, "morning": 79.19, "noon": 126.04, "dusk": 127.35}[name])
         b = n("VectorRotate", -778, 562)
         b.rotation_type = "AXIS_ANGLE"
         b.inputs["Axis"].default_value = (math.cos(az), -math.sin(az), 0)
-        b.inputs["Angle"].default_value = math.radians(tilt)
+        tilt_rad = math.radians(tilt)
+        if level:
+            # The generated dome has a sharp sky/ground boundary at its equator.
+            # Level only the visible background. Keep the tilt for light and reflections.
+            ray_tilt = n("Math", -982, 754)
+            ray_tilt.operation = "MULTIPLY_ADD"
+            l(ray.outputs["Is Camera Ray"], ray_tilt.inputs[0])
+            ray_tilt.inputs[1].default_value = -tilt_rad
+            ray_tilt.inputs[2].default_value = tilt_rad
+            l(ray_tilt.outputs[0], b.inputs["Angle"])
+        else:
+            b.inputs["Angle"].default_value = tilt_rad
         l(direction, b.inputs[0])
         direction = b.outputs[0]
     l(direction, im.inputs[0])
@@ -396,7 +410,6 @@ def sky(
     lim.operation = "MINIMUM"
     lim.inputs[1].default_value = (3.6, 3.65, 3.72)
     l(im.outputs[0], lim.inputs[0])
-    ray = n("LightPath", -352, 810)
     hue = n("HueSaturation", -119, 512)
     hue.inputs["Saturation"].default_value = sat
     hue.inputs["Value"].default_value = visible / power

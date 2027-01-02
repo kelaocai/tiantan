@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "docs" / "atlas"
 WEB = "https://kelaocai.github.io/tiantan/"
 REPO = "https://github.com/kelaocai/tiantan"
-STATIC = ("atlas.css", "atlas.js", "catalog.json", "index.html", "mark.svg", "QING-REBUILD.md", "QING-REBUILD.en.md")
+STATIC = ("atlas.css", "atlas.js", "contributors.css", "contributors.js", "catalog.json", "index.html", "mark.svg", "QING-REBUILD.md", "QING-REBUILD.en.md")
 GENERATED = ("records.js", "README.md", "README.en.md", "LICENSE.txt")
 ID = re.compile(r"[A-Z]{1,2}[0-9]{2,4}")
 PRIVATE = re.compile(r"(?:/(?:Users|Volumes|private|home)/|file:/{2}|access_token=|[?&](?:signature|token|key|auth)=|\.local/)", re.I)

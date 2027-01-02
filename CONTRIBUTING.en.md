@@ -69,3 +69,8 @@ Edit Chinese text in the original shot, chapter and source files. Edit English r
 Changes to shared geometry, material colours or rendering can invalidate sample inputs. Reshoot plates and stills, verify them and then update manifests. Never change hashes alone to simulate a reshoot.
 
 Release examples must come from a clean copy without personal assets. Preserve authorship and licensing. By contributing, you confirm that you can provide the material under the [project license](LICENSE) for code and original content. For third-party material with extra conditions, share links and rights information first and keep the files out of the submission.
+
+
+## Contributor recognition
+
+The atlas credits adopted public contributions without ranking people by commit count. After accepting a new contribution, maintainers update the public name, GitHub account and PR references in `docs/atlas/contributors.js` and mirror them in `docs/daylight/contributors.js`. Credit links are for attribution and sharing; they do not grant commercial rights or promise payment.

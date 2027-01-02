@@ -1,0 +1,131 @@
+/* Public, curated project credit roster. Update only for verified contributions;
+   keep the daylight copy in sync. No follower/commit-count ranking or compensation claims. */
+(() => {
+  "use strict";
+  const roster = [
+    {login:"kelaocai", name:"吴坷麟 · Wu Kelin", id:3643401, role:["项目发起人","Project founder"],
+     detail:["发起天坛复原，持续维护模型、影片与考据图册。","Initiated the reconstruction and maintains the models, film and research atlas."], prs:[]},
+    {login:"elevenwd", name:"elevenwd", id:27636308, role:["构件共建","Component contributor"],
+     detail:["祈年门石阶、柱础、格扇、瓦件、栏杆、朱门及御路试样。","Gate component studies: steps, column bases, lattice, tiles, balustrades, doors and approaches."], prs:[32,33,34,35,36,37,38]},
+    {login:"Raymond8196", name:"Qin Lingguang", id:74589615, role:["复拍与光影共建","Render and lighting contributor"],
+     detail:["复拍修正天空斜边，增加固定光照与固定材质的对照。","Matched retakes: corrected the sky horizon and added controlled lighting/material comparisons."], prs:[46,47]}
+  ];
+  const canonical = "https://kelaocai.github.io/tiantan/";
+  function shareData(person, en) {
+    const url = new URL(canonical);
+    url.searchParams.set("lang", en ? "en" : "zh");
+    url.hash = "credit-" + person.login;
+    const title = en ? "Temple of Heaven · Contributors" : "天坛营造记 · 共建贡献者";
+    const text = en
+      ? "Meet " + person.name + " (GitHub: " + person.login + "), a contributor to the Temple of Heaven reconstruction. " + person.detail[1]
+      : "天坛营造记 · 共建贡献者 " + person.name + "（GitHub：" + person.login + "）。" + person.detail[0];
+    const intent = new URL("https://twitter.com/intent/tweet");
+    intent.searchParams.set("text", text);
+    intent.searchParams.set("url", url.href);
+    return {title, text, url:url.href, intent:intent.href};
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {roster,shareData};
+    return;
+  }
+  const section = document.getElementById("contributors");
+  if (!section) return;
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const isEnglish = () => document.documentElement.lang.toLowerCase().startsWith("en");
+  const tr = (zh,en) => isEnglish() ? en : zh;
+  const meta = el("p","credit-kicker"), heading = el("h2","credit-title"), intro = el("p","credit-intro");
+  heading.id = "contributors-heading";
+  const grid = el("div","credit-grid"), footer = el("a","credit-source");
+  footer.href = "https://github.com/kelaocai/tiantan/graphs/contributors";
+  footer.target="_blank"; footer.rel="noopener noreferrer";
+  section.append(meta,heading,intro,grid,footer);
+  const cards = roster.map(person => {
+    const card = el("article","credit-card");
+    card.id = "credit-" + person.login;
+    const identity = el("a","credit-identity");
+    identity.href = "https://github.com/" + person.login;
+    identity.target="_blank"; identity.rel="noopener noreferrer";
+    const avatar = el("span","credit-avatar",person.login.slice(0,2).toUpperCase());
+    avatar.setAttribute("aria-hidden","true");
+    const img = el("img");
+    img.alt=""; img.width=56; img.height=56; img.loading="lazy"; img.decoding="async";
+    img.referrerPolicy="no-referrer";
+    img.addEventListener("error", () => { img.hidden=true; });
+    img.src="https://avatars.githubusercontent.com/u/" + person.id + "?s=112";
+    avatar.append(img);
+    const names = el("span","credit-names");
+    const name = el("strong","",person.name);
+    const handle = el("span","credit-handle","@" + person.login + " ↗");
+    names.append(name,handle);
+    identity.append(avatar,names);
+    const role = el("span","credit-role"), detail = el("p","credit-detail"), refs = el("div","credit-refs");
+    for (const n of person.prs) {
+      const a=el("a", "", "#" + n);
+      a.href="https://github.com/kelaocai/tiantan/pull/" + n;
+      a.target="_blank";a.rel="noopener noreferrer";
+      refs.append(a);
+    }
+    const actions = el("div","credit-actions"), x = el("a","credit-action");
+    x.target="_blank";x.rel="noopener noreferrer";
+    const share = el("button","credit-action"), copy = el("button","credit-action");
+    share.type=copy.type="button";
+    share.hidden=typeof navigator.share!=="function";
+    const notice = el("p","credit-status"); notice.setAttribute("role","status");
+    const manual=el("input","credit-link"); manual.type="text"; manual.readOnly=true;manual.hidden=true;
+    async function copyLink() {
+      const data=shareData(person,isEnglish());
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(data.url);
+        notice.textContent=tr("已复制专属链接","Credit link copied");
+        manual.hidden=true;
+      } catch {
+        manual.value=data.url;manual.hidden=false;manual.focus();manual.select();
+        notice.textContent=tr("请复制下方链接","Copy the selected link below");
+      }
+    }
+    copy.addEventListener("click",copyLink);
+    share.addEventListener("click",async()=>{
+      const {title,text,url}=shareData(person,isEnglish());
+      try {
+        if (navigator.canShare && !navigator.canShare({title,text,url})) throw new Error("Unsupported");
+        await navigator.share({title,text,url});
+      } catch(e) {
+        if (e.name!=="AbortError") await copyLink();
+      }
+    });
+    actions.append(x,share,copy);
+    card.append(identity,role,detail,refs,actions,notice,manual);
+    grid.append(card);
+    return {person,role,detail,refs,x,share,copy,manual};
+  });
+  function localize() {
+    meta.textContent=tr("众筑计划 · 共同营造","PROJECT COBUILD");
+    heading.textContent=tr("共建贡献者","Contributors");
+    intro.textContent=tr("每一处细节，都有共同营造者的贡献。感谢每一份已采用的工作。","Every detail has a story of collaboration. We thank everyone whose work has been adopted.");
+    footer.textContent=tr("GitHub 完整贡献记录 ↗","Full GitHub contribution history ↗");
+    for (const c of cards) {
+      c.role.textContent=c.person.role[+isEnglish()];
+      c.detail.textContent=c.person.detail[+isEnglish()];
+      c.refs.hidden=!c.person.prs.length;
+      c.refs.setAttribute("aria-label",tr("已合并的贡献","Merged contributions"));
+      c.x.href=shareData(c.person,isEnglish()).intent;
+      c.x.textContent=tr("分享到 X","Share on X");
+      c.share.textContent=tr("更多分享","Share");
+      c.copy.textContent=tr("复制链接","Copy link");
+      c.manual.setAttribute("aria-label",tr("贡献者专属链接","Contributor credit link"));
+    }
+  }
+  localize();
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  const creditAnchor=location.hash.slice(1);
+  if (creditAnchor.startsWith("credit-")) {
+    const target=document.getElementById(creditAnchor);
+    if(target) requestAnimationFrame(()=>target.scrollIntoView({block:"center"}));
+  }
+})();

@@ -100,6 +100,7 @@
     document.title=say("祈年殿图像考据 · 天坛营造记","Visual atlas · Hall of Prayer for Good Harvests");
     $$("[data-z]").forEach(n=>n.textContent=en?n.dataset.e:n.dataset.z);
     $("#motifs").href = "motifs/index.html?lang=" + (en ? "en" : "zh");
+    $("#submitPhoto").href="https://rightos.cn/cobuild/?lang="+(en?"en":"zh");
     $("#communityLink").href = "community/?lang=" + (en ? "en" : "zh");
     const entry = $("#research"), count = research.questions.length;
     if (entry && count) {

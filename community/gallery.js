@@ -1,7 +1,7 @@
 const en=new URLSearchParams(location.search).get('lang')==='en';
 const el=id=>document.getElementById(id), say=(zh,english)=>en?english:zh;
 if(en){
- document.documentElement.lang='en';document.title='Community photographs · Temple of Heaven';
+ document.documentElement.lang='en';el('join').href+='?lang=en';document.title='Community photographs · Temple of Heaven';
  el('back').textContent='← Temple of Heaven';el('back').href='../?lang=en';
  el('join').textContent='Contribute a photo ↗';el('heading').textContent='Community photographs';
  el('intro').textContent='Architecture, ornament and light at the Temple of Heaven. Select a photograph to view the watermarked edition.';
@@ -17,6 +17,11 @@ async function render(){
   const link=add(card,'a','');link.href='photos/'+item.id+'.webp';
   const img=add(link,'img','');img.alt=item.title;img.loading='lazy';img.src=link.href;
   add(card,'h2',item.title);add(card,'b',say('摄影 · ','Photo · ')+item.author);
+  const accounts=add(card,'div','');
+  for(const [value,pattern,base,prefix] of [[item.x_handle,/^[a-z0-9_]{1,15}$/i,'https://x.com/','X · @'],[item.github,/^[a-z0-9-]{1,39}$/i,'https://github.com/','GitHub · ']]){
+   if(!value||!pattern.test(value))continue;
+   const a=add(accounts,'a',prefix+value);a.href=base+value;a.rel='noopener noreferrer nofollow ugc';a.target='_blank';accounts.append('　');
+  }
   if(item.description)add(card,'p',item.description);
   add(card,'small','RightOS · '+item.watermark);
   names.set(item.author,(names.get(item.author)||0)+1);

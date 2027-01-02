@@ -74,3 +74,9 @@ Release examples must come from a clean copy without personal assets. Preserve a
 ## Contributor recognition
 
 The atlas credits adopted public contributions without ranking people by commit count. After accepting a new contribution, maintainers update the public name, GitHub account and PR references in `docs/atlas/contributors.js` and mirror them in `docs/daylight/contributors.js`. Credit links are for attribution and sharing; they do not grant commercial rights or promise payment.
+
+### Contributor recognition
+
+After a reviewed PR is merged into `main`, GitHub Actions updates the atlas contributor roster using the accepted PR history: public GitHub identities, avatars, profile links and merged PR references. Human authors are deduplicated by their stable GitHub user ID; unmerged PRs, bots and PRs to other branches are excluded. Confirmed roles and summaries in `tools/contributor_overrides.json` are preserved. New contributors start with their GitHub login and accepted PR count, without inferred identity, rights or payment claims.
+
+Maintainers can run `Update contributor credits` manually from Actions, and a daily reconciliation also runs. The job changes only the two roster assets and the offline atlas ZIP on the Pages branch. Incomplete results fail closed rather than overwriting previously accepted credits. To refresh the offline source seed, save `gh api --paginate --slurp 'repos/kelaocai/tiantan/pulls?state=closed&base=main&per_page=100'` to `/tmp/tiantan-prs.json`, then run `python3 tools/sync_contributors.py --input /tmp/tiantan-prs.json --source .`.

@@ -42,6 +42,12 @@ def checked_list(values, keys, field, required=False):
 
 def validate_svg(buf):
     """Only literal drawing operations and references to shapes in this file."""
+    # Accept only the exact self-contained raster wrapper emitted by the publisher.
+    import base64
+    wrapped = re.fullmatch(rb'<svg xmlns="http://www[.]w3[.]org/2000/svg" xmlns:xlink="http://www[.]w3[.]org/1999/xlink" width="[0-9.]+" height="[0-9.]+" viewBox="0 0 [0-9]+ [0-9]+"><image width="[0-9]+" height="[0-9]+" xlink:href="data:image/png;base64,([A-Za-z0-9+/=]+)"/></svg>', buf)
+    if wrapped:
+        check(base64.b64decode(wrapped[1], validate=True).startswith(bytes.fromhex("89504e470d0a1a0a")), "Expected embedded PNG")
+        return
     check(b"<!" not in buf and b"<?" not in buf, "Unsupported SVG declaration")
     doc = ET.fromstring(buf)
     tags = {"svg", "g", "circle", "rect", "path", "use", "defs"}

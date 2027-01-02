@@ -38,7 +38,7 @@ class ContributorsTests(unittest.TestCase):
         script = (ROOT / 'docs/atlas/contributors.js').read_text()
         self.assertIn('rights.id="copyright-notice"', script)
         self.assertIn('rightsLink.href="#copyright-notice"', script)
-        self.assertIn('mailto:kelaocai@163.com', script)
+        self.assertIn('mailto:kelaocai@gmail.com', script)
         self.assertIn('权属和相关争议的初步证明', script)
         self.assertIn('preliminary evidence of ownership', script)
         self.assertIn('必要时先行停止展示', script)

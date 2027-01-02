@@ -257,3 +257,22 @@ dialog::backdrop{background:#091b26cc}
 @media(min-width:1191px) and (max-width:1560px){:lang(en) .tabs button{font-size:12px;padding:8px 10px}}
 @media(max-width:395px){:lang(en) .seg button{padding:7px 5px;font-size:11px}:lang(en) .controls label{font-size:11px}}
 .lead .motif-link{display:inline-block;margin:15px 0 0;color:var(--clay);font-size:15px;font-weight:650;line-height:1.5}
+
+.head nav{margin-left:auto}
+#photoCTA{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ margin-left:22px;padding:0 22px;min-height:46px;border-radius:7px;
+ background:#b23221;color:white;font-size:16px;font-weight:700;
+ box-shadow:0 2px 4px #70251726;white-space:nowrap
+}
+#photoCTA:hover{background:#902519;text-decoration:none}
+@media(max-width:780px){
+ .head{height:auto;flex-wrap:wrap;padding:8px 0 14px;row-gap:5px}
+ #photoCTA{width:100%;margin:0;font-size:17px}
+}
+@media(max-width:360px){
+ .head nav{gap:8px}
+ #zip{padding:6px}
+ #zip svg{display:none}
+ :lang(en) .identity{font-size:13px;gap:4px}
+}

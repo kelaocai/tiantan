@@ -101,6 +101,7 @@
     $$("[data-z]").forEach(n=>n.textContent=en?n.dataset.e:n.dataset.z);
     $("#motifs").href = "motifs/index.html?lang=" + (en ? "en" : "zh");
     $("#submitPhoto").href="https://rightos.cn/cobuild/?lang="+(en?"en":"zh");
+    $("#photoCTA").href=$("#submitPhoto").href;
     $("#communityLink").href = "community/?lang=" + (en ? "en" : "zh");
     const entry = $("#research"), count = research.questions.length;
     if (entry && count) {

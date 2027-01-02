@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://avatars.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>祈年殿图像考据 · 天坛营造记</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg?v=cobuild">
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="atlas.css?v=submit2">
   <link rel="stylesheet" href="contributors.css">
 </head>
 <body>
@@ -23,6 +23,10 @@
       <button id="lang" type="button">English</button>
       <a id="zip" href="tiantan-atlas.zip" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span data-z="离线版" data-e="Offline"></span></a>
     </nav>
+    <a id="photoCTA" href="https://rightos.cn/cobuild/?lang=zh" rel="noreferrer">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" stroke-width="2"/></svg>
+      <span data-z="图片投稿" data-e="Submit a photo">图片投稿</span>
+    </a>
   </header>
   <main>
     <section class="page intro">
@@ -33,7 +37,7 @@
         <a id="motifs" class="motif-link" href="motifs/index.html?lang=zh" data-z="从实拍看纹样，打开祈年殿纹样考据 →" data-e="From photograph to pattern · Explore the motifs →"></a>
         <a id="research" class="motif-link" href="research/index.html?lang=zh" hidden></a>
         <div style="display:flex;gap:18px;flex-wrap:wrap;margin:12px 0">
-          <a id="submitPhoto" class="motif-link" href="https://rightos.cn/cobuild/" data-z="贡献图片 ↗" data-e="Contribute a photo ↗"></a>
+          <a id="submitPhoto" class="motif-link" href="https://rightos.cn/cobuild/" data-z="图片投稿 ↗" data-e="Submit a photo ↗"></a>
           <a id="communityLink" class="motif-link" href="community/" data-z="共建图集 →" data-e="Community photographs →"></a>
         </div>
         <div class="metrics" id="stats"></div>
@@ -101,7 +105,7 @@
   <script src="records.js"></script>
   <script src="research/records.js"></script>
   <script src="locale.js"></script>
-  <script src="atlas.js"></script>
+  <script src="atlas.js?v=submit2"></script>
   <script src="contributors-data.js"></script>
   <script src="contributors.js"></script>
 </body>

@@ -20,5 +20,5 @@ Identify the component, PR, author, commit, code, proof script and assumptions.
 
 ### 验收 / Acceptance
 
-任选一个未覆盖角度，先打样再渲染。原生 PNG，长边至少 3840、短边至少 2160 像素。按摄影规则回复预览、原图链接、校验值、机位、复现资料及署名授权。无需代码 PR。
-Pick one angle. Preview first. Deliver a native PNG (long edge ≥3840, short edge ≥2160), preview, link, checksum, camera, reproduction notes, credit and rights per the guide. No code PR required.
+任选一个未覆盖角度，先打样再渲染。原生 PNG，长边至少 3840、短边至少 2160 像素。按摄影规则回复双水印预览、私下交付状态、校验值、机位、复现资料及署名授权。无需代码 PR。
+Pick one angle. Preview first. Deliver a native PNG (long edge ≥3840, short edge ≥2160), dual-watermarked preview, private delivery status, checksum, camera, reproduction notes, credit and rights per the guide. No code PR required.

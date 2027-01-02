@@ -1,3 +1,6 @@
+请勿上传无水印母版或原图链接。请先联系维护者私下交付。
+Keep unmarked originals and their links private. Contact the maintainers before delivery.
+
 ## 本次改动
 
 说明影响的镜号、英文代号、镜内帧范围及用途。共用模块请列明其他受影响的镜头。

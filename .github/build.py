@@ -2,59 +2,36 @@
 import base64, hashlib, io, json, re, shutil, sys, zipfile
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
-import resvg_py
-from watermark import FORMATS, LOGO, read, mark, extract
+from watermark import FORMATS, read, extract
 
 OUT = Path(sys.argv[1]).resolve()
 BRAND = "11c73c40fb60385eede7989ff684fabd544529df18198346fd5fe5d2c2175962"
 ICON = "bafb994aa09f4b36cb331195b7869dde0d22cb21493b1a5e10199fad4941aa98"
 COBUILD_ICON = "91c00bd0ff7129d860a98bc41ac5f0b5fe53f279a6cb3f2b41535d5e16a28e10"
 ARCHIVE = "tiantan-atlas.zip"
-logo = read(LOGO)
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+receipts = json.loads(Path(".github/images.json").read_text())
+
+
 def process(path):
     data = path.read_bytes()
-    source = digest(data)
-    ext = path.suffix.lower()
-    svg = ext == ".svg"
-    if svg:
-        data = resvg_py.svg_to_bytes(svg_string=data.decode(), zoom=2)
-    image = read(io.BytesIO(data))
-    key = hashlib.sha256(("Tiantan/" + str(path) + "\0" + source).encode()).digest()[:4]
-    out = mark(image, "both", logo, key)
-    buf = io.BytesIO()
-    fmt = "PNG" if svg else FORMATS[ext]
-    out.save(buf, fmt, quality=94, subsampling=0)
-    result = buf.getvalue()
-    if svg:
-        w, h = out.size
-        result = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w/2}" height="{h/2}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,'
-            + base64.b64encode(result).decode()
-            + '"/></svg>'
-        ).encode()
-    target = OUT / path
-    target.write_bytes(result)
-    check = target.read_bytes()
-    if svg:
-        check = base64.b64decode(
-            check.split(b"base64,")[1].split(b'"')[0], validate=True
+    receipt = receipts[str(path)]
+    if digest(data) != receipt["sha256"]:
+        raise ValueError(
+            f"Unverified image: {path}. Submit the master through the private intake."
         )
-    if extract(read(io.BytesIO(check))) != key.hex():
-        raise ValueError(f"Wrong identifier: {path}")
-    print("Verified", path, key.hex(), flush=True)
-    return dict(
-        path=str(path),
-        id=key.hex(),
-        size=out.size,
-        source=source,
-        sha256=digest(result),
-    )
+    if path.suffix.lower() == ".svg":
+        data = base64.b64decode(data.split(b"base64,")[1].split(b'"')[0], validate=True)
+    if extract(read(io.BytesIO(data))) != receipt["id"]:
+        raise ValueError(f"Wrong watermark: {path}")
+    shutil.copyfile(path, OUT / path)
+    print("Verified", path, receipt["id"], flush=True)
+    return dict(path=str(path), **receipt)
 
 
 def build():

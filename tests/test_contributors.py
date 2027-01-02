@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 class ContributorsTests(unittest.TestCase):
     def test_shared_credit_assets_are_equal_and_packaged(self):
-        for name in ("contributors.js", "contributors.css"):
+        for name in ("contributors.js", "contributors.css", "contributors-data.js"):
             self.assertIn(name, atlas.STATIC)
             self.assertIn(name, gallery.STATIC)
             self.assertEqual((ROOT / "docs/atlas" / name).read_bytes(),
@@ -19,6 +19,8 @@ class ContributorsTests(unittest.TestCase):
             self.assertIn('id="contributors"', page)
             self.assertIn('href="contributors.css"', page)
             self.assertIn('src="contributors.js"', page)
+            self.assertIn('src="contributors-data.js"', page)
+            self.assertLess(page.index('src="contributors-data.js"'), page.index('src="contributors.js"'))
         page = (ROOT / "docs/atlas/index.html").read_text()
         self.assertIn("img-src 'self' https://avatars.githubusercontent.com;", page)
         self.assertIn("connect-src 'none';", page)

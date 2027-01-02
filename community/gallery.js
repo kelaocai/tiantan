@@ -8,6 +8,7 @@ if(en){
  el('rights').textContent='Copyright stays with each rights holder. RightOS identifies this edition. Please seek permission before reuse.';
 }
 const add=(p,tag,s)=>{const e=document.createElement(tag);e.textContent=s;p.append(e);return e};
+if(!en) el('join').href+='?lang=zh';
 async function render(){
  const res=await fetch('credits.json',{cache:'no-cache'});if(!res.ok)throw Error();
  const items=await res.json(), names=new Map();

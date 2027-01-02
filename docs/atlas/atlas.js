@@ -10,8 +10,7 @@
   const names = Object.fromEntries(topics.map(t => [t.id, t.label]));
   const host = "https://github.com/kelaocai/tiantan";
   const online = "https://kelaocai.github.io/tiantan/";
-  const lang = new URLSearchParams(location.search).get("lang");
-  let en = lang ? lang === "en" : !navigator.language.startsWith("zh");
+  let en = (window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en")) === "en";
   let group = "", filter = "all", chosen = "", matches = [], opened = [];
   let clearShare, restoredFocus;
   const say = (z, e) => en ? e : z;
@@ -248,8 +247,8 @@
     select([matches[(i+matches.length+delta)%matches.length].id]);
   }
   function route() {
-    const param=new URLSearchParams(location.search).get("lang");
-    if(param){en=param==="en";language();}
+    const selected=(window.TIANTAN_LOCALE?.initial() ?? (new URLSearchParams(location.search).get("lang") === "zh" || (!new URLSearchParams(location.search).get("lang") && /^zh/i.test(navigator.language)) ? "zh" : "en"))==="en";
+    if(selected!==en){en=selected;language();}
     select(location.hash.slice(1).split("+"),false);
   }
   function pick(id) {
@@ -277,7 +276,7 @@
     if(d.f){filter=d.f;refresh();}
     if("group" in d){group=d.group;refresh();}
   });
-  $("#lang").onclick=()=>{en=!en;language();setUrl(opened,false);};
+  $("#lang").onclick=()=>{en=!en;window.TIANTAN_LOCALE?.remember(en?"en":"zh");language();setUrl(opened,false);};
   $("#reset").onclick=reset;
   $("#cancel").onclick=()=>{chosen="";refresh();};
   $("#hero").onclick=()=>select(["A02","E119"]);
